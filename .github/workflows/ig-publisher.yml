@@ -154,6 +154,13 @@ jobs:
           # Die ganze Historie: das Skript sucht den letzten Bump-Commit.
           fetch-depth: 0
           submodules: false
+          # main ist geschützt (Pull Request mit Freigabe). Der Versions-Commit
+          # geht direkt auf main und braucht deshalb das Token einer Person, die
+          # in der Branch Protection ohne Review pushen darf; GitHub nimmt die
+          # eingebaute GitHub-Actions-App dort nicht als Ausnahme an. Ohne das
+          # Secret pusht der Job mit dem automatischen Token und wird von der
+          # Branch Protection abgelehnt.
+          token: ${{ secrets.VERSION_PUSH_TOKEN || github.token }}
 
       - name: Bump version and extend release notes
         id: bump

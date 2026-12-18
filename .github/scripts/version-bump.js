@@ -263,7 +263,10 @@ async function bumpMain({ github, core, context, env = process.env, cwd = proces
       version, date: berlinDate(now), level, bullets,
     }));
     git('add', SUSHI_CONFIG, RELEASE_NOTES);
-    git('commit', '--quiet', '-m', `Version ${version} [version-bump]`);
+    // "[skip ci]" in the body: pushed with a personal token (see the version job),
+    // the commit would otherwise start a second run that cancels this one. The
+    // subject line stays as BUMP_GREP expects it.
+    git('commit', '--quiet', '-m', `Version ${version} [version-bump]`, '-m', '[skip ci]');
     git('tag', '-f', '-a', `v${version}`, '-m', [`Version ${version}`, '', `Einstufung: ${LEVEL_NAMES[level]}`, '', ...bullets].join('\n'));
     try {
       git('push', '--quiet', '--atomic', 'origin', 'HEAD:main', `refs/tags/v${version}`);
