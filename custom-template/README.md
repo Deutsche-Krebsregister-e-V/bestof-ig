@@ -261,7 +261,7 @@ Datei `input/data/veroeffentlichung.json`, in Liquid `site.data.veroeffentlichun
 { "hideopenitems": "y" }
 ```
 
-Im IG-Repo ist die Datei nicht eingecheckt. Nur die offizielle Veröffentlichung (`release-publish.yml`, Eingabe
+Im IG-Repo ist die Datei nicht eingecheckt. Nur die offizielle Veröffentlichung (`release-publish.yml` im Webroot-Repo, Eingabe
 `kaesten_ausblenden`) legt sie über `.github/scripts/hide-open-items.sh` in ihrem Checkout an. Der Build von `main`,
 Vorschauen und PR-Builds zeigen die Kästen immer. Lokal lässt
 sich die bereinigte Fassung prüfen, indem man die Datei vorübergehend anlegt und nicht committet.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Blendet in einem ausgecheckten IG die Kästen (open-item.html), die
 # Issue-Verweise und die Seite "Offene Punkte" aus. Aufgerufen vor SUSHI von
-# der offiziellen Veröffentlichung (release-publish.yml). Am Repo selbst ändert
+# der offiziellen Veröffentlichung (release-publish.yml im Webroot-Repo). Am Repo selbst ändert
 # sich nichts.
 #
 # Die Kästen bleiben im Markdown; der Schalter ist eine Jekyll-Datendatei, kein

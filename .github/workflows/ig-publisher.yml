@@ -24,7 +24,7 @@ name: Build and Publish IG
 # Alles dort ist öffentlich, auch die Vorschauen.
 #
 # Die offizielle Veröffentlichung einer Version (-go-publish) ist ein eigener,
-# von Hand gestarteter Workflow: release-publish.yml.
+# von Hand gestarteter Workflow im Webroot-Repo (release-publish.yml dort).
 
 on:
   pull_request:
