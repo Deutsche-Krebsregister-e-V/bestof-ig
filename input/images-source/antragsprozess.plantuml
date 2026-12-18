@@ -1,0 +1,60 @@
+@startuml
+' Antragsprozess der Best-of-Schnittstelle.
+' Grundlage: Grafik der Plattform § 65c, docs/Antragsprozess-2026-06-16.af (Affinity), Stand 16.06.2026,
+' und docs/Prozessbeschreibung.md, neu gezeichnet.
+' Abweichung von der Grafik der Plattform: Das Prüfergebnis "keine Daten" entfällt (Abstimmung mit den Autoren der
+' XML-Spezifikation am 15.12.2026). Ein solcher Antrag wird genehmigt, der Download liefert ein leeres Ergebnis.
+' PNG rendern mit: java -jar custom-template/scripts/plantuml.jar -tpng antragsprozess.plantuml
+
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.3
+skinparam activity {
+  BackgroundColor #EEF7F8
+  BorderColor #1B7F8C
+  FontSize 14
+  RoundCorner 6
+}
+skinparam activityDiamond {
+  BackgroundColor #FFFFFF
+  BorderColor #1B7F8C
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #BBBBBB
+  FontSize 12
+}
+
+start
+:Antragstellung beim LKR;
+note right
+  **über das Meldeportal**
+  //Antragsparameter: Meldestellen, Patienten-IDs,//
+  //Diagnosecodes, Diagnosezeitraum, …//
+end note
+:Antragsprüfung im LKR;
+note right
+  **automatisiert oder manuell**
+  //je nach Landesrecht//
+end note
+switch (Ergebnis der Prüfung)
+case (genehmigt)
+  :Export der Best-of-Daten;
+  :Download der Best-of-Daten;
+  note right
+    **verfügbar bis zu einem festen Zeitpunkt**
+    //unterschiedliche Datenstände sind bei//
+    //mehrfachem Download möglich//
+    ....
+    **leeres Ergebnis möglich**
+    //wenn zum Datenstand des Downloads keine Daten//
+    //für die Antragsparameter vorliegen//
+  end note
+case (abgelehnt)
+  #FDF0EE:Ablehnung;
+endswitch
+stop
+@enduml
