@@ -132,13 +132,17 @@ entsteht daraus eine neue Version.
 1. *Settings → Pages*: Source „Deploy from a branch“, Branch `gh-pages`, Ordner `/ (root)`. Der Branch entsteht mit
    dem ersten Lauf des Workflows.
 2. *Settings → Actions → General → Workflow permissions*: „Read and write permissions“, damit die Workflows auf
-   `gh-pages` und (Job `version`) auf `main` schreiben können. Ist `main` geschützt, braucht der Job `version` eine
-   Ausnahme für `github-actions[bot]`.
-3. Labels `version:major`, `version:minor`, `version:patch`, `version:none` im Repository anlegen.
-4. Für die offizielle Veröffentlichung: Secret `WEB_REPO_TOKEN` mit *Contents: write* und *Pull requests: write* auf
+   `gh-pages` schreiben können.
+3. Branch Protection für `main`: Pull Request mit einer Freigabe durch einen Code Owner (`.github/CODEOWNERS`). Der
+   Job `version` pusht den Versions-Commit und den Tag direkt auf `main`; GitHub lässt dafür keine Ausnahme für
+   `github-actions[bot]` zu. Deshalb das Secret `VERSION_PUSH_TOKEN` anlegen: ein Fine-grained Personal Access Token
+   einer Person, die in der Branch Protection ohne Review pushen darf, mit *Contents: write* auf dieses Repository.
+   Läuft das Token ab, scheitert der Job `version` nach dem nächsten Merge mit Versions-Label.
+4. Labels `version:major`, `version:minor`, `version:patch`, `version:none` im Repository anlegen.
+5. Für die offizielle Veröffentlichung: Secret `WEB_REPO_TOKEN` mit *Contents: write* und *Pull requests: write* auf
    das Webroot-Repo (Fine-grained Personal Access Token oder Token einer GitHub App). Liegt das Webroot-Repo woanders,
    die Variable `WEB_REPO` (`owner/repo`) setzen.
-5. Optional eine eigene Domain für GitHub Pages einrichten und ihre Adresse als Variable `PAGES_BASE_URL` hinterlegen
+6. Optional eine eigene Domain für GitHub Pages einrichten und ihre Adresse als Variable `PAGES_BASE_URL` hinterlegen
    (z. B. `https://ig.example.org`), damit die Links auf die Vorschauen stimmen. Außerdem `ci-build` in
    `publication/publication-request.json` anpassen.
 
