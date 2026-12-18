@@ -24,10 +24,13 @@ Umsetzung in der Software erfolgt durch die Hersteller der Tumordokumentationssy
 
 ### Status {#status}
 
-Dieser Leitfaden ist ein **Arbeitsstand** (Version {{site.data.fhir.ig.version}}, Status *{{site.data.fhir.ig.status}}*)
-und noch nicht freigegeben. Inhalte können sich jederzeit ändern. Der Entwurf steht bis zum **15.02.2027** zur
-[Kommentierung](#kommentierung); die eingegangenen Kommentare fließen in eine neue Version ein.
-Änderungen zwischen den Versionen stehen in den [Release Notes](ReleaseNotes.html).
+Dieser Leitfaden ist **im Aufbau** (Version {{site.data.fhir.ig.version}}, Status *{{site.data.fhir.ig.status}}*)
+und noch nicht freigegeben. Die fachlichen Inhalte – Grundlagen und Prozess, Datenmodell, API-Spezifikation und
+FHIR-Profile – sind in dieser Version noch nicht enthalten; sie folgen mit den nächsten Versionen an dieser Stelle.
+
+Der Entwurf wird öffentlich kommentiert. Die [Kommentierung](#kommentierung) läuft bis zum **15.02.2027**; die
+eingegangenen Kommentare fließen in eine neue Version ein. Änderungen zwischen den Versionen stehen in den
+[Release Notes](ReleaseNotes.html).
 
 ### Projekt {#projekt}
 
@@ -59,9 +62,11 @@ Weitere Organisationen mit Interesse an der Pilotierung: Universitätsmedizin Ma
 
 Der Leitfaden wird öffentlich auf GitHub entwickelt:
 [github.com/Deutsche-Krebsregister-e-V/bestof-ig](https://github.com/Deutsche-Krebsregister-e-V/bestof-ig). Dort liegen
-die Quellen dieses Leitfadens, und dort werden Kommentare gesammelt.
+die Quellen dieses Leitfadens, dort lässt sich der Arbeitsstand verfolgen, und dort werden Kommentare gesammelt.
 
-**Kommentare zum Entwurf erbitten wir bis zum 15.02.2027.** Kommentieren kann jede und jeder mit einem GitHub-Konto:
+**Die Kommentierung des Entwurfs läuft bis zum 15.02.2027.** Die Inhalte, die zur Kommentierung stehen, werden an
+dieser Stelle veröffentlicht; neue Versionen sind in den [Release Notes](ReleaseNotes.html) aufgeführt. Kommentieren
+kann jede und jeder mit einem GitHub-Konto:
 
 1. Unter [Issues](https://github.com/Deutsche-Krebsregister-e-V/bestof-ig/issues) nachsehen, ob es zum Thema schon
    einen Eintrag gibt, und dort ergänzen.
@@ -71,8 +76,7 @@ die Quellen dieses Leitfadens, und dort werden Kommentare gesammelt.
    Änderungsvorschlag machen.
 
 Die Issues sind öffentlich einsehbar; sie dürfen keine personenbezogenen Daten von Patientinnen und Patienten
-enthalten. Die Kästen zu offenen Punkten und Annahmen in diesem Leitfaden verweisen, soweit vorhanden, auf das
-zugehörige Issue; Antworten auf die dort gestellten Fragen sind ausdrücklich erwünscht.
+enthalten.
 
 Auch nach Ablauf der Kommentierungsfrist werden Fehler, Verbesserungs- und Erweiterungsvorschläge über alle
 Projektphasen als Issues erfasst und in überarbeiteten Versionen der Spezifikation umgesetzt.
@@ -87,7 +91,7 @@ Paketabhängigkeiten des IG.
 
 ### Rechtliches {#rechtliches}
 
-Hinweise zur Verarbeitung personenbezogener Daten beim Aufruf dieses Leitfadens stehen unter
-[Datenschutz](datenschutz.html).
+[Impressum](https://www.dkr.de/impressum) und [Datenschutzerklärung](https://www.dkr.de/datenschutzerklaerung) des
+Deutsche Krebsregister e.V.
 
 {% include ip-statements.xhtml %}

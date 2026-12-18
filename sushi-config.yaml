@@ -30,8 +30,6 @@ pages:
     title: Downloads
   ReleaseNotes.md:
     title: Release Notes
-  datenschutz.md:
-    title: Datenschutz
 
 menu:
   Einführung: index.html
