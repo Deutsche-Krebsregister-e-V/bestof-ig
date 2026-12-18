@@ -1,0 +1,74 @@
+{% comment %}
+Überschreibt artifacts.xml des Basis-Templates (fhir.base.template). Unterschiede:
+ 1. Leere Abschnitte „Globale Profile“ und „Terminologie-Parameter“ entfallen (siehe unten).
+Profile aus Abhängigkeiten, die Gefyra/ig-external-profiles-action als eigene Seite rendert
+(site.data.external_profiles, IG-Parameter path-data),
+ 2. verlinkt der Abschnitt „Globale Profile“ auf diese Seite statt auf den Simplifier-Resolver und
+ 3. listet ein eigener Abschnitt „Externe Profile“ vor der Artefakttabelle. Liegt im IG zusätzlich
+    site.data.externe_profile_stufen (Profil-ID → mvp, voll oder uc), bekommt die Tabelle eine Spalte „Stufe“
+    mit dem Badge aus stufe.html.
+Liegt im IG site.data.artefakt_stufen (Typ/Id → mvp, voll oder uc), steht
+ 4. in der Artefakttabelle das Badge aus stufe.html vor der Beschreibung (assets/js/artefakt-stufen.js).
+    Jeder andere Wert (z. B. "Debug") erscheint wörtlich als neutrales Badge ohne Link (Klasse stufe-hinweis).
+Ohne site.data.external_profiles und site.data.artefakt_stufen ist die Ausgabe sonst identisch mit dem Basis-Template.
+{% endcomment %}
+{% assign oldartifacts = site.data.info.oldartifacts | downcase | slice: 0 %}
+{% capture artefakte %}{% if oldartifacts == 'y' %}{% include fragment-artifacts.html %}{% else %}{% include fragment-artifacts-table.html %}{% endif %}{% endcapture %}
+{% comment %}
+fragment-artifacts-table.html (DataTables-Variante) enthält die Bedingungen <xsl:if test="$globals='Y'"> und
+<xsl:if test="$termparams='Y'"> der alten XSLT-Variante, aber kein XSLT wertet sie aus. Sie landen wörtlich im HTML,
+der Browser ignoriert die Tags und zeigt beide Abschnitte immer an, auch leer. Hier werden sie ausgewertet: Ein
+Abschnitt bleibt, wenn sein Include Inhalt hat (Globals: eine Tabelle; Terminologie-Parameter: irgendein Text).
+Bei der alten Variante hat das XSLT die Bedingungen schon aufgelöst, dann greift nichts davon.
+{% endcomment %}
+{% assign lang = page.path | split: "/" | first %}
+{% capture xsl_wert %}<xsl:value-of select="' '"/>{% endcapture %}
+{% assign xsl_abschnitte = "globals,termparams" | split: "," %}
+{% for abschnitt in xsl_abschnitte %}
+{% capture xsl_start %}<xsl:if test="${{ abschnitt }}='Y'">{% endcapture %}
+{% unless artefakte contains xsl_start %}{% continue %}{% endunless %}
+{% if abschnitt == "globals" %}
+{% assign inc = "globals-table-" | append: lang | append: ".xhtml" %}
+{% capture inhalt %}{% include {{inc}} %}{% endcapture %}
+{% if inhalt contains "<table" %}{% assign behalten = true %}{% else %}{% assign behalten = false %}{% endif %}
+{% else %}
+{% assign inc = "expansion-params-" | append: lang | append: ".xhtml" %}
+{% capture inhalt %}{% include {{inc}} %}{% endcapture %}
+{% assign text = inhalt | strip_html | strip %}
+{% if text != "" %}{% assign behalten = true %}{% else %}{% assign behalten = false %}{% endif %}
+{% endif %}
+{% assign teile = artefakte | split: xsl_start %}
+{% assign rest = artefakte | remove_first: teile[0] | remove_first: xsl_start %}
+{% assign block = rest | split: "</xsl:if>" | first %}
+{% assign nach = rest | remove_first: block | remove_first: "</xsl:if>" %}
+{% if behalten %}{% assign block = block | replace: xsl_wert, " " %}{% else %}{% assign block = "" %}{% endif %}
+{% assign artefakte = teile[0] | append: block | append: nach %}
+{% endfor %}
+{% assign externe = site.data.external_profiles.profiles %}
+{% assign stufen = site.data.externe_profile_stufen %}
+{% if externe and externe.size > 0 %}
+{% for p in externe %}{% for r in p.resolverUrls %}{% assign artefakte = artefakte | replace: r, p.page %}{% endfor %}{% endfor %}
+{% capture externe_abschnitt %}<a name="externe-profile"> </a>
+  <h3>Externe Profile</h3>
+  <p>Profile aus Abhängigkeiten, die dieser IG unverändert nutzt. Sie sind <b>nicht Teil des Packages</b> dieses IG,
+  sondern werden über die jeweilige Abhängigkeit eingebunden. Die verlinkten Seiten zeigen eine Darstellung zur
+  Orientierung, maßgeblich ist die Spezifikation des Herausgebers.</p>
+  <table class="grid">
+    <tr><th>Profil</th>{% if stufen %}<th>Stufe</th>{% endif %}<th>Version</th><th>Paket</th><th>Herausgeber</th></tr>
+{% for p in externe %}    <tr><td><a href="{{ p.page }}">{{ p.title }}</a></td>{% if stufen %}{% assign p_stufe = stufen[p.id] %}<td>{% if p_stufe %}{% include stufe.html stufe=p_stufe %}{% endif %}</td>{% endif %}<td>{{ p.version }}</td><td><code>{{ p.package }}</code></td><td>{{ p.publisher }}</td></tr>
+{% endfor %}  </table>
+
+  <a name="table"> </a>{% endcapture %}
+{% assign artefakte = artefakte | replace: '<a name="table"> </a>', externe_abschnitt %}
+{% endif %}
+{% assign artefakt_stufen = site.data.artefakt_stufen %}
+{% if artefakt_stufen %}
+{% comment %}Klammern über assign: Liquid beendet {{ … }} schon an einer einzelnen schließenden Klammer.{% endcomment %}
+{% assign klammer_auf = "{" %}{% assign klammer_zu = "}" %}
+{% capture stufen_json %}{% for e in artefakt_stufen %}{% assign e_stufe = e[1] %}{% assign e_key = e_stufe | downcase %}{% capture badge %}{% if e_key == "mvp" or e_key == "voll" or e_key == "vollausbau" or e_key == "uc" %}{% include stufe.html stufe=e_stufe %}{% else %}<span class="stufe stufe-hinweis">{{ e_stufe | escape }}</span>{% endif %}{% endcapture %}{% unless forloop.first %},{% endunless %}{{ e[0] | jsonify }}:{{ badge | strip | jsonify }}{% endfor %}{% endcapture %}
+{% capture stufen_skript %}<script type="application/json" id="artefakt-stufen">{{ klammer_auf }}{{ stufen_json }}{{ klammer_zu }}</script>
+<script defer="defer" src="assets/js/artefakt-stufen.js"> </script>
+<script defer="defer" src="assets/js/artifacts-table.js"> </script>{% endcapture %}
+{% assign artefakte = artefakte | replace: '<script defer="defer" src="assets/js/artifacts-table.js"> </script>', stufen_skript %}
+{% endif %}
+{{ artefakte }}

@@ -1,0 +1,36 @@
+{%- comment -%}
+Hinweis-Kasten für offene Punkte und unbestätigte Annahmen.
+Parameter:
+  issue  Nummer des GitHub-Issues in Deutsche-Krebsregister-e-V/bestof-ig (optional, ohne Nummer wird "Issue noch nicht angelegt" angezeigt)
+  titel  Kurztitel (optional)
+  typ    "annahme" für eine unbestätigte Annahme, sonst offener Punkt (optional)
+  text   Inhalt, Markdown erlaubt (Pflicht; mehrzeilige Texte vorher in einem capture-Block ablegen)
+Der Kasten bekommt eine Anker-ID (op-<issue>, sonst op-<titel>, sonst op-<textanfang>) und wird von den Markern
+<!--op-item--> eingerahmt; darauf setzt open-item-summary.html auf (Übersichtsseite aller Kästen).
+Verwendung und Beispiele: README.md, Abschnitt "Offene Punkte und Annahmen kennzeichnen".
+Ist der Schalter hide-open-items gesetzt (site.data.veroeffentlichung.hideopenitems == "y"), gibt der Include nichts aus.
+Das Markdown bleibt unverändert; gedacht für eine Veröffentlichung ohne Kästen (siehe README, "Kästen ausblenden").
+{%- endcomment -%}
+{%- unless site.data.veroeffentlichung.hideopenitems == "y" -%}
+{%- assign op_issues = "https://github.com/Deutsche-Krebsregister-e-V/bestof-ig/issues" -%}
+{%- if include.typ == "annahme" -%}
+  {%- assign op_label = "Annahme (nicht bestätigt)" -%}
+  {%- assign op_class = "offener-punkt annahme" -%}
+{%- else -%}
+  {%- assign op_label = "Offener Punkt" -%}
+  {%- assign op_class = "offener-punkt" -%}
+{%- endif -%}
+{%- if include.issue -%}
+  {%- assign op_id = include.issue | prepend: "op-issue-" -%}
+{%- elsif include.titel -%}
+  {%- assign op_id = include.titel | slugify | prepend: "op-" -%}
+{%- else -%}
+  {%- assign op_id = include.text | strip_html | truncate: 60, "" | slugify | prepend: "op-" -%}
+{%- endif -%}
+<!--op-item-->
+<div class="{{ op_class }}" id="{{ op_id }}">
+<div class="op-kopf"><span class="op-label">{{ op_label }}</span>{% if include.issue %} <a class="op-issue" href="{{ op_issues }}/{{ include.issue }}" target="_blank" rel="noopener noreferrer">Issue #{{ include.issue }}</a>{% else %} <span class="op-issue fehlt">Issue noch nicht angelegt</span>{% endif %}{% if include.titel %} <span class="op-titel">{{ include.titel }}</span>{% endif %}</div>
+<div class="op-text">{{ include.text | markdownify }}</div>
+</div>
+<!--op-item-->
+{%- endunless -%}

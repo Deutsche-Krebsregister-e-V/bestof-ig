@@ -1,0 +1,21 @@
+.DS_Store
+Thumbs.db
+/fsh-generated
+/input-cache
+/output
+/temp
+/template
+# artifact of the "Download: JSON Resources" task
+json-resources.zip
+# IG Publisher: Datei-Index-Cache und aus dem Narrativ erzeugte Requirements
+.index.db
+.index.json
+/Requirements-fromNarrative.json
+
+# IDE
+.idea/
+
+# IG Publisher: Build-Protokoll bei lokalem Lauf
+build.log
+
+

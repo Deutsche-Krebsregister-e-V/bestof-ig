@@ -1,0 +1,90 @@
+{% assign localPage = page.path | split: "/" | last %}{% include fragment-pagebegin.html lang=include.lang %}
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Publish Box goes here</p><!--EndReleaseHeader-->
+  <h2>{{site.data.pages[localPage].titlelang[include.lang] | escape_once}}</h2>
+  {% assign path = page.path | split: '.html' %}
+
+{% if localPage == 'index.html' %}
+{% include fragment-igTable.html lang=include.lang %}
+{% endif %}
+{% include fragment-pageTable.html lang=include.lang %}
+{% if site.data.languages.defLang != include.lang %}
+<p style="border:var(--translation-box-border);background-color:var(--translation-background-color);padding: 5px 5px 5px 5px;">
+{% if site.data.pages[localPage].translated[include.lang] %}
+{{site.data.stringsBase[include.lang]['TRANS_HLP'] | markdownify}}
+{% else %}
+{{site.data.stringsBase[include.lang]['NO_TRANS'] | markdownify}}
+{% endif %}
+</p>
+{% endif %}
+
+{%- comment -%}
+Seiteninhalt einmal rendern und für den Schalter hide-open-items (site.data.veroeffentlichung.hideopenitems == "y",
+siehe README, "Kästen ausblenden") bereinigen:
+- issue.html (IG-Repo) gibt statt des Verweises %%ISSUEREF%% aus; die Markierung fällt samt Komma, Semikolon bzw.
+  Klammer weg, damit keine leeren Klammern stehen bleiben.
+- Abschnitte, deren Überschrift mit "### Offene Punkte" beginnt, fallen bis zur nächsten ###-Überschrift weg.
+- Text zwischen <!--kaesten--> und <!--/kaesten--> fällt weg (Verweise auf ausgeblendete Seiten). Ohne Schalter
+  werden nur die Marker entfernt.
+{%- endcomment -%}
+{% capture mdbody %}{% include {{path}}.md %}{% endcapture %}
+{% if site.data.veroeffentlichung.hideopenitems == "y" %}
+{% capture kaesten_nl %}
+{% endcapture %}
+{% assign issueref_umbruch = "," | append: kaesten_nl | append: "%%ISSUEREF%%" %}
+{% assign mdbody = mdbody | replace: issueref_umbruch, "" | replace: ", %%ISSUEREF%%", "" | replace: "; %%ISSUEREF%%", "" | replace: " (%%ISSUEREF%%)", "" | replace: "(%%ISSUEREF%%)", "" | replace: "(%%ISSUEREF%%, ", "(" | replace: "(%%ISSUEREF%%; ", "(" | replace: "%%ISSUEREF%%", "" %}
+{% assign kaesten_teile = mdbody | split: "<!--kaesten-->" %}
+{%- capture mdbody -%}
+{%- for kaesten_teil in kaesten_teile -%}
+{%- if forloop.first -%}{{ kaesten_teil }}{%- else -%}
+{%- assign kaesten_drin = kaesten_teil | split: "<!--/kaesten-->" | first -%}
+{{ kaesten_teil | remove_first: kaesten_drin | remove_first: "<!--/kaesten-->" }}
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{% assign kaesten_h3 = kaesten_nl | append: "### " %}
+{% assign kaesten_teile = mdbody | split: kaesten_h3 %}
+{%- capture mdbody -%}
+{%- for kaesten_teil in kaesten_teile -%}
+{%- if forloop.first -%}{{ kaesten_teil }}{%- else -%}
+{%- assign kaesten_anfang = kaesten_teil | slice: 0, 13 -%}
+{%- unless kaesten_anfang == "Offene Punkte" -%}{{ kaesten_h3 }}{{ kaesten_teil }}{%- endunless -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{% else %}
+{% assign mdbody = mdbody | remove: "<!--kaesten-->" | remove: "<!--/kaesten-->" %}
+{% endif %}
+{% capture toc-content %} <!-- white space is critical inside of capture -->
+<div class="markdown-toc" markdown="1">
+{:toc}
+* This will not be displayed
+</div>
+{{ mdbody }}
+{% endcapture %}
+
+{% capture no-toc-content %} <!-- white space is critical inside of capture -->
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+{{ mdbody }}
+{% endcapture %}
+
+{% assign teststring  = no-toc-content | markdownify | remove: '###### ' | remove: '##### '| remove: '#### ' | replace: "<h3", "### " | remove_first: '### ' %}
+{% assign h3headers = "### " %}
+
+{% if teststring contains h3headers %}
+    {{ toc-content | markdownify }}
+{% else %}
+    {{ no-toc-content | markdownify }}
+{% endif %}
+
+</div>
+{% include fragment-pageend.html lang=include.lang %}

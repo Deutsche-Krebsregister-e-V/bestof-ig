@@ -1,0 +1,42 @@
+name: Version Check
+
+# Zeigt an jedem PR, ob die Versionsentscheidung vollständig ist: genau ein Label
+# version:major|minor|patch|none und, außer bei none, eine Release Note in der
+# Beschreibung. Bewusst ohne Pfadfilter und getrennt vom IG-Build, damit Label und
+# Text sofort geprüft werden, ohne den IG zu bauen.
+#
+# GitHub Free sperrt den Merge damit nicht, siehe README (Version und Release Notes).
+
+on:
+  pull_request:
+    branches: [ main ]
+    types: [ opened, edited, reopened, synchronize, labeled, unlabeled ]
+
+concurrency:
+  group: version-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  version-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: false
+
+      - name: Test version logic
+        run: node --test .github/scripts/version-bump.test.js
+
+      - name: Check version decision
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { checkPullRequest } =
+              require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/version-bump.js`);
+            await checkPullRequest({ github, core, context });

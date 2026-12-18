@@ -1,0 +1,27 @@
+{%- comment -%}
+Inline-Badge für die Ausbaustufe eines Artefakts, Abschnitts oder einer Tabellenzeile.
+Parameter:
+  stufe  "mvp" (MVP-Umsetzungsbaseline), "voll" (Vollausbau der MDP) oder "uc" (nur bei freigegebenem Use Case) – Pflicht
+  text   abweichende Beschriftung, z. B. "MVP (optional)" (optional)
+Gibt genau ein <a>-Element ohne Zeilenumbruch aus, damit das Badge in Tabellenzellen und Überschriften funktioniert.
+Verwendung und Beispiele: README.md, Abschnitt "Ausbaustufen kennzeichnen".
+{%- endcomment -%}
+{%- assign st_key = include.stufe | downcase | strip -%}
+{%- if st_key == "vollausbau" -%}{%- assign st_key = "voll" -%}{%- endif -%}
+{%- if st_key == "mvp" -%}
+  {%- assign st_label = "MVP" -%}
+  {%- assign st_title = "MVP-Umsetzungsbaseline: verbindlich im ersten Ausbauschritt" -%}
+{%- elsif st_key == "voll" -%}
+  {%- assign st_label = "Vollausbau" -%}
+  {%- assign st_title = "Vollausbau: im ersten Ausbauschritt nicht gefordert" -%}
+{%- elsif st_key == "uc" -%}
+  {%- assign st_label = "Use Case" -%}
+  {%- assign st_title = "Nur bei freigegebenem Use Case verbindlich" -%}
+{%- else -%}
+  {%- assign st_key = "unbekannt" -%}
+  {%- assign st_label = "Stufe?" -%}
+  {%- assign st_title = "Unbekannte Ausbaustufe – Parameter stufe prüfen (mvp, voll, uc)" -%}
+{%- endif -%}
+{%- if include.text -%}{%- assign st_label = include.text -%}{%- endif -%}
+<a class="stufe stufe-{{ st_key }}" href="scope.html#ausbaustufen" no-external="true" title="{{ st_title }}">{{ st_label }}</a>
+{{- "" -}}

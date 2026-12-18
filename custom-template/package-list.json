@@ -1,0 +1,15 @@
+{
+  "package-id" : "de.gefyra.bestof.template",
+  "title" : "IG-Template für den Best-of-IG Krebsregister",
+  "canonical" : "https://ig.gefyra.de/fhir/templates/de.gefyra.bestof.template",
+  "introduction" : "IG-Template für den Best-of-IG Krebsregister",
+  "list" : [
+    {
+      "version" : "0.1.0",
+      "desc" : "Latest stable",
+      "path" : "https://build.fhir.org/ig/",
+      "status" : "ci-build",
+      "current" : true
+    }
+  ]
+}

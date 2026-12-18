@@ -1,0 +1,30 @@
+{%- comment -%}
+Bearbeitungsstand einer IG-Seite, gedacht als erste Zeile jeder Seite (vor stufe-legende.html).
+Parameter:
+  status  "ki"            KI-Entwurf, von den Autoren noch nicht bearbeitet
+          "in-bearbeitung" die Autoren überarbeiten die Seite gerade
+          "bearbeitet"     von den Autoren erstellt bzw. überarbeitet
+          Ein unbekannter Wert rendert einen roten Kasten "Seitenstatus unbekannt".
+Interne Notizen gehören NICHT in einen Parameter, sondern in einen comment-Block direkt unter dem Include;
+der erscheint nicht im gerenderten IG (Beispiel: README.md, Abschnitt seitenstatus.html).
+Der Marker <!--seitenstatus:<status>--> vor dem Kasten wird von seitenstatus-verweis.html ausgelesen.
+{%- endcomment -%}
+{%- case include.status -%}
+{%- when "ki" -%}
+  {%- assign ss_class = "seitenstatus seitenstatus-ki" -%}
+  {%- assign ss_label = "KI-Entwurf" -%}
+  {%- assign ss_text = "Diese Seite wurde automatisiert aus den Leistungsbeschreibungen abgeleitet und von den Autoren noch nicht bearbeitet. Inhalte können unvollständig oder falsch sein." -%}
+{%- when "in-bearbeitung" -%}
+  {%- assign ss_class = "seitenstatus seitenstatus-in-bearbeitung" -%}
+  {%- assign ss_label = "In Bearbeitung" -%}
+  {%- assign ss_text = "Diese Seite wird von den Autoren derzeit überarbeitet. Sie ist ein Entwurf und nicht freigegeben." -%}
+{%- when "bearbeitet" -%}
+  {%- assign ss_class = "seitenstatus seitenstatus-bearbeitet" -%}
+  {%- assign ss_label = "Von den Autoren bearbeitet" -%}
+  {%- assign ss_text = "Diese Seite wurde von den Autoren erstellt bzw. überarbeitet. Sie ist weiterhin ein Entwurf und nicht freigegeben." -%}
+{%- else -%}
+  {%- assign ss_class = "seitenstatus seitenstatus-unbekannt" -%}
+  {%- assign ss_label = "Seitenstatus unbekannt" -%}
+  {%- assign ss_text = "Parameter status fehlt oder ist ungültig (erlaubt: ki, in-bearbeitung, bearbeitet)." -%}
+{%- endcase -%}
+<!--seitenstatus:{{ include.status | default: "fehlt" }}--><div class="{{ ss_class }}"><span class="seitenstatus-label">{{ ss_label }}</span> <span class="seitenstatus-text">{{ ss_text }}</span></div>

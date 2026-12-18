@@ -1,0 +1,76 @@
+name: Remove IG preview
+
+# Räumt die Vorschau auf, die ig-publisher.yml auf GitHub Pages angelegt hat:
+# Der Ordner preview/<name>/ wird vom Branch gh-pages entfernt.
+#
+# Zwei Auslöser:
+#   * delete: Ein Arbeits-Branch wurde gelöscht (von Hand oder automatisch nach
+#     dem Merge eines PRs). Entfernt wird seine Vorschau; den Namen bildet
+#     .github/scripts/preview-name.sh, dasselbe Skript wie beim Veröffentlichen.
+#   * workflow_dispatch: Entfernt eine Vorschau, die der erste Auslöser nicht
+#     erfasst hat. Eingabe ist der Ordnername unter preview/ (steht in der
+#     Adresse der Vorschau).
+#
+# Beide Auslöser führen die Fassung dieses Workflows vom Default-Branch aus,
+# nie Code aus einem Arbeits-Branch. Der Build von main im Wurzelordner von
+# gh-pages wird nie angefasst.
+
+on:
+  delete:
+  workflow_dispatch:
+    inputs:
+      vorschau:
+        description: "Ordnername der Vorschau unter preview/ (z. B. js-profil-patient-1a2b)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'delete' &&
+       github.event.ref_type == 'branch' &&
+       github.event.ref != 'gh-pages' &&
+       github.event.ref != 'main') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/main')
+
+    steps:
+      # Ausgecheckt wird der Default-Branch, nicht der gelöschte Branch.
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: false
+
+      - name: Determine preview name
+        id: target
+        env:
+          DELETED_REF: ${{ github.event.ref }}
+          INPUT_NAME: ${{ inputs.vorschau }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "delete" ]; then
+            name="$(bash .github/scripts/preview-name.sh "$DELETED_REF")"
+            echo "Gelöschter Branch $DELETED_REF, Vorschau preview/$name/."
+          else
+            if ! printf '%s' "$INPUT_NAME" | grep -Eq '^[a-z0-9][a-z0-9-]*$'; then
+              echo "::error::Kein gültiger Vorschau-Name: $INPUT_NAME (nur a-z, 0-9 und -)."
+              exit 1
+            fi
+            name="$INPUT_NAME"
+            echo "Manueller Start, Vorschau preview/$name/."
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Remove preview from GitHub Pages
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          MODE: remove
+          TARGET_DIR: preview/${{ steps.target.outputs.name }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: bash .github/scripts/publish-pages.sh

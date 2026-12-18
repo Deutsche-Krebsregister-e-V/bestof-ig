@@ -1,0 +1,30 @@
+{%- comment -%}
+Zeigt den Bearbeitungsstand einer ANDEREN Seite an, auf deren Inhalt ein Abschnitt aufbaut, und einen Hinweis dazu.
+Parameter:
+  seite    Dateiname der Seite ohne Endung, z. B. "akteure" (Pflicht)
+  hinweis  Text unter der Statuszeile, Markdown erlaubt (optional)
+Vorgehen: Das Markdown-Include der Seite wird gerendert und der Marker <!--seitenstatus:<status>--> ausgelesen,
+den seitenstatus.html schreibt. Hat die Seite keinen Seitenstatus, erscheint "kein Seitenstatus gesetzt".
+Nicht auf die eigene Seite verweisen und keine gegenseitigen Verweise zweier Seiten anlegen (Endlosrekursion).
+{%- endcomment -%}
+{%- assign ssv_lang = include.lang | default: "de" -%}
+{%- assign ssv_html = include.seite | append: ".html" -%}
+{%- assign ssv_md = include.seite | append: ".md" -%}
+{%- assign ssv_self = page.path | split: "/" | last -%}
+{%- assign ssv_page = site.data.pages[ssv_html] -%}
+{%- assign ssv_title = ssv_page.titlelang[ssv_lang] | default: ssv_page.title | default: include.seite -%}
+{%- assign ssv_status = "fehlt" -%}
+{%- if ssv_html != ssv_self and ssv_page -%}
+  {%- capture ssv_body -%}{% include {{ ssv_md }} %}{%- endcapture -%}
+  {%- assign ssv_parts = ssv_body | split: "<!--seitenstatus:" -%}
+  {%- if ssv_parts.size > 1 -%}
+    {%- assign ssv_status = ssv_parts[1] | split: "-->" | first | strip -%}
+  {%- endif -%}
+{%- endif -%}
+{%- case ssv_status -%}
+{%- when "ki" -%}{%- assign ssv_label = "KI-Entwurf" -%}
+{%- when "in-bearbeitung" -%}{%- assign ssv_label = "In Bearbeitung" -%}
+{%- when "bearbeitet" -%}{%- assign ssv_label = "Von den Autoren bearbeitet" -%}
+{%- else -%}{%- assign ssv_label = "kein Seitenstatus gesetzt" -%}{%- assign ssv_status = "unbekannt" -%}
+{%- endcase -%}
+<div class="seitenstatus seitenstatus-verweis seitenstatus-{{ ssv_status }}"><span class="seitenstatus-label">Seite <a href="{{ ssv_html }}">{{ ssv_title | escape_once }}</a>: {{ ssv_label }}</span>{% if include.hinweis %}<div class="seitenstatus-text">{{ include.hinweis | markdownify }}</div>{% endif %}</div>

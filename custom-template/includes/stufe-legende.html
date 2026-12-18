@@ -1,0 +1,11 @@
+{%- comment -%}
+Kompakte Legende der Ausbaustufen, gedacht für den Seitenanfang jeder Seite, die Stufen-Badges verwendet.
+Ohne Parameter. Verlinkt auf die Definition der Stufen (scope.html#ausbaustufen).
+{%- endcomment -%}
+<div class="stufe-legende">
+<span class="stufe-legende-titel">Ausbaustufen auf dieser Seite:</span>
+<span class="stufe-legende-eintrag">{% include stufe.html stufe="mvp" %} verbindlich im MVP</span>
+<span class="stufe-legende-eintrag">{% include stufe.html stufe="voll" %} erst im Vollausbau der MDP</span>
+<span class="stufe-legende-eintrag">{% include stufe.html stufe="uc" %} nur bei freigegebenem Use Case</span>
+<a class="stufe-legende-link" href="scope.html#ausbaustufen" no-external="true">Definition der Stufen</a>
+</div>

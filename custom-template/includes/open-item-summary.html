@@ -1,0 +1,63 @@
+{%- comment -%}
+Übersicht aller Hinweis-Kästen (open-item.html) des IG, automatisch beim Build gesammelt.
+Ohne Parameter. Vorgehen: Für jede Seite aus site.data.pages wird das Markdown-Include der Seite gerendert,
+an den Markern <!--op-item--> zerlegt und jeder Kasten mit Link auf seine Fundstelle (Seite + Anker-ID) ausgegeben,
+getrennt nach offenen Punkten und Annahmen. Die eigene Seite wird übersprungen (sonst Endlosrekursion), ebenso
+die vom Publisher erzeugten Seiten ohne Markdown-Include (toc, artifacts, artifacts-table).
+Wenn der Build mit "Could not locate the included file" abbricht, fehlt ein Eintrag in dieser Ausschlussliste.
+Ist der Schalter hide-open-items gesetzt (site.data.veroeffentlichung.hideopenitems == "y"), gibt der Include nichts aus.
+Das Markdown bleibt unverändert; gedacht für eine Veröffentlichung ohne Kästen (siehe README, "Kästen ausblenden").
+{%- endcomment -%}
+{%- unless site.data.veroeffentlichung.hideopenitems == "y" -%}
+{%- assign opsum_lang = include.lang | default: "de" -%}
+{%- assign opsum_self = page.path | split: "/" | last -%}
+{%- assign opsum_skip = "toc.html,artifacts.html,artifacts-table.html,searchform.html" | split: "," -%}
+{%- assign opsum_open = "" -%}
+{%- assign opsum_annahme = "" -%}
+{%- assign opsum_n_open = 0 -%}
+{%- assign opsum_n_annahme = 0 -%}
+{%- assign opsum_pages = 0 -%}
+{%- for opsum_p in site.data.pages -%}
+  {%- assign opsum_file = opsum_p[0] -%}
+  {%- if opsum_file == opsum_self -%}{%- continue -%}{%- endif -%}
+  {%- if opsum_skip contains opsum_file -%}{%- continue -%}{%- endif -%}
+  {%- unless opsum_p[1].translated -%}{%- continue -%}{%- endunless -%}
+  {%- assign opsum_md = opsum_file | replace: ".html", ".md" -%}
+  {%- assign opsum_title = opsum_p[1].titlelang[opsum_lang] | default: opsum_p[1].title -%}
+  {%- capture opsum_body -%}{% include {{ opsum_md }} %}{%- endcapture -%}
+  {%- assign opsum_parts = opsum_body | split: "<!--op-item-->" -%}
+  {%- assign opsum_found = false -%}
+  {%- for opsum_part in opsum_parts -%}
+    {%- assign opsum_odd = forloop.index0 | modulo: 2 -%}
+    {%- if opsum_odd == 1 -%}
+      {%- assign opsum_found = true -%}
+      {%- assign opsum_id = opsum_part | split: 'id="' | last | split: '"' | first -%}
+      {%- capture opsum_item -%}
+<div class="op-fundstelle">Fundstelle: <a href="{{ opsum_file }}#{{ opsum_id }}">{{ opsum_title | escape_once }}</a></div>
+{{ opsum_part }}
+{%- endcapture -%}
+      {%- if opsum_part contains 'class="offener-punkt annahme"' -%}
+        {%- capture opsum_annahme -%}{{ opsum_annahme }}{{ opsum_item }}
+{%- endcapture -%}
+        {%- assign opsum_n_annahme = opsum_n_annahme | plus: 1 -%}
+      {%- else -%}
+        {%- capture opsum_open -%}{{ opsum_open }}{{ opsum_item }}
+{%- endcapture -%}
+        {%- assign opsum_n_open = opsum_n_open | plus: 1 -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if opsum_found -%}{%- assign opsum_pages = opsum_pages | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+<p class="op-summary-stand"><strong>{{ opsum_n_open }}</strong> offene Punkte und <strong>{{ opsum_n_annahme }}</strong> Annahmen auf <strong>{{ opsum_pages }}</strong> Seiten, automatisch beim Build gesammelt (Stand {{ site.data.fhir.genDate }}).</p>
+
+### Offene Punkte
+
+{% if opsum_n_open == 0 %}<p>Keine offenen Punkte markiert.</p>{% endif %}
+{{ opsum_open }}
+
+### Annahmen
+
+{% if opsum_n_annahme == 0 %}<p>Keine Annahmen markiert.</p>{% endif %}
+{{ opsum_annahme }}
+{%- endunless -%}

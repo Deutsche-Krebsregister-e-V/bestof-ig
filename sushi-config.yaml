@@ -1,0 +1,48 @@
+# ╭─────────────────────────Commonly Used ImplementationGuide Properties───────────────────────────╮
+# │  Weitere Eigenschaften: https://fshschool.org/docs/sushi/configuration/                        │
+# ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+# Paket-ID und Canonical sind vorläufig. Herausgeber ist vorerst Gefyra, perspektivisch der Deutsche Krebsregister e.V.
+id: de.dkr.bestof
+canonical: http://dkr.info/fhir/bestof
+name: BestOfDatensatzKrebsregister
+title: "Best of Datensatz Krebsregister"
+description: "FHIR-R4-Implementierungsleitfaden für die Übermittlung des Best-of-Datensatzes der Plattform § 65c von den Landeskrebsregistern an die meldenden Kliniken."
+status: draft # draft | active | retired | unknown
+version: 0.1.0
+fhirVersion: 4.0.1
+copyrightYear: 2026+
+releaseLabel: ci-build
+publisher:
+  name: Gefyra GmbH
+  url: https://gefyra.info/impressum/
+jurisdiction: urn:iso:std:iso:3166#DE "Germany"
+dependencies:
+  de.basisprofil.r4:
+    uri: http://fhir.de/ImplementationGuide/basisprofil-de-r4
+    version: 1.5.4
+
+pages:
+  index.md:
+    title: Einführung
+  artifacts.md:
+    title: FHIR-Artefakte
+  downloads.md:
+    title: Downloads
+  ReleaseNotes.md:
+    title: Release Notes
+  datenschutz.md:
+    title: Datenschutz
+
+menu:
+  Einführung: index.html
+  FHIR-Artefakte: artifacts.html
+  Downloads: downloads.html
+  Release Notes: ReleaseNotes.html
+
+instanceOptions:
+  manualSliceOrdering: true # true | false
+  setMetaProfile: always # always | never | inline-only | standalone-only
+
+parameters:
+  i18n-default-lang: de
+  path-data: input/data

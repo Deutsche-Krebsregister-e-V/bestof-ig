@@ -1,0 +1,10 @@
+{
+  "name": "Best of Datensatz Krebsregister IG",
+  "image": "ghcr.io/gefyra/igpublisher-devcontainer-image:latest",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "updateRemoteUserUID": true,
+  "overrideCommand": true,
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  }
+}

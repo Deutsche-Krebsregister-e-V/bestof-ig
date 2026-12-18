@@ -1,0 +1,63 @@
+#  Deutsche Konformitätssprache für die Conformance Statements dieses IG.
+#
+#  Der IG Publisher erkennt Conformance-Verben über die Schlüssel CONF_* aus
+#  rendering-phrases.properties. Die im Jar mitgelieferte Datei
+#  rendering-phrases_de.properties enthält diese Schlüssel nicht, deshalb fiele
+#  die Erkennung ohne diese Übersetzung auf die englischen Begriffe zurück.
+#
+#  Wichtig: einfache msgid/msgstr-Paare verwenden. Die gettext-Pluralform
+#  (msgid_plural mit msgstr[0]/msgstr[1]) lässt der Loader stillschweigend
+#  fallen, dann wird KEINE Aussage erkannt. Singular und Plural stehen deshalb
+#  als getrennte Schlüssel (CONF_* und CONF_*_PLURAL).
+#
+#  Wird über den Schalter -po geladen, siehe translations/README.md und
+#  .github/workflows/ig-publisher.yml. Ohne diesen Schalter bleibt die
+#  Conformance-Tabelle leer.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: rendering-phrases\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CONF_SHALL
+msgid "SHALL"
+msgstr "MUSS"
+
+#: CONF_SHALL_PLURAL
+msgid "SHALL"
+msgstr "MÜSSEN"
+
+#: CONF_SHALLNOT
+msgid "SHALL NOT"
+msgstr "DARF NICHT"
+
+#: CONF_SHALLNOT_PLURAL
+msgid "SHALL NOT"
+msgstr "DÜRFEN NICHT"
+
+#: CONF_SHOULD
+msgid "SHOULD"
+msgstr "SOLL"
+
+#: CONF_SHOULD_PLURAL
+msgid "SHOULD"
+msgstr "SOLLEN"
+
+#: CONF_SHOULDNOT
+msgid "SHOULD NOT"
+msgstr "SOLL NICHT"
+
+#: CONF_SHOULDNOT_PLURAL
+msgid "SHOULD NOT"
+msgstr "SOLLEN NICHT"
+
+#: CONF_MAY
+msgid "MAY"
+msgstr "KANN"
+
+#: CONF_MAY_PLURAL
+msgid "MAY"
+msgstr "KÖNNEN"

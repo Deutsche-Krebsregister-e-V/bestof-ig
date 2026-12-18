@@ -1,0 +1,10 @@
+{
+  "package-id": "de.dkr.bestof",
+  "title": "Best of Datensatz Krebsregister",
+  "category": "National Base",
+  "introduction": "FHIR-R4-Implementierungsleitfaden für die Übermittlung des Best-of-Datensatzes der Plattform § 65c von den Landeskrebsregistern an die meldenden Kliniken.",
+  "ci-build": "https://deutsche-krebsregister-e-v.github.io/bestof-ig",
+  "registry-description": "Übermittlung des Best-of-Datensatzes der Plattform § 65c von den Landeskrebsregistern an die meldenden Kliniken",
+  "registry-country": "de",
+  "registry-authority": "Deutsche Krebsregister e.V."
+}

@@ -1,0 +1,381 @@
+name: Release veröffentlichen
+
+# Offizielle Veröffentlichung einer Version nach dem HL7-Publikationsprozess
+# (IG Publisher -go-publish). Nur per Hand gestartet, nur auf main.
+#
+# Ablauf:
+#   1. Den Stand von main auschecken (oder, mit der Eingabe "tag", den Stand
+#      eines Versions-Tags wie v0.3.0) und den IG wie im normalen Build bauen;
+#      -go-publish setzt einen fertigen Build in ./output voraus (qa.json,
+#      package.tgz).
+#   2. publication-request.json erzeugen: feste Angaben aus
+#      publication/publication-request.json (Stand des Workflow-Commits), Version
+#      und Pfad aus sushi-config.yaml, Modus, Status, Reihe und Beschreibung aus
+#      den Eingaben.
+#   3. Das Webroot-Repo (WEB_REPO, siehe unten) auschecken und den Publisher die
+#      Version hineinschreiben lassen. Er baut den IG dafür noch einmal (bei
+#      "milestone" zweimal) mit der endgültigen Adresse.
+#   4. Das Ergebnis als Branch release/<paket>-<version> pushen und dort einen
+#      PR öffnen. Erst der Merge macht die Version zum Teil der Website.
+#
+# Das Übertragen zum Webserver gehört nicht zu diesem Workflow: Nach dem Merge
+# des PRs startet man im Webroot-Repo von Hand den Workflow "Veröffentlichen"
+# (SFTP).
+#
+# Benötigtes Secret:
+#   WEB_REPO_TOKEN   Contents: write und Pull requests: write auf das
+#                    Webroot-Repo (Fine-grained Personal Access Token oder
+#                    Token einer GitHub App)
+# Optionale Variable:
+#   WEB_REPO         owner/repo des Webroot-Repos,
+#                    Standard: Deutsche-Krebsregister-e-V/bestof-ig-webroot
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Leer = aktueller Stand von main. Sonst ein Versions-Tag, der veröffentlicht wird (z. B. v0.3.0)"
+        required: false
+        type: string
+        default: ""
+      modus:
+        description: "milestone = wird die aktuelle Fassung unter der Canonical; working = nur im Versionsordner; technical-correction = ersetzt die aktuelle Fassung mit Hinweis"
+        required: true
+        type: choice
+        default: milestone
+        options: [milestone, working, technical-correction]
+      status:
+        description: "Status der Version in der Versionshistorie"
+        required: true
+        type: choice
+        default: draft
+        options: [draft, trial-use, release, update, preview]
+      reihe:
+        description: "Reihe (sequence) in der Versionshistorie, z. B. Release 1"
+        required: true
+        type: string
+        default: "Release 1"
+      beschreibung:
+        description: "Beschreibung der Version für die Versionshistorie (ohne Anführungszeichen)"
+        required: true
+        type: string
+      erste_version:
+        description: "Erste Veröffentlichung dieses IGs (legt package-list.json neu an)"
+        required: true
+        type: boolean
+        default: false
+      kaesten_ausblenden:
+        description: "Kästen (offene Punkte, Annahmen) und die Seite Offene Punkte ausblenden"
+        required: true
+        type: boolean
+        default: true
+
+concurrency:
+  group: release-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    # Dasselbe Image wie im Build (ig-publisher.yml).
+    container:
+      image: ghcr.io/gefyra/ig-publisher-with-snapshot-support:latest
+    env:
+      IG_DIR: ig
+      WEB_DIR: web
+      WEB_REPO: ${{ vars.WEB_REPO || 'Deutsche-Krebsregister-e-V/bestof-ig-webroot' }}
+      TAG: ${{ inputs.tag }}
+      MODUS: ${{ inputs.modus }}
+      STATUS: ${{ inputs.status }}
+      REIHE: ${{ inputs.reihe }}
+      BESCHREIBUNG: ${{ inputs.beschreibung }}
+      ERSTE: ${{ inputs.erste_version }}
+
+    steps:
+      - name: Check inputs and secrets
+        env:
+          WEB_REPO_TOKEN: ${{ secrets.WEB_REPO_TOKEN }}
+        run: |
+          if [ -z "$WEB_REPO_TOKEN" ]; then
+            echo "::error::Secret WEB_REPO_TOKEN fehlt."
+            exit 1
+          fi
+          if [ -n "$TAG" ] && ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Kein Versions-Tag: $TAG (erwartet vX.Y.Z oder leer für main)."
+            exit 1
+          fi
+
+      - name: Checkout IG
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag != '' && format('refs/tags/{0}', inputs.tag) || 'refs/heads/main' }}
+          path: ${{ env.IG_DIR }}
+          submodules: false
+
+      # Der Container läuft als root, die Checkouts gehören dem Runner-User:
+      # ohne safe.directory verweigert git jede Operation im Workspace.
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory '*'
+
+      # Gibt es den Release-Branch im Webroot-Repo schon (ein früherer Lauf für
+      # dieselbe Version), scheitert der Push ganz am Ende. Deshalb vorab prüfen,
+      # bevor lange gebaut wird. Überschrieben wird nichts: den alten PR
+      # schließen und den Branch löschen, dann neu starten.
+      - name: Check that the release branch does not exist yet
+        env:
+          WEB_REPO_TOKEN: ${{ secrets.WEB_REPO_TOKEN }}
+        run: |
+          pkg="$(sed -n 's/^id:[ \t]*//p' "$IG_DIR/sushi-config.yaml" | tr -d '\r" ')"
+          version="$(sed -n 's/^version:[ \t]*//p' "$IG_DIR/sushi-config.yaml" | tr -d '\r" ')"
+          if [ -z "$pkg" ] || [ -z "$version" ]; then
+            echo "::error::id oder version in sushi-config.yaml nicht gefunden."
+            exit 1
+          fi
+          branch="release/$pkg-$version"
+          # Mit git statt gh: Der Job läuft im Publisher-Container, dort gibt es kein gh.
+          # git ls-remote --exit-code: 0 = Branch vorhanden, 2 = nicht vorhanden, sonst Fehler.
+          rc=0
+          git ls-remote --exit-code --heads "https://x-access-token:${WEB_REPO_TOKEN}@github.com/${WEB_REPO}" "refs/heads/$branch" > /dev/null 2> ls-remote.err || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            echo "::error::Im Webroot-Repo gibt es den Branch $branch schon (https://github.com/$WEB_REPO/tree/$branch). Den zugehörigen PR schließen und den Branch löschen, dann den Lauf neu starten."
+            exit 1
+          elif [ "$rc" -ne 2 ]; then
+            echo "::error::Das Webroot-Repo ließ sich nicht prüfen (git ls-remote endet mit $rc): $(cat ls-remote.err)"
+            exit 1
+          fi
+          echo "Branch $branch ist frei."
+
+      # Feste Angaben (publication/), Hilfsskripte und die Vorlage der
+      # Versionshistorie (custom-template/ig-history) kommen aus dem Commit
+      # dieses Laufs, nicht aus dem des Tags: Ältere Tags haben sie nicht oder
+      # in einer älteren Fassung.
+      - name: Checkout workflow commit
+        uses: actions/checkout@v7
+        with:
+          path: wf
+          submodules: false
+
+      - name: Restore FHIR package cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            /github/home/.fhir/packages
+            /root/.fhir/packages
+          key: fhir-packages-${{ hashFiles('ig/sushi-config.yaml') }}
+          restore-keys: |
+            fhir-packages-
+
+      # Für eine Veröffentlichung kein Weiterbauen ohne Pakete (anders als im Build).
+      - name: Download dependencies and generate snapshots
+        run: |
+          for registry in https://packages.fhir.org https://packages.simplifier.net; do
+            for versuch in 1 2 3; do
+              if fhir-pkg-tool --sushi-deps-file "$IG_DIR/sushi-config.yaml" --registry "$registry"; then
+                exit 0
+              fi
+              echo "Versuch $versuch mit $registry gescheitert"
+              sleep 20
+            done
+          done
+          echo "::error::FHIR-Pakete nicht ladbar."
+          exit 1
+
+      - name: Setup package cache for IG Publisher
+        run: |
+          mkdir -p /github/home/.fhir/packages /root/.fhir/packages
+          cp -r /github/home/.fhir/packages/. /root/.fhir/packages/
+
+      # Wie im Build: PlantUML braucht Graphviz für die meisten Diagramme.
+      - name: Install Graphviz for PlantUML
+        run: |
+          if command -v apt-get >/dev/null; then
+            apt-get update -qq && apt-get install -y -qq --no-install-recommends graphviz
+          elif command -v apk >/dev/null; then
+            apk add --no-cache graphviz
+          else
+            echo "::error::Weder apt-get noch apk vorhanden, Graphviz nicht installierbar"; exit 1
+          fi
+          dot -V
+          echo "GRAPHVIZ_DOT=$(command -v dot)" >> "$GITHUB_ENV"
+
+      # Die offizielle Veröffentlichung zeigt in der Regel keine Kästen, keine
+      # Issue-Verweise und nicht die Seite "Offene Punkte". Umgestellt wird nur
+      # der Checkout dieses Laufs.
+      - name: Hide open items
+        if: inputs.kaesten_ausblenden
+        run: |
+          # Ohne Pipe: In sh würde ein Fehler des Skripts hinter "| tee" untergehen.
+          bash wf/.github/scripts/hide-open-items.sh "$IG_DIR" > hide-open-items.log
+          cat hide-open-items.log
+          cat hide-open-items.log >> "$GITHUB_STEP_SUMMARY"
+
+      # Im Repo steht releaseLabel: ci-build, passend zum laufenden Build. Der
+      # Publisher übernimmt das Label auch bei -go-publish unverändert in die
+      # Kopfzeile jeder Seite ("0.3.0 - ci-build") und in die IG-Ressource. Die
+      # offizielle Veröffentlichung trägt deshalb den Status aus den Eingaben
+      # (draft, trial-use, release, update, preview); das sind zugleich die Werte,
+      # die der Publisher für releaseLabel kennt.
+      - name: Set release label
+        run: |
+          config="$IG_DIR/sushi-config.yaml"
+          if [ "$(grep -c '^releaseLabel:' "$config")" != "1" ]; then
+            echo "::error::sushi-config.yaml enthält releaseLabel nicht genau einmal."
+            exit 1
+          fi
+          sed -i "s/^releaseLabel:.*/releaseLabel: $STATUS/" "$config"
+          grep -n '^releaseLabel:' "$config"
+          if grep -q '^releaseLabel:.*ci-build' "$config"; then
+            echo "::error::releaseLabel ist noch ci-build."
+            exit 1
+          fi
+
+      # Bei -go-publish ruft der Publisher SUSHI mit --require-latest auf und bricht
+      # mit einer älteren Version ab. Deshalb die neueste Version, und zwar schon
+      # für den ersten Build, damit beide Builds dieselbe nutzen.
+      - name: Update SUSHI
+        run: |
+          npm install -g fsh-sushi@latest
+          sushi --version
+
+      - name: Run SUSHI
+        run: sushi "$IG_DIR"
+
+      # -trust-template: custom-template bringt eigene Skripte mit, siehe ig-publisher.yml.
+      - name: Build IG
+        run: igpublisher -ig "$IG_DIR" -no-sushi -po "$IG_DIR/translations/rendering-phrases-de.po" -trust-template "$GITHUB_WORKSPACE/$IG_DIR/custom-template"
+
+      # Setzt feste Angaben, Version, Pfad und Eingaben zusammen. Der Publisher
+      # prüft, dass Version und Pfad zum gebauten Paket passen.
+      - name: Create publication-request.json
+        id: request
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const igDir = path.join(process.env.GITHUB_WORKSPACE, process.env.IG_DIR);
+            const sushi = fs.readFileSync(path.join(igDir, 'sushi-config.yaml'), 'utf8');
+            const field = (name) => {
+              const m = sushi.match(new RegExp(`^${name}:\\s*["']?([^"'#\\s]+)`, 'm'));
+              if (!m) throw new Error(`${name} fehlt in sushi-config.yaml`);
+              return m[1];
+            };
+            const version = field('version');
+            const canonical = field('canonical').replace(/\/$/, '');
+            if (process.env.TAG && `v${version}` !== process.env.TAG) {
+              core.setFailed(`Tag ${process.env.TAG} passt nicht zur Version ${version} in sushi-config.yaml.`);
+              return;
+            }
+            // Feste Angaben aus dem Workflow-Commit, nicht aus dem Tag (ältere Tags haben die Datei nicht).
+            const base = JSON.parse(fs.readFileSync(path.join(process.env.GITHUB_WORKSPACE, 'wf', 'publication', 'publication-request.json'), 'utf8'));
+            if (base['package-id'] !== field('id')) {
+              core.setFailed(`package-id in publication/publication-request.json (${base['package-id']}) passt nicht zur id in sushi-config.yaml (${field('id')}).`);
+              return;
+            }
+            const request = {
+              ...base,
+              version,
+              path: `${canonical}/${version}`,
+              mode: process.env.MODUS,
+              status: process.env.STATUS,
+              sequence: process.env.REIHE,
+              desc: process.env.BESCHREIBUNG,
+              first: process.env.ERSTE === 'true',
+            };
+            fs.writeFileSync(path.join(igDir, 'publication-request.json'), JSON.stringify(request, null, 2) + '\n');
+            core.info(JSON.stringify(request, null, 2));
+            core.setOutput('package', base['package-id']);
+            core.setOutput('version', version);
+
+      - name: Checkout webroot repo
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.WEB_REPO }}
+          token: ${{ secrets.WEB_REPO_TOKEN }}
+          path: ${{ env.WEB_DIR }}
+
+      # -go-publish verlangt absolute Pfade. -registry braucht eine Datei; ein
+      # Eintrag im FHIR-IG-Verzeichnis ist vorerst nicht vorgesehen, deshalb eine
+      # leere Datei, die nach dem Lauf verworfen wird. -history ist die Vorlage
+      # der Versionshistorie, -templates ihr Kopf und Fuß. -po: dieselben
+      # deutschen Texte wie im Build; der Publisher lädt sie vor dem Start und
+      # nutzt sie in seinen eigenen Builds.
+      - name: Publish into webroot repo
+        run: |
+          ws="$GITHUB_WORKSPACE"
+          work="$RUNNER_TEMP/publish"
+          mkdir -p "$work/temp" "$work/zips"
+          printf '{\n  "formatVersion": "1",\n  "guides": []\n}\n' > "$work/fhir-ig-list.json"
+          igpublisher -go-publish \
+            -source "$ws/$IG_DIR" \
+            -web "$ws/$WEB_DIR" \
+            -registry "$work/fhir-ig-list.json" \
+            -history "$ws/wf/custom-template/ig-history" \
+            -templates "$ws/wf/custom-template/ig-history/bestof" \
+            -temp "$work/temp" \
+            -zips "$work/zips" \
+            -po "$ws/$IG_DIR/translations/rendering-phrases-de.po" \
+            2>&1 | tee "$work/zips/go-publish.log"
+          if ! grep -q "Finished Publishing" "$work/zips/go-publish.log"; then
+            echo "::error::Der Publisher hat die Veröffentlichung nicht abgeschlossen, siehe Log."
+            exit 1
+          fi
+
+      - name: Upload publication log and zips
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: go-publish-${{ steps.request.outputs.version || 'log' }}
+          path: ${{ runner.temp }}/publish/zips
+          retention-days: 7
+
+      - name: Push release branch
+        id: push
+        env:
+          PKG: ${{ steps.request.outputs.package }}
+          VERSION: ${{ steps.request.outputs.version }}
+        working-directory: ${{ env.WEB_DIR }}
+        run: |
+          branch="release/$PKG-$VERSION"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "::error::Der Publisher hat nichts im Webroot-Repo geändert."
+            exit 1
+          fi
+          git commit -q -m "$PKG $VERSION veröffentlichen"
+          git push origin "$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Open pull request
+        uses: actions/github-script@v9
+        env:
+          BRANCH: ${{ steps.push.outputs.branch }}
+          PKG: ${{ steps.request.outputs.package }}
+          VERSION: ${{ steps.request.outputs.version }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          github-token: ${{ secrets.WEB_REPO_TOKEN }}
+          script: |
+            const [owner, repo] = process.env.WEB_REPO.split('/');
+            const { data: pr } = await github.rest.pulls.create({
+              owner, repo,
+              head: process.env.BRANCH,
+              base: 'main',
+              title: `${process.env.PKG} ${process.env.VERSION} veröffentlichen`,
+              body: [
+                `Erzeugt vom IG Publisher (\`-go-publish\`, Modus \`${process.env.MODUS}\`) im Lauf ${process.env.RUN_URL}.`,
+                '',
+                'Vor dem Merge prüfen: Versionsordner, `package-list.json`, `history.html` und, bei `milestone`, die aktuelle Fassung unter der Canonical.',
+                'Log und Archive liegen als Artefakt am Lauf.',
+              ].join('\n'),
+            });
+            core.notice(`PR im Webroot-Repo: ${pr.html_url}`);
+            await core.summary.addRaw(`PR im Webroot-Repo: ${pr.html_url}\n`).write();

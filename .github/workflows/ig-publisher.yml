@@ -1,0 +1,600 @@
+name: Build and Publish IG
+
+# Baut den Implementation Guide (HL7 IG Publisher) und veröffentlicht das
+# Ergebnis je nach Ereignis auf GitHub Pages (Branch 'gh-pages'):
+#   * Bei Push auf einen Arbeits-Branch (jeder Branch außer main, gh-pages und
+#     dependabot/*): bauen und den Build als Vorschau unter
+#     <pages>/preview/<name>/ ablegen; den Namen bildet
+#     .github/scripts/preview-name.sh aus dem Branch-Namen. Der Link steht in
+#     der Zusammenfassung des Laufs und, wenn es zum Branch einen offenen PR
+#     gibt, als Kommentar im PR. Wird der Branch gelöscht (auch automatisch nach
+#     dem Merge), entfernt ig-preview-cleanup.yml die Vorschau wieder.
+#   * Bei jedem PR gegen main: bauen, validieren und das Ergebnis als Kommentar
+#     in den PR schreiben. Veröffentlicht wird hier nichts, die Vorschau kommt
+#     aus dem Push-Lauf desselben Branches. Wird ein PR erst nach dem letzten
+#     Push geöffnet, verlinkt preview-link die schon bestehende Vorschau.
+#   * Bei Push auf main: zuerst die Version nach der Entscheidung im PR erhöhen
+#     und die Release Notes ergänzen (Job version, stoppt ohne Entscheidung den
+#     Lauf), dann bauen, den fertigen Build samt full-ig.zip in den Wurzelordner
+#     von gh-pages legen und das full-ig.zip zusätzlich als GitHub Release
+#     bereitstellen. Vorschauen bleiben ohne ZIP.
+#
+# Der Branch 'gh-pages' enthält nur statische Builds (immer genau ein Commit,
+# siehe .github/scripts/publish-pages.sh) und ist die Quelle von GitHub Pages.
+# Alles dort ist öffentlich, auch die Vorschauen.
+#
+# Die offizielle Veröffentlichung einer Version (-go-publish) ist ein eigener,
+# von Hand gestarteter Workflow: release-publish.yml.
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'input/**'
+      - 'sushi-config.yaml'
+      - 'ig.ini'
+      - 'custom-template/**'
+      - '.github/workflows/ig-publisher.yml'
+      - '.github/scripts/**'
+  # main = Produktion, jeder andere Branch = Vorschau. Ausgenommen sind die
+  # Ziel-Branches der Veröffentlichung selbst und Dependabot: dessen Push-Läufe
+  # bekommen keine Secrets und nur ein Lese-Token, sein PR wird aber über
+  # pull_request gebaut und validiert.
+  push:
+    branches-ignore:
+      - 'gh-pages'
+      - 'dependabot/**'
+    paths:
+      - 'input/**'
+      - 'sushi-config.yaml'
+      - 'ig.ini'
+      - 'custom-template/**'
+      - '.github/workflows/ig-publisher.yml'
+      - '.github/scripts/**'
+  # Manueller Force-Build: läuft unabhängig von geänderten Pfaden.
+  # Auf main folgen Publish und Release, auf einem anderen Branch die Vorschau.
+  workflow_dispatch:
+    inputs:
+      direct_level:
+        description: 'Nur für direkte Pushes auf main ohne PR: Stufe'
+        type: choice
+        default: ''
+        options: ['', 'major', 'minor', 'patch', 'none']
+      direct_note:
+        description: 'Nur für direkte Pushes auf main ohne PR: Release Note, z. B. - `fix` Text'
+        type: string
+        default: ''
+
+# Pro Branch nur ein Lauf gleichzeitig; neue Läufe brechen laufende ab
+concurrency:
+  group: ig-publisher-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  # PR comments go through the issues API, hence both scopes.
+  issues: write
+  pull-requests: write
+
+jobs:
+  # Der IG Publisher bricht sofort ab, wenn er das CapabilityStatement des
+  # Terminologieservers nicht abrufen kann. Dieser Job prüft den Server vorher
+  # (drei Versuche im Abstand von zehn Sekunden). Ist er nicht erreichbar, baut
+  # der Build-Job ohne Terminologieserver (-tx n/a): ohne Code-Validierung und
+  # ohne Expansionen externer ValueSets. Das steht dann in der Zusammenfassung
+  # des Laufs und, im pull_request-Lauf, als Kommentar im PR. Der nächste Lauf,
+  # der den Server erreicht, löscht den Kommentar. Der Push-Lauf desselben
+  # Commits kommentiert nicht, damit nicht zwei Läufe denselben Kommentar
+  # schreiben. Ausnahme main: Dort wird nur ein vollständiger Build
+  # veröffentlicht, der Lauf wird also rot, ohne den Build zu starten.
+  tx-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TX_SERVER: https://tx.fhir.org
+    outputs:
+      # 'up' oder 'down'
+      tx: ${{ steps.check.outputs.tx }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: false
+
+      - name: Check terminology server
+        id: check
+        uses: actions/github-script@v9
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          # Auf main kein Build ohne Terminologieserver, siehe oben.
+          OFFLINE_BUILD: ${{ github.ref != 'refs/heads/main' }}
+        with:
+          script: |
+            const { ensureTx } =
+              require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/tx-health.js`);
+            const { owner, repo } = context.repo;
+
+            const up = await ensureTx({
+              github, core, owner, repo,
+              // Leer bei push und workflow_dispatch: dann kein Kommentar.
+              prNumber: Number(process.env.PR_NUMBER) || null,
+              server: process.env.TX_SERVER,
+              runUrl: process.env.RUN_URL,
+              offlineBuild: process.env.OFFLINE_BUILD === 'true',
+            });
+            core.setOutput('tx', up ? 'up' : 'down');
+            if (!up && process.env.OFFLINE_BUILD !== 'true') {
+              core.setFailed(`${process.env.TX_SERVER} is not reachable; build skipped on main. Re-run later.`);
+            } else if (!up) {
+              core.warning(`${process.env.TX_SERVER} is not reachable; building without terminology server (-tx n/a).`);
+            }
+
+  # Erhöht auf main die Version und ergänzt die Release Notes, bevor gebaut wird,
+  # damit der Build die neue Version trägt. Fehlt für eine Änderung die
+  # Entscheidung, wird der Job rot und es folgt weder Build noch Publish. Mehr
+  # dazu in .github/scripts/version-bump.js. Der Job läuft bei jedem Ereignis und
+  # tut außerhalb von main nichts: Ein übersprungener Job in der Kette von needs
+  # würde auch preview und publish überspringen.
+  version:
+    needs: tx-health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      # Zu bauender Commit auf main, sonst leer (Checkout nimmt dann den Standard).
+      sha: ${{ steps.bump.outputs.sha }}
+
+    steps:
+      - name: Checkout
+        if: github.ref == 'refs/heads/main'
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          # Die ganze Historie: das Skript sucht den letzten Bump-Commit.
+          fetch-depth: 0
+          submodules: false
+
+      - name: Bump version and extend release notes
+        id: bump
+        if: github.ref == 'refs/heads/main'
+        uses: actions/github-script@v9
+        env:
+          DIRECT_LEVEL: ${{ inputs.direct_level }}
+          DIRECT_NOTE: ${{ inputs.direct_note }}
+        with:
+          script: |
+            const { bumpMain } =
+              require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/version-bump.js`);
+            const sha = await bumpMain({ github, core, context });
+            if (sha) core.setOutput('sha', sha);
+
+  build:
+    needs: [tx-health, version]
+    runs-on: ubuntu-latest
+    # Snapshot-Support-Image: die deutschen Basisprofile (de.basisprofil.r4) und
+    # ISiK liefern ihre StructureDefinitions nur als Differential ohne Snapshot.
+    # SUSHI braucht für abgeleitete Profile aber den Snapshot des Parents und
+    # generiert ihn für Fremdpakete nicht selbst -> fhir-pkg-tool erzeugt ihn vorab.
+    # :latest, damit neue Publisher-Versionen ohne eigenen PR ankommen. Bricht ein
+    # neuer Publisher den Build, hier vorübergehend auf einen Tag pinnen
+    # (ghcr.io/gefyra/ig-publisher-with-snapshot-support:v<publisher>-pkg-…).
+    # Ab 3.0.0 enthält die qa.xml ein leeres <entry/>, wenn es keine Linkfehler
+    # gibt; validation-outcome-markdown-renderer überspringt es ab 1.5.1.
+    container:
+      image: ghcr.io/gefyra/ig-publisher-with-snapshot-support:latest
+    env:
+      INPUT_DIR: .
+      # Leer, wenn tx-health den Terminologieserver erreicht hat.
+      TX_OPTION: ${{ needs.tx-health.outputs.tx == 'down' && '-tx n/a' || '' }}
+    outputs:
+      validation: ${{ steps.validation.outcome }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+          submodules: false
+
+      # custom-template liegt als normaler Ordner im Repo (kein Submodule).
+      # Der Container läuft als root, der Checkout gehört dem Runner-User:
+      # ohne safe.directory verweigert git jede Operation im Workspace.
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      # FHIR-Pakete aus früheren Läufen wiederherstellen. Was im Cache liegt,
+      # laden fhir-pkg-tool und IG Publisher nicht erneut; fällt die Registry
+      # (packages.fhir.org) aus, baut der IG dann trotzdem. Gespeichert wird
+      # am Ende eines erfolgreichen Jobs, neu nur bei geänderten Dependencies.
+      - name: Restore FHIR package cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            /github/home/.fhir/packages
+            /root/.fhir/packages
+          key: fhir-packages-${{ hashFiles('sushi-config.yaml') }}
+          restore-keys: |
+            fhir-packages-
+
+      # Dependencies laden und fehlende Snapshots in den Paketen erzeugen.
+      # packages.fhir.org fällt zeitweise aus ("Unable to resolve package id"),
+      # deshalb mehrere Versuche und Simplifier als zweite Registry. Scheitern
+      # alle, läuft der Build weiter: Die Seiten entstehen trotzdem, nur die
+      # Profile können fehlerhaft sein (siehe Run SUSHI).
+      - name: Download dependencies and generate snapshots
+        id: pakete
+        run: |
+          for registry in https://packages.fhir.org https://packages.simplifier.net; do
+            for versuch in 1 2 3; do
+              if fhir-pkg-tool --sushi-deps-file ${{ env.INPUT_DIR }}/sushi-config.yaml --registry "$registry"; then
+                echo "ok=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              echo "Versuch $versuch mit $registry gescheitert"
+              sleep 20
+            done
+          done
+          echo "ok=false" >> "$GITHUB_OUTPUT"
+          echo "::warning::FHIR-Pakete nicht ladbar (packages.fhir.org und Simplifier). Der Build läuft ohne Snapshots weiter; Profile können fehlerhaft sein."
+
+      # Paket-Cache an den vom IG Publisher erwarteten Ort spiegeln
+      - name: Setup package cache for IG Publisher
+        run: |
+          mkdir -p /github/home/.fhir/packages /root/.fhir/packages
+          cp -r /github/home/.fhir/packages/. /root/.fhir/packages/
+
+      # FSH-Quellen zu FHIR-Ressourcen konvertieren. Fehlen die Pakete, meldet
+      # SUSHI Fehler bei den abgeleiteten Profilen; der Build läuft dann weiter,
+      # damit die Seiten trotzdem erscheinen. Mit Paketen bricht ein
+      # SUSHI-Fehler den Build wie bisher ab.
+      - name: Run SUSHI
+        continue-on-error: ${{ steps.pakete.outputs.ok != 'true' }}
+        run: sushi ${{ env.INPUT_DIR }}
+
+      # PlantUML braucht Graphviz (dot) für alle Diagramme außer Sequenzdiagrammen, hier
+      # input/images-source/systemrollen.plantuml auf der Seite Architektur. Das Image bringt
+      # es nicht mit; ohne dot rendert PlantUML statt der Abbildung den Text "Cannot find
+      # Graphviz". GRAPHVIZ_DOT zeigt PlantUML den Pfad, der Build-Schritt erbt die Variable.
+      - name: Install Graphviz for PlantUML
+        run: |
+          if command -v apt-get >/dev/null; then
+            apt-get update -qq && apt-get install -y -qq --no-install-recommends graphviz
+          elif command -v apk >/dev/null; then
+            apk add --no-cache graphviz
+          else
+            echo "::error::Weder apt-get noch apk vorhanden, Graphviz nicht installierbar"; exit 1
+          fi
+          dot -V
+          echo "GRAPHVIZ_DOT=$(command -v dot)" >> "$GITHUB_ENV"
+
+      # Vollständigen IG-Publisher-Build ausführen (Output landet in ./output)
+      # -po lädt die deutsche Konformitätssprache (MUSS/SOLL/KANN) für die
+      # Conformance Statements; ohne den Schalter steht in der Conformance-Tabelle
+      # bei jeder Aussage "Unknown Conformance". Siehe translations/README.md
+      # TX_OPTION ist "-tx n/a", wenn tx-health den Terminologieserver nicht
+      # erreicht hat; bewusst ohne Anführungszeichen, damit es zwei Argumente werden.
+      # -no-sushi: SUSHI lief schon im eigenen Schritt (nach allen Änderungen an
+      # sushi-config.yaml); der Publisher würde es sonst ein zweites Mal ausführen.
+      # -trust-template: Seit Publisher 3.0.8 laufen Templates mit eigenen Skripten (scripts/ant.xml) nur, wenn sie
+      # ausdrücklich als vertrauenswürdig markiert sind. custom-template liegt in diesem Repo und wird mit ihm geprüft.
+      - name: Build IG
+        run: igpublisher -ig ${{ env.INPUT_DIR }} -no-sushi -po ${{ env.INPUT_DIR }}/translations/rendering-phrases-de.po -trust-template "$(pwd)/custom-template" $TX_OPTION
+
+      # Ein PlantUML-Fehler bricht den Publisher nicht ab, sondern landet als Text im Bild.
+      # Der Schritt meldet das als Fehler-Annotation, blockiert die Veröffentlichung aber nicht.
+      - name: Check PlantUML diagrams
+        continue-on-error: true
+        run: |
+          if grep -rl "Cannot find Graphviz" ${{ env.INPUT_DIR }}/output --include='*.html' --include='*.svg'; then
+            echo "::error::PlantUML konnte Graphviz nicht finden, siehe Dateien oben"; exit 1
+          fi
+
+      # Kompletten Output inkl. full-ig.zip für die Folgejobs bereitstellen.
+      # Das ZIP wird erst beim Publish/Release getrennt behandelt.
+      - name: Upload IG Build Results
+        uses: actions/upload-artifact@v7
+        with:
+          name: fhir-ig
+          path: ${{ env.INPUT_DIR }}/output
+          include-hidden-files: true
+          # Nur fuer die Folgejobs desselben Laufs gebraucht; 90 Tage Standard sprengen die
+          # 500-MB-Quota der Org (Free-Plan) nach wenigen Wochen.
+          retention-days: 1
+
+      # Der Publisher meldet Validierungsergebnisse in qa.xml statt über seinen
+      # Exit-Code -- ohne diesen Schritt liefe ein Build mit Fehlern grün durch.
+      # Der Renderer erzeugt Annotationen im Diff und eine Fundtabelle und laesst
+      # den Job scheitern, sobald ein Fehler die Filter ueberlebt.
+      - name: Check IG validation results
+        id: validation
+        # Ein Validierungsfehler ist eine Aussage ueber den IG, kein Build-Fehler.
+        # Wuerde er den Job abbrechen, entfiele das Veroeffentlichen -- also genau
+        # die gerenderte Ausgabe, an der man die Fehler nachvollzieht. Der Lauf
+        # wird stattdessen am Ende ueber validation-gate rot.
+        continue-on-error: true
+        uses: patrick-werner/validation-outcome-markdown-renderer@v1
+        with:
+          # qa.xml ist das OperationOutcome-Bundle des Publishers; der Renderer
+          # erkennt XML am Inhalt und liest es unveraendert.
+          bundle-file: ${{ env.INPUT_DIR }}/output/qa.xml
+          # Warnungen werden angezeigt, brechen den Build aber nicht. Gewollte
+          # Warnungen gehoeren in input/ignoreWarnings.txt, das der Publisher
+          # vorher anwendet.
+          include: warnings
+          # Wird auch geschrieben, wenn der Schritt fehlschlaegt -- genau dann
+          # ist der Bericht am wichtigsten.
+          pr-summary-path: pr-summary.md
+
+      # Jeder PR baut hier ueber sein eigenes pull_request-Ereignis, der Lauf
+      # kennt die PR-Nummer also bereits. Laeuft auch nach fehlgeschlagener
+      # Validierung, nur nicht bei Abbruch.
+      - name: Upsert PR comment with validation results
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        uses: actions/github-script@v9
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          SUMMARY_PATH: pr-summary.md
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { buildBody, upsertComment } =
+              require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/pr-comment.js`);
+            const { owner, repo } = context.repo;
+
+            // Fehlt, wenn der Build vor der Validierung abgebrochen ist.
+            let validation = '';
+            try {
+              validation = fs.readFileSync(process.env.SUMMARY_PATH, 'utf8');
+            } catch {
+              core.info('No validation summary found; skipping PR comment.');
+              return;
+            }
+
+            const body = buildBody({ validation, runUrl: process.env.RUN_URL });
+            if (!body) {
+              core.info('Validation summary is empty; skipping PR comment.');
+              return;
+            }
+
+            await upsertComment({
+              github, core, owner, repo,
+              prNumber: Number(process.env.PR_NUMBER),
+              body,
+            });
+
+  # Vorschau je Branch: gleicher Build wie auf main, aber im Ordner
+  # preview/<name>/ des Branches gh-pages, erreichbar unter
+  # <pages>/preview/<name>/. <pages> ist https://<owner>.github.io/<repo> oder,
+  # mit eigener Domain, die Repo-Variable PAGES_BASE_URL. Branches aus Forks
+  # lösen hier keinen Push-Lauf aus und bekommen deshalb keine Vorschau.
+  preview:
+    needs: build
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref_type == 'branch' &&
+      github.ref != 'refs/heads/main' &&
+      github.ref_name != 'gh-pages'
+    concurrency:
+      group: ig-preview-${{ github.ref }}
+      cancel-in-progress: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: false
+
+      - name: Determine preview name
+        id: target
+        env:
+          SOURCE_BRANCH: ${{ github.ref_name }}
+        run: |
+          name="$(bash .github/scripts/preview-name.sh "$SOURCE_BRANCH")"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Vorschau für $SOURCE_BRANCH: preview/$name/"
+
+      - name: Download IG Build Results
+        uses: actions/download-artifact@v8
+        with:
+          name: fhir-ig
+          path: ig-output
+
+      - name: Publish build to GitHub Pages preview
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          IG_OUTPUT_DIR: ig-output
+          TARGET_DIR: preview/${{ steps.target.outputs.name }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: bash .github/scripts/publish-pages.sh
+
+      # Der Link steht immer in der Zusammenfassung des Laufs und zusätzlich als
+      # Kommentar in jedem offenen PR dieses Branches (meist keiner oder einer).
+      - name: Write preview link to summary and PR comment
+        uses: actions/github-script@v9
+        env:
+          SOURCE_BRANCH: ${{ github.ref_name }}
+          PREVIEW_NAME: ${{ steps.target.outputs.name }}
+          PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+        with:
+          script: |
+            const { PREVIEW_MARKER, buildPreviewBody, pagesBaseUrl, openPullRequestsForBranch, upsertComment } =
+              require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/pr-comment.js`);
+            const { owner, repo } = context.repo;
+            const source = process.env.SOURCE_BRANCH;
+
+            const body = buildPreviewBody({
+              baseUrl: pagesBaseUrl({ owner, repo, override: process.env.PAGES_BASE_URL }),
+              name: process.env.PREVIEW_NAME,
+              sha: context.sha,
+              source,
+            });
+            await core.summary.addRaw(body).write();
+
+            const prs = await openPullRequestsForBranch({ github, owner, repo, branch: source });
+            if (prs.length === 0) {
+              core.info(`No open PR for ${source}; link is in the job summary only.`);
+            }
+            for (const pr of prs) {
+              await upsertComment({
+                github, core, owner, repo,
+                prNumber: pr.number,
+                marker: PREVIEW_MARKER,
+                body,
+              });
+            }
+
+  # Wird ein PR erst nach dem letzten Push geöffnet, fand der Push-Lauf noch
+  # keinen PR und hat den Link nur in seine Zusammenfassung geschrieben. Dieser
+  # Job veröffentlicht nichts, er verlinkt nur eine schon bestehende Vorschau.
+  # Existiert sie noch nicht, ergänzt der laufende Push-Lauf den Kommentar
+  # selbst.
+  preview-link:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'pull_request' &&
+      (github.event.action == 'opened' || github.event.action == 'reopened') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: false
+
+      - name: Determine preview name
+        id: target
+        env:
+          SOURCE_BRANCH: ${{ github.head_ref }}
+        run: echo "name=$(bash .github/scripts/preview-name.sh "$SOURCE_BRANCH")" >> "$GITHUB_OUTPUT"
+
+      - name: Link existing preview in PR comment
+        uses: actions/github-script@v9
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          SOURCE_BRANCH: ${{ github.head_ref }}
+          PREVIEW_NAME: ${{ steps.target.outputs.name }}
+          PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+        with:
+          script: |
+            const { PREVIEW_MARKER, buildPreviewBody, pagesBaseUrl, upsertComment } =
+              require(`${process.env.GITHUB_WORKSPACE}/.github/scripts/pr-comment.js`);
+            const { owner, repo } = context.repo;
+            const name = process.env.PREVIEW_NAME;
+
+            // publish-pages.sh legt in jede Vorschau die Datei .ig-build mit dem
+            // Commit, aus dem sie gebaut wurde.
+            let sha;
+            try {
+              const { data } = await github.rest.repos.getContent({
+                owner, repo, ref: 'gh-pages', path: `preview/${name}/.ig-build`,
+              });
+              sha = Buffer.from(data.content, 'base64').toString('utf8').trim();
+            } catch (error) {
+              if (error.status === 404) {
+                core.info(`Preview ${name} does not exist yet; the push run will add the link.`);
+                return;
+              }
+              throw error;
+            }
+
+            await upsertComment({
+              github, core, owner, repo,
+              prNumber: Number(process.env.PR_NUMBER),
+              marker: PREVIEW_MARKER,
+              body: buildPreviewBody({
+                baseUrl: pagesBaseUrl({ owner, repo, override: process.env.PAGES_BASE_URL }),
+                name,
+                sha,
+                source: process.env.SOURCE_BRANCH,
+              }),
+            });
+
+  publish:
+    needs: [build, version]
+    runs-on: ubuntu-latest
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    # Nie zwei Läufe von main gleichzeitig veröffentlichen lassen
+    concurrency:
+      group: ig-publish-main
+      cancel-in-progress: false
+
+    steps:
+      # Der Publish-Job verarbeitet nur den fertigen Build-Output aus dem
+      # Artefakt und braucht nur das automatische github.token.
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+          submodules: false
+
+      - name: Download IG Build Results
+        uses: actions/download-artifact@v8
+        with:
+          name: fhir-ig
+          path: ig-output
+
+      # IG-Version aus der sushi-config für den Release-Namen lesen
+      - name: Read IG version
+        id: ver
+        run: |
+          version="$(grep -E '^version:' sushi-config.yaml | head -1 | awk '{print $2}')"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      # full-ig.zip als (rollendes) GitHub Release anhängen.
+      - name: Publish full-ig.zip as GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ig-latest
+          name: IG Build ${{ steps.ver.outputs.version }}
+          body: |
+            Automatischer IG-Publisher-Build von `main` (${{ github.sha }}).
+
+            Enthält das vollständige `full-ig.zip` des HL7 IG Publishers.
+            Der gerenderte IG liegt auf GitHub Pages (Branch `gh-pages`).
+          files: ig-output/full-ig.zip
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Danach den fertigen Build samt full-ig.zip in den Wurzelordner von
+      # gh-pages legen; die Vorschauen unter preview/ bleiben stehen.
+      - name: Publish build to GitHub Pages
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          IG_OUTPUT_DIR: ig-output
+          TARGET_DIR: ""
+          INCLUDE_FULL_IG: "true"
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: bash .github/scripts/publish-pages.sh
+
+  # Turns the validation result into the run's status, after publishing rather
+  # than before it. Publishing deliberately does not depend on validation, so
+  # this job is the only thing that makes a build with errors visible as a
+  # failure -- and it is what a branch protection rule can be pointed at.
+  validation-gate:
+    needs: [build, preview, publish]
+    # preview and publish are skipped depending on the event (pull requests run
+    # neither), so this cannot use the default "all needs succeeded" behaviour.
+    # It only requires that the build itself got far enough to produce a
+    # validation result.
+    if: ${{ always() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Fail when the IG has validation errors
+        if: needs.build.outputs.validation == 'failure'
+        run: |
+          echo "The IG Publisher reported validation errors." >&2
+          echo "See the annotations on this run and the summary in the build job." >&2
+          exit 1

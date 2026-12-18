@@ -1,0 +1,9 @@
+{
+  "name" : "de.gefyra.bestof.template",
+  "type" : "fhir.template",
+  "license" : "CC0-1.0",
+  "description" : "IG-Template für den Best-of-IG Krebsregister",
+  "author" : "https://gefyra.info/",
+  "canonical" : "https://ig.gefyra.de/fhir/templates/de.gefyra.bestof.template",
+  "version" : "0.1.0"
+}
