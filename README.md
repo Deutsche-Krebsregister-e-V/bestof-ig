@@ -149,4 +149,4 @@ entsteht daraus eine neue Version.
 ## Offen
 
 * Paket-ID `de.dkr.bestof` und Canonical `http://dkr.info/fhir/bestof` sind vorläufig.
-* Herausgeber ist vorerst die Gefyra GmbH, perspektivisch der Deutsche Krebsregister e.V.
+* Herausgeber ist der Deutsche Krebsregister e.V.

@@ -1,7 +1,7 @@
 # ╭─────────────────────────Commonly Used ImplementationGuide Properties───────────────────────────╮
 # │  Weitere Eigenschaften: https://fshschool.org/docs/sushi/configuration/                        │
 # ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
-# Paket-ID und Canonical sind vorläufig. Herausgeber ist vorerst Gefyra, perspektivisch der Deutsche Krebsregister e.V.
+# Paket-ID und Canonical sind vorläufig. Herausgeber ist der Deutsche Krebsregister e.V.
 id: de.dkr.bestof
 canonical: http://dkr.info/fhir/bestof
 name: BestOfDatensatzKrebsregister
@@ -13,8 +13,8 @@ fhirVersion: 4.0.1
 copyrightYear: 2026+
 releaseLabel: ci-build
 publisher:
-  name: Gefyra GmbH
-  url: https://gefyra.info/impressum/
+  name: Deutsche Krebsregister e.V.
+  url: https://www.dkr.de/impressum
 jurisdiction: urn:iso:std:iso:3166#DE "Germany"
 dependencies:
   de.basisprofil.r4:
@@ -30,8 +30,6 @@ pages:
     title: Downloads
   ReleaseNotes.md:
     title: Release Notes
-  datenschutz.md:
-    title: Datenschutz
 
 menu:
   Einführung: index.html

@@ -52,7 +52,7 @@
   </span>
 {% endcapture %}
           {{site.data.stringsBase[include.lang]['IGCopyright'] | replace: "%YEAR%", site.data.info.copyrightyear | escape_once}}{% comment %}IG-supplied link: only http, https, mailto or relative{% endcomment %}{% assign contactUrl = site.data.fhir.ig.contact[0].telecom[0] | strip %}{% assign linkScheme = contactUrl | split: ':' | first | downcase %}{% if contactUrl contains ':' and linkScheme != 'http' and linkScheme != 'https' and linkScheme != 'mailto' %}{% assign contactUrl = '' %}{% endif %}{% if contactUrl != '' %} <a style="color:var(--footer-hyperlink-text-color)" href="{{contactUrl | escape}}">{{site.data.fhir.ig.publisher | escape}}</a>{% else %} {{site.data.fhir.ig.publisher | escape}}{% endif %}.
-          {% comment %}Gefyra: Impressum und Datenschutz hinter dem Copyright{% endcomment %}<a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Impressum</a> | <a style="color:var(--footer-hyperlink-text-color)" href="datenschutz.html">Datenschutz</a>.
+          {% comment %}Gefyra: Impressum und Datenschutz hinter dem Copyright{% endcomment %}<a style="color:var(--footer-hyperlink-text-color)" href="https://www.dkr.de/impressum">Impressum</a> | <a style="color:var(--footer-hyperlink-text-color)" href="https://www.dkr.de/datenschutzerklaerung">Datenschutz</a>.
           {{site.data.stringsBase[include.lang]['IGPackage'] | escape_once | replace: "%PKG%", pkg | replace: "%FHIRVER%", fhirver}}
           {{site.data.stringsBase[include.lang]['GeneratedDate'] | escape_once | replace: "%DATE%", gendate}}
           <br/>

@@ -14,8 +14,9 @@ Den Ordner nicht in `template` umbenennen: `/template` ist ein Build-Artefakt de
   (50 px hoch), rechts klein (24 px) die Logos der Projektpartner in der Reihenfolge des Projektkonzepts:
   Klinisches Krebsregister Niedersachsen, Hessisches Krebsregister, Universitätsmedizin Göttingen,
   Universitätsmedizin Frankfurt, JLU Gießen / IMI (GTDS), IT-Choice, Gefyra, fbeta.
-* Im Seitenfuß stehen direkt hinter dem Copyright Links auf das Impressum der Gefyra GmbH
-  (<https://gefyra.info/impressum/>) und die Seite `datenschutz.html` des IG (`includes/fragment-pageend.html`).
+* Im Seitenfuß stehen direkt hinter dem Copyright Links auf Impressum (<https://www.dkr.de/impressum>) und
+  Datenschutzerklärung (<https://www.dkr.de/datenschutzerklaerung>) des Deutsche Krebsregister e.V.
+  (`includes/fragment-pageend.html`).
 * Logodateien unter `content/assets/images/logo-*.{png,svg}`, jeweils von der Website der Organisation.
   Ein Logo ändern: Datei ersetzen, bei anderem Seitenverhältnis die Höhe im Header prüfen (UMG ist sehr breit und
   deshalb auf 15 px gesetzt, fbeta wirkt durch die fette Pixelschrift größer und steht auf 16 px).
