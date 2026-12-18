@@ -106,23 +106,12 @@ Offizielle Versionen entstehen nach dem HL7-Publikationsprozess (`-go-publish`) 
 Von dort überträgt ein eigener Workflow sie per SFTP auf den Webserver. Der Build auf GitHub Pages läuft unabhängig
 davon weiter.
 
-1. *Actions → Release veröffentlichen → Run workflow*, Branch `main`.
+Gestartet wird die Veröffentlichung im Webroot-Repo: Der Workflow „Release veröffentlichen“ holt dort den Stand von
+`main` (oder einen Versions-Tag) aus diesem Repo, baut ihn und öffnet im Webroot-Repo einen Pull Request mit der neuen
+Version. An diesem Repo ändert der Lauf nichts. Ablauf und Eingaben stehen in der README des Webroot-Repos.
 
-   | Eingabe | Wert |
-   | --- | --- |
-   | `tag` | leer für den aktuellen Stand von `main`, sonst ein Versions-Tag, z. B. `v0.3.0` |
-   | `modus` | `milestone`: die Version wird die aktuelle Fassung unter der Canonical. `working`: sie liegt nur im Versionsordner. `technical-correction`: ersetzt die aktuelle Fassung mit Hinweis |
-   | `status` | Status der Version, z. B. `draft`. Erscheint in der Versionshistorie und in der Kopfzeile jeder Seite |
-   | `reihe` | Reihe in der Versionshistorie, z. B. `Release 1` |
-   | `beschreibung` | ein Satz für die Versionshistorie, ohne Anführungszeichen |
-   | `erste_version` | nur beim allerersten Lauf ankreuzen, danach nie wieder |
-   | `kaesten_ausblenden` | blendet die Kästen zu offenen Punkten und Annahmen sowie die Seite „Offene Punkte“ aus |
-
-   Der Lauf passt nur seinen eigenen Checkout an (Release-Label, Kästen), am Repo ändert sich nichts.
-2. Der Lauf öffnet im Webroot-Repo einen Pull Request `release/de.dkr.bestof-<version>`; der Link steht in der
-   Zusammenfassung des Laufs. Das Log des Publishers und die Archive hängen als Artefakt am Lauf.
-3. Den PR im Webroot-Repo prüfen und mergen, dann dort den Workflow „Veröffentlichen“ starten. Einzelheiten stehen in
-   der README des Webroot-Repos.
+Aus diesem Repo (Stand `main`) nutzt der Workflow die festen Angaben in `publication/publication-request.json`, das
+Skript `.github/scripts/hide-open-items.sh` und die Vorlage der Versionshistorie in `custom-template/ig-history`.
 
 Eine Version lässt sich nur einmal veröffentlichen. Soll ein Fehler in einer veröffentlichten Version behoben werden,
 entsteht daraus eine neue Version.
@@ -139,10 +128,7 @@ entsteht daraus eine neue Version.
    einer Person, die in der Branch Protection ohne Review pushen darf, mit *Contents: write* auf dieses Repository.
    Läuft das Token ab, scheitert der Job `version` nach dem nächsten Merge mit Versions-Label.
 4. Labels `version:major`, `version:minor`, `version:patch`, `version:none` im Repository anlegen.
-5. Für die offizielle Veröffentlichung: Secret `WEB_REPO_TOKEN` mit *Contents: write* und *Pull requests: write* auf
-   das Webroot-Repo (Fine-grained Personal Access Token oder Token einer GitHub App). Liegt das Webroot-Repo woanders,
-   die Variable `WEB_REPO` (`owner/repo`) setzen.
-6. Optional eine eigene Domain für GitHub Pages einrichten und ihre Adresse als Variable `PAGES_BASE_URL` hinterlegen
+5. Optional eine eigene Domain für GitHub Pages einrichten und ihre Adresse als Variable `PAGES_BASE_URL` hinterlegen
    (z. B. `https://ig.example.org`), damit die Links auf die Vorschauen stimmen. Außerdem `ci-build` in
    `publication/publication-request.json` anpassen.
 
