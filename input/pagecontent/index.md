@@ -28,7 +28,7 @@ Dieser Leitfaden ist **im Aufbau** (Version {{site.data.fhir.ig.version}}, Statu
 und noch nicht freigegeben. Die fachlichen Inhalte – Grundlagen und Prozess, Datenmodell, API-Spezifikation und
 FHIR-Profile – sind in dieser Version noch nicht enthalten; sie folgen mit den nächsten Versionen an dieser Stelle.
 
-Der Entwurf wird öffentlich kommentiert. Die [Kommentierung](#kommentierung) läuft bis zum **15.02.2027**; die
+Der Entwurf wird öffentlich kommentiert. Die [Kommentierung](#kommentierung) beginnt am **15.02.2027**; die
 eingegangenen Kommentare fließen in eine neue Version ein. Änderungen zwischen den Versionen stehen in den
 [Release Notes](ReleaseNotes.html).
 
@@ -64,9 +64,9 @@ Der Leitfaden wird öffentlich auf GitHub entwickelt:
 [github.com/Deutsche-Krebsregister-e-V/bestof-ig](https://github.com/Deutsche-Krebsregister-e-V/bestof-ig). Dort liegen
 die Quellen dieses Leitfadens, dort lässt sich der Arbeitsstand verfolgen, und dort werden Kommentare gesammelt.
 
-**Die Kommentierung des Entwurfs läuft bis zum 15.02.2027.** Die Inhalte, die zur Kommentierung stehen, werden an
-dieser Stelle veröffentlicht; neue Versionen sind in den [Release Notes](ReleaseNotes.html) aufgeführt. Kommentieren
-kann jede und jeder mit einem GitHub-Konto:
+**Die Kommentierung des Entwurfs beginnt am 15.02.2027.** Die Inhalte, die zur Kommentierung stehen, werden bis
+dahin an dieser Stelle veröffentlicht; neue Versionen sind in den [Release Notes](ReleaseNotes.html) aufgeführt.
+Kommentieren kann jede und jeder mit einem GitHub-Konto:
 
 1. Unter [Issues](https://github.com/Deutsche-Krebsregister-e-V/bestof-ig/issues) nachsehen, ob es zum Thema schon
    einen Eintrag gibt, und dort ergänzen.
@@ -78,7 +78,7 @@ kann jede und jeder mit einem GitHub-Konto:
 Die Issues sind öffentlich einsehbar; sie dürfen keine personenbezogenen Daten von Patientinnen und Patienten
 enthalten.
 
-Auch nach Ablauf der Kommentierungsfrist werden Fehler, Verbesserungs- und Erweiterungsvorschläge über alle
+Unabhängig von der Kommentierung werden Fehler, Verbesserungs- und Erweiterungsvorschläge über alle
 Projektphasen als Issues erfasst und in überarbeiteten Versionen der Spezifikation umgesetzt.
 {: #feedback}
 
