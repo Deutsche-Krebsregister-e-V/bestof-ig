@@ -1,3 +1,2 @@
-Quelle: fhir2.base.template#current
-"date" : "20261025222943",
-"original-version" : "0.1.0",
+Quelle: https://build.fhir.org/ig/HL7/ig-template-base2/package.tgz
+"date" : "20261210141857"

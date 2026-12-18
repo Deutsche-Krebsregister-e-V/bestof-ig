@@ -33,15 +33,21 @@ scheiterte, wenn der Server nicht erreichbar ist.
   `tools/basis-template-stand.txt`. Diese Dateien nicht von Hand ändern, sondern über das Skript.
 * Eigene Dateien mit demselben Pfad haben Vorrang und werden vom Skript nicht überschrieben: `README.md`,
   `package-list.json`, `.gitignore` und `package/`.
-* Vier Dateien des Basis-Templates ersetzt dieses Template durch eine angepasste Fassung: `includes/artifacts.xml`
-  (externe Profile, Ausbaustufe), `includes/fragment-pageend.html` (Impressum und Datenschutz im Seitenfuß), `layouts/layout-profile.html` (Tab „Must-Support“ auf den Profilseiten) und
-  `content/assets/js/requirements-table.js` (Kategorie-Filter der Festlegungstabelle bei mehreren Kategorien je
-  Zeile). Die Änderungen sind mit `Gefyra` kommentiert. Die unveränderte Basis-Fassung liegt unter
+* Fünf Dateien des Basis-Templates ersetzt dieses Template durch eine angepasste Fassung: `includes/artifacts.xml`
+  (externe Profile, Ausbaustufe), `includes/fragment-pageend.html` (Impressum und Datenschutz im Seitenfuß),
+  `includes/template-page-md.html` (Schalter „Kästen ausblenden“), `layouts/layout-profile.html` (Tab „Must-Support“
+  auf den Profilseiten) und `content/assets/js/requirements-table.js` (Kategorie-Filter der Festlegungstabelle bei
+  mehreren Kategorien je Zeile). Die Änderungen sind mit `Gefyra` kommentiert. Die unveränderte Basis-Fassung liegt unter
   `tools/basis-original/`. Ändert das Basis-Template eine dieser Dateien, meldet das Skript `PRÜFEN: …`; die Änderung
   ist dann von Hand zu übernehmen (`git diff tools/basis-original/<datei>` zeigt sie).
 * Eigener Header, Footer und eigenes CSS stehen in `includes/bestof-fragment-header.html`,
   `bestof-fragment-footer.html` und `bestof-fragment-css.html`. Das Skript hängt an `fragment-header.html`,
   `fragment-footer.html` und `fragment-css.html` des Basis-Templates je ein Include darauf an.
+
+Das Basis-Template setzt die Regeln des IG Publishers für Skripte in den Seiten um (`AUTHOR-RULES.md`): die
+Content-Security-Policy steht als Erstes im `<head>`, es gibt keine Inline-Skripte und keine Event-Handler wie
+`onclick` oder `onload`. Die offizielle Veröffentlichung (`-go-publish`) bricht sonst ab. Eigene Includes und Seiten
+müssen sich daran halten: Skripte nur als `.js`-Datei unter `content/assets/js/`, Aktionen über `data-`-Attribute.
 
 Neuen Stand des Basis-Templates übernehmen (aus dem Repo-Root):
 

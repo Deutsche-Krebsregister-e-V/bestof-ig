@@ -1,6 +1,7 @@
+AUTHOR-RULES.md
+CHANGELOG.md
 cache.ini
 config.json
-config/_config.yml
 content/assets/css/artifacts-table.css
 content/assets/css/bootstrap-fhir.css
 content/assets/css/bootstrap-glyphicons.css
@@ -65,6 +66,7 @@ content/assets/images/logo_ansinew.jpg
 content/assets/images/search.png
 content/assets/images/stripe.png
 content/assets/images/target.png
+content/assets/js/accessible.js
 content/assets/js/anchor-hover.js
 content/assets/js/anchor.min.js
 content/assets/js/artifacts-table-data.js
@@ -76,6 +78,7 @@ content/assets/js/dataTables.min.js
 content/assets/js/dataTables.rowGroup.min.js
 content/assets/js/datasets.js
 content/assets/js/direction-management.js
+content/assets/js/fhir-base-accessible.js
 content/assets/js/fhir-table-scripts.js
 content/assets/js/fhir.js
 content/assets/js/flags.js
@@ -99,6 +102,7 @@ content/assets/js/xml.js
 content/searchform.html
 data/.gitignore
 ig.ini
+includes/fragment-accessible.html
 includes/fragment-artifacts-table.html
 includes/fragment-base-navtabs.html
 includes/fragment-css.html
@@ -115,7 +119,6 @@ includes/fragment-pagebegin.html
 includes/fragment-profile-navtabs.html
 includes/fragment-resourceTable.html
 includes/fragment-simpletable.html
-includes/template-page-md.html
 includes/template-page.html
 layouts/layout-ai.html
 layouts/layout-canonical-testing.html
@@ -151,6 +154,7 @@ liquid/contactdetail-list.html
 liquid/contactdetail.html
 liquid/datarequirement.html
 liquid/default-list.html
+liquid/default-markdown.html
 liquid/default.html
 liquid/direct-reference-code.html
 liquid/dynamicvalue-noref.html
@@ -162,7 +166,6 @@ liquid/knowledge-artifact-comment.html
 liquid/knowledge-artifact-definitions.html
 liquid/knowledge-artifact-guidance.html
 liquid/knowledge-artifact-identifier.html
-liquid/knowledge-artifact-metadata-extensions.html
 liquid/knowledge-artifact-metadata.html
 liquid/knowledge-artifact-related-artifacts.html
 liquid/library-content.html
@@ -178,12 +181,10 @@ liquid/measure-group-population-definition.html
 liquid/measure-group-population-definitions.html
 liquid/measure-group-population-single.html
 liquid/measure-group-population.html
-liquid/measure-group-scoring-copy.html
 liquid/measure-group-scoring.html
 liquid/measure-group-stratifier-definitions.html
 liquid/measure-group-stratifier.html
 liquid/measure-group.html
-liquid/measure-identifier.html
 liquid/measure-logic-datarequirements.html
 liquid/measure-logic-definitions.html
 liquid/measure-logic-dependencies.html
@@ -191,13 +192,7 @@ liquid/measure-logic-parameters.html
 liquid/measure-logic-populationcriteria.html
 liquid/measure-logic-terminology.html
 liquid/measure-logic.html
-liquid/measure-metadata-copy.html
-liquid/measure-metadata-extensions.html
 liquid/measure-metadata.html
-liquid/measure-population-criteria-extensions.html
-liquid/measure-population-criteria-population.html
-liquid/measure-population-criteria-stratifier.html
-liquid/measure-population-criteria.html
 liquid/measure-supplementaldata.html
 liquid/narrative-end.html
 liquid/narrative-start.html
@@ -228,6 +223,7 @@ scripts/createArtifactSummary.xslt
 scripts/groupings.txt
 scripts/handleIssues.xslt
 scripts/onGenerate.artifactsTable.xslt
+scripts/onGenerate.cleanTranslations.xslt
 scripts/onGenerate.data.xslt
 scripts/onGenerate.extractArtifacts.xslt
 scripts/onGenerate.final.xslt
@@ -238,7 +234,6 @@ scripts/onGenerate.groupSort.xslt
 scripts/onGenerate.qa.checkMenu.xslt
 scripts/onGenerate.qa.xslt
 scripts/onLoad.xslt
-scripts/plantuml.jar
 scripts/processPages.xslt
 translations/stringsArtifacts-ar.po
 translations/stringsArtifacts-de.po
@@ -246,6 +241,7 @@ translations/stringsArtifacts-es.po
 translations/stringsArtifacts-fr.po
 translations/stringsArtifacts-lt.po
 translations/stringsArtifacts-nl.po
+translations/stringsArtifacts-pt-BR.po
 translations/stringsArtifacts-pt.po
 translations/stringsArtifacts-ru.po
 translations/stringsArtifacts-sv.po
@@ -257,6 +253,7 @@ translations/stringsBase-es.po
 translations/stringsBase-fr.po
 translations/stringsBase-lt.po
 translations/stringsBase-nl.po
+translations/stringsBase-pt-BR.po
 translations/stringsBase-pt.po
 translations/stringsBase-ru.po
 translations/stringsBase-sv.po

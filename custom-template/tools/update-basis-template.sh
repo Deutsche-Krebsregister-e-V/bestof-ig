@@ -19,11 +19,11 @@ MANIFEST="$REPO/tools/basis-template-dateien.txt"
 STAND="$REPO/tools/basis-template-stand.txt"
 
 # Dateien, die dieses Template selbst pflegt und die das Basis-Template nicht überschreiben darf
-EIGENE='^(README\.md|package-list\.json|\.gitignore|package/.*)$'
+EIGENE='^(\.github/.*|README\.md|package-list\.json|\.gitignore|package/.*)$'
 # Dateien des Basis-Templates, die dieses Template durch eine angepasste Fassung ersetzt. Das Skript überschreibt sie
 # nicht, legt aber die Basis-Fassung unter tools/basis-original/ ab und meldet, wenn sie sich geändert hat; die Änderung
 # ist dann von Hand in die eigene Fassung zu übernehmen.
-UEBERSCHRIEBEN='^(includes/artifacts\.xml|includes/fragment-pageend\.html|layouts/layout-profile\.html|content/assets/js/requirements-table\.js)$'
+UEBERSCHRIEBEN='^(includes/artifacts\.xml|includes/fragment-pageend\.html|includes/template-page-md\.html|layouts/layout-profile\.html|content/assets/js/requirements-table\.js)$'
 ORIGINAL="$REPO/tools/basis-original"
 
 TMP=$(mktemp -d)
