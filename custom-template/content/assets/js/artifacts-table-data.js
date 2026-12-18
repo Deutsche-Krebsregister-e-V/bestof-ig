@@ -23,7 +23,11 @@ window.artifactsTableData = {
       "category":    {{ strings['Category']    | default: 'Category'     | jsonify }},
       "useGrouping": {{ strings['UseGrouping'] | default: 'Use grouping' | jsonify }},
       "clearAll":      {{ strings['ClearAll']           | default: 'Clear all'             | jsonify }},
-      "linkToSection": {{ strings['LinkToThisSection'] | default: 'Link to this section' | jsonify }}
+      "linkToSection": {{ strings['LinkToThisSection'] | default: 'Link to this section' | jsonify }},
+      "headings":      {{ strings['Headings']          | default: 'Headings'             | jsonify }},
+      "headingsFull":  {{ strings['HeadingsFull']      | default: 'Full'                 | jsonify }},
+      "headingsTitle": {{ strings['HeadingsTitle']     | default: 'Title'                | jsonify }},
+      "headingsNone":  {{ strings['HeadingsNone']      | default: 'None'                 | jsonify }}
     },
     "groupDescriptions": {
 {%- assign seenGids = "|" -%}
@@ -33,12 +37,18 @@ window.artifactsTableData = {
 {%- unless seenGids contains marker -%}
 {%- assign seenGids = seenGids | append: r.groupingId | append: "|" -%}
 {%- assign descKey = r.groupingName | append: 'Desc' -%}
-{%- assign descMd = groupingStrings[descKey] -%}
-{%- if descMd == nil or descMd == '' -%}
-  {%- assign descMd = r.groupingDescription[lang] | default: r.groupingDescription.src -%}
+{%- comment -%}
+  The template's own grouping descriptions are plain text; the IG's are markdown, which the publisher has
+  already rendered as html with nothing active in it (never markdownify here: artifacts-table.js puts this
+  html into the page, where HTMLInspector doesn't see it, and kramdown makes active html from plain markdown)
+{%- endcomment -%}
+{%- assign descHtml = groupingStrings[descKey] | escape -%}
+{%- if descHtml == nil or descHtml == '' -%}
+  {%- assign gHtml = site.data.fhir.ig.artifactDescriptionsHtml.groupings[r.groupingId] -%}
+  {%- assign descHtml = gHtml[lang] | default: gHtml.src -%}
 {%- endif -%}
-{%- if descMd and descMd != '' %}
-      {% unless firstDesc %},{% endunless %}{{ r.groupingId | jsonify }}: {{ descMd | markdownify | jsonify }}
+{%- if descHtml and descHtml != '' %}
+      {% unless firstDesc %},{% endunless %}{{ r.groupingId | jsonify }}: {{ descHtml | jsonify }}
 {%- assign firstDesc = false -%}
 {%- endif -%}
 {%- endunless -%}
@@ -50,11 +60,23 @@ window.artifactsTableData = {
 {%- assign ttl = titleSrc[lang] | default: titleSrc.src -%}
 {%- assign rid = r.id | default: '' -%}
 {%- if rid == '' -%}{%- assign rid = r.ref | split: "/" | last -%}{%- endif -%}
-{%- assign descRaw = r.description[lang] | default: r.description.src | default: '' -%}
-{%- assign desc = descRaw | markdownify | strip -%}
+{%- comment -%}
+  Prefer the resource's own description -- the same field the resource pages render -- so the table
+  cannot drift from them; fall back to the description in the IG's own definition.
+  descriptionlang is indexed with the Liquid variable lang, unlike the layouts, which index it with
+  the publisher's per-language placeholder: those are rendered once per language, whereas this file
+  emits every language in a single pass.
+{%- endcomment -%}
+{%- assign resource = site.data.resources[r.ref] -%}
+{%- comment -%}
+  html the publisher rendered from the markdown, with nothing active in it (see groupDescriptions above:
+  never markdownify here)
+{%- endcomment -%}
+{%- assign igHtml = site.data.fhir.ig.artifactDescriptionsHtml.resources[r.ref] -%}
+{%- assign desc = resource.descriptionHtmllang[lang] | default: resource.descriptionHtml | default: igHtml[lang] | default: igHtml.src | default: '' | strip -%}
 {%- assign gKey = r.groupingName | append: 'Name' -%}
 {%- assign groupLabel = groupingStrings[gKey] | default: r.groupingName %}
-      { "p":{{ r.groupingPos }}, "gid":{{ r.groupingId | jsonify }}, "g":{{ groupLabel | jsonify }}, "n":{{ ttl | jsonify }}, "i":{{ rid | jsonify }}, "t":{{ r.type | jsonify }}, "u":{{ r.url | jsonify }}, "r":{{ r.ref | jsonify }}, "d":{{ desc | jsonify }} }{%- unless forloop.last -%},{%- endunless %}
+      { "p":{{ r.groupingPos | jsonify }}, "gid":{{ r.groupingId | jsonify }}, "g":{{ groupLabel | jsonify }}, "n":{{ ttl | jsonify }}, "i":{{ rid | jsonify }}, "t":{{ r.type | jsonify }}, "u":{{ r.url | jsonify }}, "r":{{ r.ref | jsonify }}, "d":{{ desc | jsonify }} }{%- unless forloop.last -%},{%- endunless %}
 {%- endfor %}
     ]
   }{% unless forloop.last %},{% endunless %}
