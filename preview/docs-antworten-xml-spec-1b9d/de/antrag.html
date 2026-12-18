@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Best-of-Antrag - Best of Datensatz Krebsregister v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"3.1"}
+    h3,h4,h5,h6{--heading-prefix:"3.1"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="ig-header-links"></div>
+        <div id="dkr-nav">
+          <a id="dkr-logo" no-external="true" href="index.html" title="Deutsche Krebsregister e.V.">
+            <img height="50" alt="Deutsche Krebsregister e.V." src="assets/images/logo-dkr.png"/>
+          </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        <div id="partner-logos" title="Projektpartner">
+          <img class="partner-logo" alt="Klinisches Krebsregister Niedersachsen" title="Klinisches Krebsregister Niedersachsen" src="assets/images/logo-kkn.svg"/>
+          <img class="partner-logo" alt="Hessisches Krebsregister" title="Hessisches Krebsregister" src="assets/images/logo-lkr-hessen.svg"/>
+          <img class="partner-logo" alt="Universitätsmedizin Göttingen" title="Universitätsmedizin Göttingen" src="assets/images/logo-umg.svg" style="height:15px"/>
+          <img class="partner-logo" alt="Universitätsmedizin Frankfurt" title="Universitätsmedizin Frankfurt" src="assets/images/logo-ukf.svg"/>
+          <img class="partner-logo" alt="Justus-Liebig-Universität Gießen, Institut für Medizinische Informatik (GTDS)" title="Institut für Medizinische Informatik der Universität Gießen (GTDS)" src="assets/images/logo-jlu.png"/>
+          <img class="partner-logo" alt="IT-Choice Software" title="IT-Choice Software" src="assets/images/logo-it-choice.svg"/>
+          <img class="partner-logo" alt="Gefyra" title="Gefyra GmbH" src="assets/images/logo-gefyra.png"/>
+          <img class="partner-logo" alt="fbeta" title="fbeta GmbH" src="assets/images/logo-fbeta.svg" style="height:16px"/>
+        </div>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Best of Datensatz Krebsregister</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Einführung</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Grundlagen
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="grundlagen.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="prozess.html">Prozess und Akteure</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Datenmodell
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="datenmodell.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="antrag.html">Best-of-Antrag</a>
+      </li>
+      <li>
+        <a href="antragstatus.html">Best-of-Antragstatus</a>
+      </li>
+      <li>
+        <a href="daten.html">Best-of-Daten</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">API
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="api.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="endpunkte.html">API-Endpunkte</a>
+      </li>
+      <li>
+        <a href="sicherheit.html">Authentifizierung und Verschlüsselung</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="mapping.html">Mapping</a>
+  </li>
+  <li>
+    <a href="abgleich.html">Abgleich</a>
+  </li>
+  <li>
+    <a href="artifacts.html">FHIR-Artefakte</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Anhang
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="offene-punkte.html">Offene Punkte</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+      <li>
+        <a href="ReleaseNotes.html">Release Notes</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='datenmodell.html'><b>Datenmodell</b></a></li><li><b>Best-of-Antrag</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Best of Datensatz Krebsregister - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://dkr.info/fhir/bestof/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Best-of-Antrag</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#zweck" id="markdown-toc-zweck">Zweck</a></li>
+  <li><a href="#struktur" id="markdown-toc-struktur">Struktur</a></li>
+  <li><a href="#elemente" id="markdown-toc-elemente">Elemente</a></li>
+  <li><a href="#meldestellen-und-fremdmeldungen" id="markdown-toc-meldestellen-und-fremdmeldungen">Meldestellen und Fremdmeldungen</a></li>
+  <li><a href="#diagnosezeitraum-in-fhir" id="markdown-toc-diagnosezeitraum-in-fhir">Diagnosezeitraum in FHIR</a></li>
+  <li><a href="#beispiel" id="markdown-toc-beispiel">Beispiel</a></li>
+  <li><a href="#offene-punkte" id="markdown-toc-offene-punkte">Offene Punkte</a></li>
+</ul>
+
+</div>
+
+<h3 id="zweck">Zweck</h3>
+
+<p>Mit dem Best-of-Antrag fordert die meldende Einrichtung Best-of-Daten beim Krebsregister an. Über die Parameter lässt
+sich die Anfrage gezielt einschränken, damit nur die jeweils benötigten Daten abgerufen werden und nicht jedes Mal alle
+Daten neu übermittelt werden müssen. Ohne Einschränkungen werden alle Daten geliefert, die für den anfragenden Benutzer
+zulässig sind.</p>
+
+<p>Das Register nimmt den Antrag entgegen, vergibt eine Antrags-ID (UUIDv4) und speichert den Antrag. Die Antwort ist
+immer ein <a href="antragstatus.html">Antragsstatus</a>.</p>
+
+<h3 id="struktur">Struktur</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Antrag {Schema_Version}
+├─ Parameter [1]
+│  ├─ Menge_Melder_ID [1]
+│  │  └─ Melder_ID [1..*]
+│  ├─ Menge_Melder_Patient_ID [0..1]
+│  │  └─ Melder_Patient_ID [1..*]
+│  ├─ Menge_Tumor_ICD10_Code [0..1]
+│  │  └─ Tumor_ICD_Code [1..*]
+│  ├─ Tumor_Diagnosezeitraum [0..1]
+│  │  ├─ Von [1]
+│  │  └─ Bis [1]
+│  └─ Nur_bei_Fremdmeldung [1]
+└─ Antragstext [0..1]
+</code></pre></div></div>
+
+<h3 id="elemente">Elemente</h3>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Element</th>
+      <th>Kard.</th>
+      <th>Typ</th>
+      <th>Beschreibung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">@Schema_Version</code></td>
+      <td>1..1</td>
+      <td>Enumeration</td>
+      <td>Version des Schemas in SemVer-Notation, derzeit nur <code class="language-plaintext highlighter-rouge">0.1.0</code> (Vorabversion)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter</code></td>
+      <td>1..1</td>
+      <td> </td>
+      <td>Parameter zur Einschränkung der Anfrage</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter/Menge_Melder_ID/Melder_ID</code></td>
+      <td>1..*</td>
+      <td>Text, max. 50 Zeichen</td>
+      <td>Meldestellen, für deren Patienten der Antrag gestellt wird; Pflicht, mindestens eine. Ein Benutzer kann für mehrere Meldestellen berechtigt sein. Format register- bzw. projektspezifisch</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter/Menge_Melder_Patient_ID/Melder_Patient_ID</code></td>
+      <td>0..*</td>
+      <td>Text, max. 50 Zeichen</td>
+      <td>Patienten, auf die eingeschränkt wird, z. B. zum Abruf bestimmter Patientenkollektive</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter/Menge_Tumor_ICD10_Code/Tumor_ICD_Code</code></td>
+      <td>0..*</td>
+      <td>Muster <code class="language-plaintext highlighter-rouge">[CD]\d\d(\.\d(\d)?)?</code></td>
+      <td>ICD-10-Codes gemäß Best-of des Krebsregisters; Semantik „beginnt mit“ (<code class="language-plaintext highlighter-rouge">C50</code> liefert auch alle <code class="language-plaintext highlighter-rouge">C50.x</code>). Ungültige Codes werden ignoriert</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter/Tumor_Diagnosezeitraum/Von</code>, <code class="language-plaintext highlighter-rouge">…/Bis</code></td>
+      <td>0..1</td>
+      <td>Datum</td>
+      <td>Zeitraum des Diagnosedatums laut Best-of des Registers; Grenzen inklusive</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Parameter/Nur_bei_Fremdmeldung</code></td>
+      <td>1..1</td>
+      <td><code class="language-plaintext highlighter-rouge">J</code>/<code class="language-plaintext highlighter-rouge">N</code>, Vorgabe <code class="language-plaintext highlighter-rouge">N</code></td>
+      <td><code class="language-plaintext highlighter-rouge">J</code>: nur Patienten, zu denen im Register Datensätze von Meldequellen vorliegen, die nicht zur anfragenden Einrichtung gehören</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Antragstext</code></td>
+      <td>0..1</td>
+      <td>Text, 1 bis 10.000 Zeichen</td>
+      <td>Freitext für landesrechtliche Antrags- bzw. Glaubhaftmachungsanforderungen; die Obergrenze ist eine technische Grenze, keine fachliche Anforderung</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="meldestellen-und-fremdmeldungen">Meldestellen und Fremdmeldungen</h3>
+
+<p><code class="language-plaintext highlighter-rouge">Menge_Melder_ID</code> und <code class="language-plaintext highlighter-rouge">Nur_bei_Fremdmeldung</code> sind zwei voneinander unabhängige Filter. Beide bestimmen, für welche
+Patienten Daten geliefert werden, nicht welche Daten zu diesen Patienten kommen (Abstimmung mit den Autoren der
+XML-Spezifikation am 15.12.2026).</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">Menge_Melder_ID</code></strong> wählt die Patienten aus, zu denen die genannten Meldestellen gemeldet haben. So lässt sich
+ein Antrag etwa auf die Patienten einer Abteilung beschränken.
+    <ul>
+      <li>Das Element ist Pflicht und verlangt mindestens eine Meldestelle; es gilt das Schema, nicht das „optional“ seiner
+Dokumentation.</li>
+      <li>Der Benutzer muss für jede genannte Meldestelle berechtigt sein. Welcher Benutzer für welche Meldestellen handeln
+darf, führt das Register in seiner Stammdatenverwaltung; Anträge für andere Meldestellen weist es ab.</li>
+      <li>Auf den Umfang der Daten wirkt der Filter nicht: Zu jedem ausgewählten Patienten liefert das Register alle
+Erkrankungen, nicht nur das, was die genannten Meldestellen gemeldet haben (siehe
+<a href="prozess.html#ablauf">Prozess</a>, Behandlungskontext).</li>
+    </ul>
+  </li>
+  <li><strong><code class="language-plaintext highlighter-rouge">Nur_bei_Fremdmeldung</code></strong> = <code class="language-plaintext highlighter-rouge">J</code> behält davon nur die Patienten, zu denen im Register einrichtungsfremde Datensätze
+vorliegen, also Datensätze von Meldequellen, die nicht zur anfragenden Einrichtung gehören.
+    <ul>
+      <li>Der Filter ist bewusst grob. Er spart Patienten aus, zu denen die Einrichtung nichts Neues erfahren würde.</li>
+      <li>„Fremd“ bezieht sich auf die Einrichtung, nicht auf die einzelnen Meldestellen der Menge: Die Meldung einer
+anderen Meldestelle derselben Einrichtung ist keine Fremdmeldung.</li>
+      <li>Das Element heißt <code class="language-plaintext highlighter-rouge">Nur_bei_Fremdmeldung</code> wie im Schema; die Strukturbeschreibung schreibt abweichend
+<code class="language-plaintext highlighter-rouge">Nur_bei_Fremdmeldungen</code>. Der Diskussionskommentar dazu in Schema und OpenAPI ist überholt.</li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>Beispiel:</strong> Ein Krankenhaus hat die Meldestellen A (Strahlentherapie) und B (Gynäkologie). A hat zu den Patienten 1
+und 2 gemeldet, B zu Patient 3. Zu Patient 3 liegt außerdem die Meldung eines Melders C vor, der nicht zum Krankenhaus
+gehört.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">Menge_Melder_ID</code></th>
+      <th><code class="language-plaintext highlighter-rouge">Nur_bei_Fremdmeldung</code></th>
+      <th>gelieferte Patienten</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A, B</td>
+      <td><code class="language-plaintext highlighter-rouge">N</code></td>
+      <td>1, 2, 3</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td><code class="language-plaintext highlighter-rouge">N</code></td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>A, B</td>
+      <td><code class="language-plaintext highlighter-rouge">J</code></td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td><code class="language-plaintext highlighter-rouge">J</code></td>
+      <td>keine</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="diagnosezeitraum-in-fhir">Diagnosezeitraum in FHIR</h3>
+
+<p>Der Diagnosezeitraum wird in FHIR als Suche auf das Diagnosedatum ausgedrückt, mit den Präfixen <code class="language-plaintext highlighter-rouge">ge</code> und <code class="language-plaintext highlighter-rouge">le</code> des
+Datums-Suchparameters (z. B. <code class="language-plaintext highlighter-rouge">recorded-date=ge2021-01-01&amp;recorded-date=le2023-12-31</code> an der Condition). Es gilt die
+FHIR-Suchlogik für Datumswerte: Jeder Wert steht für den Zeitraum seiner Genauigkeit, „2021-03“ also für den ganzen
+März 2021. Damit sind ungenaue Diagnosedaten, offene Enden (nur eine der beiden Grenzen) und die Prüfung der Parameter
+durch FHIR festgelegt; eigene Regeln trifft dieser Leitfaden dazu nicht.</p>
+
+<h3 id="beispiel">Beispiel</h3>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;Antrag</span> <span class="na">xmlns=</span><span class="s">"http://www.basisdatensatz.de/oBDS/XML/BestOf/Antrag"</span> <span class="na">Schema_Version=</span><span class="s">"0.1.0"</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;Parameter&gt;</span>
+    <span class="nt">&lt;Menge_Melder_ID&gt;</span>
+      <span class="nt">&lt;Melder_ID&gt;</span>MS-10001<span class="nt">&lt;/Melder_ID&gt;</span>
+      <span class="nt">&lt;Melder_ID&gt;</span>MS-10002<span class="nt">&lt;/Melder_ID&gt;</span>
+    <span class="nt">&lt;/Menge_Melder_ID&gt;</span>
+    <span class="nt">&lt;Menge_Melder_Patient_ID&gt;</span>
+      <span class="nt">&lt;Melder_Patient_ID&gt;</span>PAT-0004711<span class="nt">&lt;/Melder_Patient_ID&gt;</span>
+      <span class="nt">&lt;Melder_Patient_ID&gt;</span>PAT-0004712<span class="nt">&lt;/Melder_Patient_ID&gt;</span>
+    <span class="nt">&lt;/Menge_Melder_Patient_ID&gt;</span>
+    <span class="nt">&lt;Menge_Tumor_ICD10_Code&gt;</span>
+      <span class="nt">&lt;Tumor_ICD_Code&gt;</span>C50<span class="nt">&lt;/Tumor_ICD_Code&gt;</span>
+      <span class="nt">&lt;Tumor_ICD_Code&gt;</span>C34.1<span class="nt">&lt;/Tumor_ICD_Code&gt;</span>
+      <span class="nt">&lt;Tumor_ICD_Code&gt;</span>D05<span class="nt">&lt;/Tumor_ICD_Code&gt;</span>
+    <span class="nt">&lt;/Menge_Tumor_ICD10_Code&gt;</span>
+    <span class="nt">&lt;Tumor_Diagnosezeitraum&gt;</span>
+      <span class="nt">&lt;Von&gt;</span>2021-01-01<span class="nt">&lt;/Von&gt;</span>
+      <span class="nt">&lt;Bis&gt;</span>2023-12-31<span class="nt">&lt;/Bis&gt;</span>
+    <span class="nt">&lt;/Tumor_Diagnosezeitraum&gt;</span>
+    <span class="nt">&lt;Nur_bei_Fremdmeldung&gt;</span>J<span class="nt">&lt;/Nur_bei_Fremdmeldung&gt;</span>
+  <span class="nt">&lt;/Parameter&gt;</span>
+  <span class="nt">&lt;Antragstext&gt;</span>
+    Antrag auf Bereitstellung der Best-of-Daten für qualitätsgesicherte interne Auswertungen gemäß landesrechtlicher Vorgaben.
+  <span class="nt">&lt;/Antragstext&gt;</span>
+<span class="nt">&lt;/Antrag&gt;</span>
+</code></pre></div></div>
+
+<h3 id="offene-punkte">Offene Punkte</h3>
+
+<!--op-item-->
+<div class="offener-punkt" id="op-abgrenzung-von-einrichtung-und-meldestelle">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Abgrenzung von Einrichtung und Meldestelle</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Autoren der XML-Spezifikation haben geklärt, dass <code class="language-plaintext highlighter-rouge">Nur_bei_Fremdmeldung</code> einrichtungsfremde Datensätze meint
+(siehe <a href="antrag.html#meldestellen-und-fremdmeldungen">Meldestellen und Fremdmeldungen</a>). Offen bleibt, was dabei als Einrichtung
+gilt:</p>
+
+<ul>
+  <li>Die Register schneiden Meldestellen unterschiedlich zu. Ein Krankenhaus kann je nach Land eine einzige oder viele
+Meldestellen haben, etwa eine je Abteilung.</li>
+  <li>Woran erkennt das Register, welche Meldestellen zu derselben Einrichtung gehören? Davon hängt ab, welche Meldungen
+als fremd zählen.</li>
+  <li>Dass der Filter je Patient greift, ist bisher nur für einzelne Register bestätigt; andere können es anders
+handhaben.</li>
+</ul>
+
+<p>Zu klären mit den beiden am Projekt beteiligten Registern.</p>
+</div>
+</div>
+<!--op-item-->
+
+<!--op-item-->
+<div class="offener-punkt annahme" id="op-icd-10-gm-mit-version">
+<div class="op-kopf"><span class="op-label">Annahme (nicht bestätigt)</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">ICD-10-GM mit Version</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Im Antragsfilter werden ICD-10-Codes ohne Version übertragen und nur per Muster geprüft; ungültige Codes werden
+stillschweigend ignoriert. In den <a href="daten.html">Best-of-Daten</a> trägt dagegen jeder Primärtumor Code <strong>und</strong> Version,
+und das Schema erlaubt dort ICD-10-GM wie ICD-10-WHO (<code class="language-plaintext highlighter-rouge">10 20xx GM</code>, <code class="language-plaintext highlighter-rouge">10 20xx WHO</code> oder <code class="language-plaintext highlighter-rouge">Sonstige</code>).</p>
+
+<p><strong>Entscheidung für FHIR:</strong> Binding auf <code class="language-plaintext highlighter-rouge">http://fhir.de/CodeSystem/bfarm/icd-10-gm</code>, <code class="language-plaintext highlighter-rouge">Coding.system</code> und
+<code class="language-plaintext highlighter-rouge">Coding.version</code> jeweils 1..1. Das gilt für den Antragsfilter wie für die Diagnose in den Best-of-Daten und passt zum
+Modul Onkologie der Medizininformatik-Initiative.</p>
+
+<p><strong>Annahme:</strong> Zu jedem Tumor sind immer ein ICD-10-GM-Code und seine Version bekannt. Kodierungen in ICD-10-WHO oder
+<code class="language-plaintext highlighter-rouge">Sonstige</code> berücksichtigt der Leitfaden nicht.</p>
+</div>
+</div>
+<!--op-item-->
+
+<!--op-item-->
+<div class="offener-punkt annahme" id="op-wiederholte-antragstellung">
+<div class="op-kopf"><span class="op-label">Annahme (nicht bestätigt)</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Wiederholte Antragstellung</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Antrags-ID vergibt das Register. Sendet ein Client einen Antrag nach einem Timeout erneut, entstünde ein zweiter
+Antrag. Die Plattform sieht dagegen keinen Schutz vor (Abstimmung mit den Autoren der XML-Spezifikation am
+15.12.2026): Ein Client kann denselben Antrag beliebig oft senden, auch nach einer Ablehnung, und erhält jedes Mal eine
+neue Antrags-ID. Die Autoren wollen eine Empfehlung zum Schutz vor massenhaft gestellten Anträgen in ihre
+Spezifikation aufnehmen. Der Leitfaden arbeitet bis zur Abstimmung im Projektteam mit folgender Annahme:</p>
+
+<ul>
+  <li><strong>Client-Kennung:</strong> Der Client vergibt je Antrag eine eigene UUIDv4 als zusätzlichen Identifier (in FHIR z. B.
+<code class="language-plaintext highlighter-rouge">Task.identifier</code> mit dem System des Clients). Die Antrags-ID des Registers bleibt die führende ID.</li>
+  <li><strong>Idempotente Anlage:</strong> Antragstellung als Conditional Create (<code class="language-plaintext highlighter-rouge">If-None-Exist: identifier=&lt;system&gt;|&lt;uuid&gt;</code>). Kommt
+dieselbe Kennung vom selben Benutzer erneut, legt das Register keinen zweiten Antrag an und antwortet mit <code class="language-plaintext highlighter-rouge">200</code> und
+dem bestehenden Antrag samt aktuellem Status statt mit <code class="language-plaintext highlighter-rouge">201</code>.</li>
+  <li><strong>Abweichender Inhalt:</strong> Gleiche Kennung mit anderen Parametern führt zu <code class="language-plaintext highlighter-rouge">422</code> mit eigenem Fehlertext, z. B.
+<code class="language-plaintext highlighter-rouge">Kennung bereits mit anderem Antrag verwendet</code>.</li>
+  <li><strong>Aufbewahrung:</strong> Das Register kennt die Kennung mindestens so lange, wie der Antrag abrufbar ist.</li>
+</ul>
+</div>
+</div>
+<!--op-item-->
+
+<!--op-item-->
+<div class="offener-punkt" id="op-form-des-antragstexts">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Form des Antragstexts</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p><strong>Ergebnis der Abstimmung mit den Autoren der XML-Spezifikation (15.12.2026):</strong></p>
+
+<ul>
+  <li>Der Antragstext bleibt in der ersten Version der Plattform ein Freitext. Die Obergrenze von 10.000 Zeichen ist eine
+technische Grenze.</li>
+  <li>Register können im Freitext strukturierte Angaben verlangen. Eine gemeinsame Struktur gibt es nicht; ein Versuch,
+den Inhalt unter den Registern abzustimmen, kam nicht zum Abschluss.</li>
+  <li>Ein Schlüssel-Wert-Format ist für die erste Version nicht vorgesehen und frühestens für eine spätere zu erwarten.</li>
+  <li>Bei manueller Prüfung stützen sich Register häufig auf schriftliche Nachweise außerhalb der Schnittstelle. Wie viel
+ein formalisierter Fragebogen dort nützt, ist deshalb offen.</li>
+</ul>
+
+<p><strong>Offen für den Leitfaden:</strong> Für eine maschinelle Antragstellung aus dem Tumordokumentationssystem ist ein Freitext,
+dessen Inhalt je Land variiert, schwer zu befüllen. In FHIR wäre der Antragstext ein String-Input des Antrags. Zu
+entscheiden ist, ob der Leitfaden daneben optional eine QuestionnaireResponse vorsieht, deren Questionnaire das
+jeweilige Register festlegt. Im Termin wurde diese Option befürwortet; die Beratung im Projektteam steht aus (siehe
+auch den Kasten zu landesrechtlichen Unterschieden auf der Seite <a href="prozess.html">Prozess</a>).</p>
+</div>
+</div>
+<!--op-item-->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Gefyra GmbH</a>.
+          <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Impressum</a> | <a style="color:var(--footer-hyperlink-text-color)" href="datenschutz.html">Datenschutz</a>.
+          Package de.dkr.bestof#0.1.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-18 10:18:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Inhaltsverzeichnis</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-Bericht</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://dkr.info/fhir/bestof/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

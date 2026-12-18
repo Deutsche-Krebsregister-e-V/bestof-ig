@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>API - Best of Datensatz Krebsregister v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"4"}
+    h3,h4,h5,h6{--heading-prefix:"4.0"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="ig-header-links"></div>
+        <div id="dkr-nav">
+          <a id="dkr-logo" no-external="true" href="index.html" title="Deutsche Krebsregister e.V.">
+            <img height="50" alt="Deutsche Krebsregister e.V." src="assets/images/logo-dkr.png"/>
+          </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        <div id="partner-logos" title="Projektpartner">
+          <img class="partner-logo" alt="Klinisches Krebsregister Niedersachsen" title="Klinisches Krebsregister Niedersachsen" src="assets/images/logo-kkn.svg"/>
+          <img class="partner-logo" alt="Hessisches Krebsregister" title="Hessisches Krebsregister" src="assets/images/logo-lkr-hessen.svg"/>
+          <img class="partner-logo" alt="Universitätsmedizin Göttingen" title="Universitätsmedizin Göttingen" src="assets/images/logo-umg.svg" style="height:15px"/>
+          <img class="partner-logo" alt="Universitätsmedizin Frankfurt" title="Universitätsmedizin Frankfurt" src="assets/images/logo-ukf.svg"/>
+          <img class="partner-logo" alt="Justus-Liebig-Universität Gießen, Institut für Medizinische Informatik (GTDS)" title="Institut für Medizinische Informatik der Universität Gießen (GTDS)" src="assets/images/logo-jlu.png"/>
+          <img class="partner-logo" alt="IT-Choice Software" title="IT-Choice Software" src="assets/images/logo-it-choice.svg"/>
+          <img class="partner-logo" alt="Gefyra" title="Gefyra GmbH" src="assets/images/logo-gefyra.png"/>
+          <img class="partner-logo" alt="fbeta" title="fbeta GmbH" src="assets/images/logo-fbeta.svg" style="height:16px"/>
+        </div>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Best of Datensatz Krebsregister</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Einführung</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Grundlagen
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="grundlagen.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="prozess.html">Prozess und Akteure</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Datenmodell
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="datenmodell.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="antrag.html">Best-of-Antrag</a>
+      </li>
+      <li>
+        <a href="antragstatus.html">Best-of-Antragstatus</a>
+      </li>
+      <li>
+        <a href="daten.html">Best-of-Daten</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">API
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="api.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="endpunkte.html">API-Endpunkte</a>
+      </li>
+      <li>
+        <a href="sicherheit.html">Authentifizierung und Verschlüsselung</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="mapping.html">Mapping</a>
+  </li>
+  <li>
+    <a href="abgleich.html">Abgleich</a>
+  </li>
+  <li>
+    <a href="artifacts.html">FHIR-Artefakte</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Anhang
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="offene-punkte.html">Offene Punkte</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+      <li>
+        <a href="ReleaseNotes.html">Release Notes</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>API</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Best of Datensatz Krebsregister - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://dkr.info/fhir/bestof/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>API</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#allgemeine-festlegungen-der-plattform-spezifikation" id="markdown-toc-allgemeine-festlegungen-der-plattform-spezifikation">Allgemeine Festlegungen der Plattform-Spezifikation</a></li>
+  <li><a href="#offene-punkte" id="markdown-toc-offene-punkte">Offene Punkte</a></li>
+</ul>
+
+</div>
+
+<p>Die Best-of-Schnittstelle der Plattform § 65c ist als REST-API konzipiert. Dieses Kapitel beschreibt die
+Ausgangsspezifikation und hält fest, was für eine FHIR-konforme API zu klären ist.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Seite</th>
+      <th>Inhalt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="endpunkte.html">API-Endpunkte</a></td>
+      <td>Antragstellung, Antragseinsicht, Antragsstatus, Datenabruf, Fehlerfälle</td>
+    </tr>
+    <tr>
+      <td><a href="sicherheit.html">Authentifizierung und Verschlüsselung</a></td>
+      <td>Zugangsdaten, TOTP, Ende-zu-Ende-Verschlüsselung</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="allgemeine-festlegungen-der-plattform-spezifikation">Allgemeine Festlegungen der Plattform-Spezifikation</h3>
+
+<ul>
+  <li><strong>Ende-zu-Ende-Verschlüsselung:</strong> Sämtliche Payloads in Requests und Responses werden Ende-zu-Ende-verschlüsselt
+(<code class="language-plaintext highlighter-rouge">Content-Type: application/octet-stream</code>), siehe <a href="sicherheit.html">Authentifizierung und Verschlüsselung</a>.</li>
+  <li><strong>Schemaprüfung:</strong> Sender vor dem Verschlüsseln und Empfänger nach dem Entschlüsseln sollen den Payload gegen das
+Schema prüfen. Serverseitig ist die Prüfung Pflicht. Scheitert serverseitig die Entschlüsselung oder die
+Schemaprüfung, antwortet der Server mit <code class="language-plaintext highlighter-rouge">400 BAD REQUEST</code> und einem <code class="language-plaintext highlighter-rouge">X-Cause</code>-Header (siehe
+<a href="endpunkte.html#fehlerfaelle">Fehlerfälle</a>).</li>
+  <li><strong>Antrags-IDs</strong> sind zufallsgenerierte UUIDv4 (RFC 9562).</li>
+  <li><strong>Fehlercodes</strong> in Headern verwenden die vereinbarten Fehlertexte. Dynamische Teile sind kurz zu halten, weil
+Webserver die Länge von HTTP-Headern begrenzen.</li>
+  <li><strong>Überlastschutz:</strong> Registerseitige Implementierungen sollen Vorkehrungen wie Rate Limiting gegen versehentliche oder
+vorsätzliche Überlastung treffen, zumal einzelne Datenlieferungen 500 MB und mehr umfassen können.</li>
+  <li><strong>Versionierung:</strong> Die Basis-URL enthält die API-Version: <code class="language-plaintext highlighter-rouge">https://&lt;Krebsregister-URL&gt;/bestof/&lt;API-Version&gt;</code>,
+Beispiel <code class="language-plaintext highlighter-rouge">v1</code>.</li>
+</ul>
+
+<h3 id="offene-punkte">Offene Punkte</h3>
+
+<!--op-item-->
+<div class="offener-punkt" id="op-ende-zu-ende-verschlüsselung-und-fhir">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Ende-zu-Ende-Verschlüsselung und FHIR</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Plattform-Spezifikation überträgt verschlüsselte XML-Dokumente als <code class="language-plaintext highlighter-rouge">application/octet-stream</code>. Eine FHIR-API
+arbeitet mit <code class="language-plaintext highlighter-rouge">application/fhir+json</code> bzw. <code class="language-plaintext highlighter-rouge">application/fhir+xml</code> und Transportverschlüsselung (TLS). Zu entscheiden ist,
+ob die FHIR-API die zusätzliche Payload-Verschlüsselung übernimmt, wie sie dann mit FHIR-Content-Types und
+Validierung zusammenspielt, oder ob die Transportsicherheit sie ersetzt.</p>
+
+<p><strong>Stand der Plattform (Abstimmung mit den Autoren der XML-Spezifikation am 15.12.2026):</strong></p>
+
+<ul>
+  <li>Die Ende-zu-Ende-Verschlüsselung für Antrag und Daten soll bleiben. Das Verfahren ist in Arbeit und nicht
+festgelegt (siehe <a href="sicherheit.html#stand">Authentifizierung und Verschlüsselung</a>).</li>
+  <li>Landesrechtliche Vorgaben zur Trennung von Datenbeständen spielen für diese Schnittstelle keine Rolle.</li>
+  <li>Was die Einrichtung hinter ihrem Endpunkt mit den Daten macht, liegt in ihrer Verantwortung.</li>
+</ul>
+
+<p><strong>Option für die Pilotumsetzung:</strong> zwei FHIR-Endpunkte. Ein von außen erreichbarer Endpunkt nimmt die verschlüsselte
+Lieferung als <code class="language-plaintext highlighter-rouge">Binary</code> entgegen; nach dem Entschlüsseln stehen die einzelnen Ressourcen auf einem internen FHIR-Server
+der Einrichtung bereit. Validierung und FHIR-Content-Types greifen dann erst intern. Dazu soll ein Konzept als
+Empfehlung für die Pilotumsetzung entstehen.</p>
+</div>
+</div>
+<!--op-item-->
+
+<!--op-item-->
+<div class="offener-punkt" id="op-große-datenlieferungen">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Große Datenlieferungen</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Größe „500 MB und mehr“ stammt aus der Plattform-Spezifikation (Webservice-Beschreibung und OpenAPI) und begründet
+dort die Empfehlung zum Rate Limiting. Nach der Abstimmung mit den Autoren der XML-Spezifikation am 15.12.2026 steht
+fest:</p>
+
+<ul>
+  <li>Anträge ohne Patientenfilter sind nicht ausgeschlossen. Der Abzug aller Patienten einer Meldestelle gehört damit
+zum Umfang der Schnittstelle.</li>
+  <li>Für große Lieferungen denkt die Plattform an eine asynchrone Übertragung bzw. an Streaming.</li>
+</ul>
+
+<p>Ein Hinweis auf Paging genügt im Leitfaden also nicht. FHIR setzt keine Größengrenze für Bundles; die Grenzen sind
+praktisch (Speicher beim Parsen, Validierung, Timeouts, Proxies). Etablierte Muster sind Paging (<code class="language-plaintext highlighter-rouge">Bundle.link</code> mit
+<code class="language-plaintext highlighter-rouge">next</code>, <code class="language-plaintext highlighter-rouge">_count</code>), der Abruf je Patient (z. B. <code class="language-plaintext highlighter-rouge">$everything</code>) und der asynchrone Export nach dem Muster von FHIR Bulk
+Data mit NDJSON. Beim asynchronen Export verweist das Manifest auf mehrere NDJSON-Dateien; zugleich gibt der Server
+über <code class="language-plaintext highlighter-rouge">Retry-After</code> das Abfrageintervall vor (siehe <a href="prozess.html">Prozess und Akteure</a>, Kasten zu Abfrage oder
+Benachrichtigung).</p>
+
+<p>Zu entscheiden ist, ob der Leitfaden den asynchronen Export für alle Abrufe vorsieht oder nur oberhalb einer
+Schwelle, und wie er sich mit der Ende-zu-Ende-Verschlüsselung verträgt.</p>
+</div>
+</div>
+<!--op-item-->
+
+<!--op-item-->
+<div class="offener-punkt" id="op-versionierung-in-fhir">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Versionierung in FHIR</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Plattform versioniert die API im Pfad (<code class="language-plaintext highlighter-rouge">…/bestof/v1</code>) und die Payloads über <code class="language-plaintext highlighter-rouge">Schema_Version</code>. In FHIR übernehmen
+das vorhandene Mechanismen; ein <code class="language-plaintext highlighter-rouge">/v1</code> im Pfad entfällt:</p>
+
+<ul>
+  <li><strong>API-Version:</strong> FHIR-Version (R4) und Version dieses Leitfadens, ausgewiesen im CapabilityStatement des Registers
+(<code class="language-plaintext highlighter-rouge">fhirVersion</code>, <code class="language-plaintext highlighter-rouge">implementationGuide</code>), optional zusätzlich im MIME-Typ (<code class="language-plaintext highlighter-rouge">fhirVersion=4.0</code>).</li>
+  <li><strong>Schema_Version:</strong> wird zur Profilversion, angegeben über <code class="language-plaintext highlighter-rouge">meta.profile</code> mit versionierter Canonical (<code class="language-plaintext highlighter-rouge">…|0.1.0</code>).</li>
+</ul>
+
+<p>Offen ist nur, ob eine Lieferung erkennbar machen muss, auf welchem oBDS-Stand sie beruht (derzeit 3.0.5). Falls ja,
+gehört das in die Version bzw. die Profilbeschreibung dieses Leitfadens, sonst entfällt es.</p>
+</div>
+</div>
+<!--op-item-->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Gefyra GmbH</a>.
+          <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Impressum</a> | <a style="color:var(--footer-hyperlink-text-color)" href="datenschutz.html">Datenschutz</a>.
+          Package de.dkr.bestof#0.1.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-18 10:18:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Inhaltsverzeichnis</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-Bericht</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://dkr.info/fhir/bestof/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

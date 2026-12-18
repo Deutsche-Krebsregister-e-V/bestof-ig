@@ -1,0 +1,14 @@
+# de.dkr.bestof#0.2.0: Best of Datensatz Krebsregister(de)
+
+## Pages
+
+* [Einführung](index.md)
+* [Downloads](downloads.md)
+* [Release Notes](ReleaseNotes.md)
+* [FHIR-Artefakte](artifacts.md)
+
+## Resources
+
+### ImplementationGuides
+
+* [Best of Datensatz Krebsregister](ImplementationGuide-de.dkr.bestof.md)

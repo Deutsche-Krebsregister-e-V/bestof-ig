@@ -1,0 +1,20 @@
+{
+  "url" : "http://dkr.info/fhir/bestof/ImplementationGuide/de.dkr.bestof",
+  "name" : "BestOfDatensatzKrebsregister",
+  "title" : "Best of Datensatz Krebsregister",
+  "description" : "FHIR-R4-Implementierungsleitfaden für die Übermittlung des Best-of-Datensatzes der Plattform § 65c von den Landeskrebsregistern an die meldenden Kliniken.",
+  "status" : "draft",
+  "package-id" : "de.dkr.bestof",
+  "ig-ver" : "0.1.0",
+  "date" : "Fri, 18 Dec, 2026 10:18:31 +0000",
+  "dateISO8601" : "2026-12-18T10:18:31+00:00",
+  "errs" : 0,
+  "warnings" : 27,
+  "hints" : 3,
+  "broken-links" : 0,
+  "suppressed-hints" : 0,
+  "suppressed-warnings" : 4,
+  "version" : "4.0.1",
+  "tool" : "6.0.0-snapshot1 (3)",
+  "maxMemory" : 773767416
+}

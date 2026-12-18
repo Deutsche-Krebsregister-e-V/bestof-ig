@@ -1,0 +1,764 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Offene Punkte - Best of Datensatz Krebsregister v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"8"}
+    h3,h4,h5,h6{--heading-prefix:"8"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="ig-header-links"></div>
+        <div id="dkr-nav">
+          <a id="dkr-logo" no-external="true" href="index.html" title="Deutsche Krebsregister e.V.">
+            <img height="50" alt="Deutsche Krebsregister e.V." src="assets/images/logo-dkr.png"/>
+          </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        <div id="partner-logos" title="Projektpartner">
+          <img class="partner-logo" alt="Klinisches Krebsregister Niedersachsen" title="Klinisches Krebsregister Niedersachsen" src="assets/images/logo-kkn.svg"/>
+          <img class="partner-logo" alt="Hessisches Krebsregister" title="Hessisches Krebsregister" src="assets/images/logo-lkr-hessen.svg"/>
+          <img class="partner-logo" alt="Universitätsmedizin Göttingen" title="Universitätsmedizin Göttingen" src="assets/images/logo-umg.svg" style="height:15px"/>
+          <img class="partner-logo" alt="Universitätsmedizin Frankfurt" title="Universitätsmedizin Frankfurt" src="assets/images/logo-ukf.svg"/>
+          <img class="partner-logo" alt="Justus-Liebig-Universität Gießen, Institut für Medizinische Informatik (GTDS)" title="Institut für Medizinische Informatik der Universität Gießen (GTDS)" src="assets/images/logo-jlu.png"/>
+          <img class="partner-logo" alt="IT-Choice Software" title="IT-Choice Software" src="assets/images/logo-it-choice.svg"/>
+          <img class="partner-logo" alt="Gefyra" title="Gefyra GmbH" src="assets/images/logo-gefyra.png"/>
+          <img class="partner-logo" alt="fbeta" title="fbeta GmbH" src="assets/images/logo-fbeta.svg" style="height:16px"/>
+        </div>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Best of Datensatz Krebsregister</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Einführung</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Grundlagen
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="grundlagen.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="prozess.html">Prozess und Akteure</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Datenmodell
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="datenmodell.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="antrag.html">Best-of-Antrag</a>
+      </li>
+      <li>
+        <a href="antragstatus.html">Best-of-Antragstatus</a>
+      </li>
+      <li>
+        <a href="daten.html">Best-of-Daten</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">API
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="api.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="endpunkte.html">API-Endpunkte</a>
+      </li>
+      <li>
+        <a href="sicherheit.html">Authentifizierung und Verschlüsselung</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="mapping.html">Mapping</a>
+  </li>
+  <li>
+    <a href="abgleich.html">Abgleich</a>
+  </li>
+  <li>
+    <a href="artifacts.html">FHIR-Artefakte</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Anhang
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="offene-punkte.html">Offene Punkte</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+      <li>
+        <a href="ReleaseNotes.html">Release Notes</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Offene Punkte</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Best of Datensatz Krebsregister - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://dkr.info/fhir/bestof/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Offene Punkte</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#offene-punkte" id="markdown-toc-offene-punkte">Offene Punkte</a></li>
+  <li><a href="#annahmen" id="markdown-toc-annahmen">Annahmen</a></li>
+</ul>
+
+</div>
+
+<p>Offene Punkte und Annahmen stehen im Leitfaden als Kasten an der Stelle, an der sie wirken. Diese Seite sammelt alle
+Kästen beim Build automatisch; jeder Eintrag verlinkt auf seine Fundstelle.</p>
+
+<p>Ein <strong>offener Punkt</strong> (roter Kasten) ist eine Frage, die vor einer Festlegung zu klären ist. Eine <strong>Annahme</strong> (gelber
+Kasten) ist eine Festlegung, mit der der Leitfaden arbeitet, die aber noch nicht bestätigt ist. Jeder Kasten wird als
+Issue geführt; fehlt die Nummer, ist das Issue noch nicht angelegt.</p>
+
+<p class="op-summary-stand"><strong>17</strong> offene Punkte und <strong>2</strong> Annahmen auf <strong>8</strong> Seiten, automatisch beim Build gesammelt (Stand Fri, Dec 18, 2026 10:18+0000).</p>
+
+<h3 id="offene-punkte">Offene Punkte</h3>
+
+<div class="op-fundstelle">Fundstelle: <a href="prozess.html#op-landesrechtliche-unterschiede-für-den-client-erkennbar-machen">Prozess und Akteure</a></div>
+
+<div class="offener-punkt" id="op-landesrechtliche-unterschiede-für-den-client-erkennbar-machen">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Landesrechtliche Unterschiede für den Client erkennbar machen</span> <span class="op-rueckfrage op-rf-xml-spec">Rückfrage XML Spec</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Mehrere Schritte hängen vom Landesrecht ab: ob ein Antragstext Pflicht ist, ob die Prüfung automatisiert oder manuell
+erfolgt und welche landesrechtlichen Hinweise mit dem Status kommen. Offen ist, wie ein Client vorab erfährt, was im
+jeweiligen Land gilt, statt es erst an einer Fehlermeldung zu erkennen.</p>
+
+<p><strong>Ergebnis der Abstimmung mit den Autoren der XML-Spezifikation (15.12.2026):</strong></p>
+
+<ul>
+  <li>Einen eigenen Endpunkt zur Abfrage der landesspezifischen Regeln hat die Plattform für die erste Version bewusst
+verworfen. Die Schnittstelle wird zunächst nur in den Melderportalen eingesetzt; dort kennt die Oberfläche die
+Regeln des Landes.</li>
+  <li>Die Unterschiede sind nicht fest. Sie können sich mit der Rechtslage ändern.</li>
+  <li>Eine verbindliche Übersicht, welches Land was verlangt, gibt es nicht. Ob die Plattform dem Projekt vorhandene
+Unterlagen dazu bereitstellen kann, ist angefragt.</li>
+</ul>
+
+<p><strong>Stand:</strong> Wenn die Unterschiede maschinenlesbar werden, dann über das <strong>CapabilityStatement</strong> des Registers
+(<code class="language-plaintext highlighter-rouge">GET /metadata</code>): ein Basis-CapabilityStatement im Leitfaden, das jedes Register über <code class="language-plaintext highlighter-rouge">imports</code>/<code class="language-plaintext highlighter-rouge">instantiates</code>
+übernimmt, plus ein Landesprofil des Antrags in <code class="language-plaintext highlighter-rouge">supportedProfile</code> (z. B. mit <code class="language-plaintext highlighter-rouge">Antragstext</code> 1..1). Weil sich die
+Regeln ändern können, muss ein Client sie zur Laufzeit abfragen können. ServiceRequest, <code class="language-plaintext highlighter-rouge">$validate</code> und
+Activity-/PlanDefinition verfolgen wir nicht weiter; ein Questionnaire kommt nur für strukturierte Angaben zum
+Antragstext in Betracht (siehe <a href="antrag.html">Best-of-Antrag</a>).</p>
+
+<p><strong>Noch offen:</strong> Welche Angaben sich tatsächlich zwischen den Ländern unterscheiden. Bisher bekannt: Antragstext
+Pflicht ja/nein, automatisierte oder manuelle Prüfung, Inhalt der landesrechtlichen Hinweise. Wir klären das anhand
+der Unterlagen der Plattform, sobald sie vorliegen, und sonst mit den beiden am Projekt beteiligten Registern.</p>
+
+<p><strong>Rückfallebene:</strong> Lassen sich die Unterschiede nicht sauber im CapabilityStatement ausdrücken, beschreiben wir sie
+nur in Prosa im Leitfaden. Die betroffenen Elemente (z. B. <code class="language-plaintext highlighter-rouge">Antragstext</code>) sind dann im Profil global optional, und das
+Register meldet ein fehlendes Pflichtfeld über den Fehler <code class="language-plaintext highlighter-rouge">Fehlender Antragstext</code> (siehe
+<a href="endpunkte.html">Endpunkte</a>).</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="prozess.html#op-abfrage-oder-benachrichtigung-bei-statusänderung">Prozess und Akteure</a></div>
+
+<div class="offener-punkt" id="op-abfrage-oder-benachrichtigung-bei-statusänderung">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Abfrage oder Benachrichtigung bei Statusänderung</span> <span class="op-rueckfrage op-rf-hersteller">Rückfrage Hersteller</span></div>
+<div class="op-text">
+<p>Bei manueller Prüfung kann zwischen Antrag und Genehmigung Zeit vergehen. Die Plattform-Spezifikation sieht dafür nur
+das Abfragen des Status vor. Offen ist, ob der Leitfaden Vorgaben zum Abfrageintervall macht oder einen
+Benachrichtigungsmechanismus vorsieht.</p>
+
+<p>Mögliche Option, noch nicht entschieden: das <strong>FHIR Asynchronous Request Pattern</strong> (bekannt aus Bulk Data). Der Client
+startet mit <code class="language-plaintext highlighter-rouge">Prefer: respond-async</code> und erhält <code class="language-plaintext highlighter-rouge">202 Accepted</code> mit <code class="language-plaintext highlighter-rouge">Content-Location</code> auf einen Status-Endpunkt. Beim
+Abfragen antwortet der Server mit <code class="language-plaintext highlighter-rouge">202</code> und <code class="language-plaintext highlighter-rouge">Retry-After</code>, gibt also das Intervall vor; am Ende kommt <code class="language-plaintext highlighter-rouge">200</code> mit dem
+Ergebnis bzw. einem Manifest. Einschränkungen:</p>
+
+<ul>
+  <li>Das Muster ist für Minuten bis Stunden gedacht. Bei tagelanger manueller Prüfung liegt eine <code class="language-plaintext highlighter-rouge">Task</code> mit
+<code class="language-plaintext highlighter-rouge">businessStatus</code> als dauerhaftes Antragsobjekt näher.</li>
+  <li>Fachliche Ausgänge passen nur bedingt: <code class="language-plaintext highlighter-rouge">ABGELEHNT</code> wäre ein Fehler (<code class="language-plaintext highlighter-rouge">4xx</code> mit <code class="language-plaintext highlighter-rouge">OperationOutcome</code>), <code class="language-plaintext highlighter-rouge">ABGELAUFEN</code>
+etwa <code class="language-plaintext highlighter-rouge">404</code> bzw. <code class="language-plaintext highlighter-rouge">410</code> auf der Status-URL.</li>
+</ul>
+
+<p>Denkbarer Zuschnitt: <code class="language-plaintext highlighter-rouge">Task</code> für Antrag und Prüfung; nach <code class="language-plaintext highlighter-rouge">GENEHMIGT</code> läuft der Datenexport über das asynchrone Muster,
+und <code class="language-plaintext highlighter-rouge">Task.output</code> verweist auf die Status-URL (siehe auch <a href="api.html">Große Datenlieferungen</a>).</p>
+
+<p><strong>Frage für den Workshop an die Hersteller:</strong> Was ist in den Primärsystemen realistisch?</p>
+
+<ul>
+  <li>Fragt das System den Status automatisch im Hintergrund ab, sodass ein vom Server vorgegebenes <code class="language-plaintext highlighter-rouge">Retry-After</code>
+überhaupt ausgewertet wird?</li>
+  <li>Oder wird Antrag, Statusabfrage und Download ohnehin manuell durch einen Benutzer ausgelöst? Dann bringen
+<code class="language-plaintext highlighter-rouge">Retry-After</code> und ein Benachrichtigungsmechanismus wenig, und eine einfache Statusabfrage der <code class="language-plaintext highlighter-rouge">Task</code> genügt.</li>
+</ul>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="antrag.html#op-abgrenzung-von-einrichtung-und-meldestelle">Best-of-Antrag</a></div>
+
+<div class="offener-punkt" id="op-abgrenzung-von-einrichtung-und-meldestelle">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Abgrenzung von Einrichtung und Meldestelle</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Autoren der XML-Spezifikation haben geklärt, dass <code class="language-plaintext highlighter-rouge">Nur_bei_Fremdmeldung</code> einrichtungsfremde Datensätze meint
+(siehe <a href="antrag.html#meldestellen-und-fremdmeldungen">Meldestellen und Fremdmeldungen</a>). Offen bleibt, was dabei als Einrichtung
+gilt:</p>
+
+<ul>
+  <li>Die Register schneiden Meldestellen unterschiedlich zu. Ein Krankenhaus kann je nach Land eine einzige oder viele
+Meldestellen haben, etwa eine je Abteilung.</li>
+  <li>Woran erkennt das Register, welche Meldestellen zu derselben Einrichtung gehören? Davon hängt ab, welche Meldungen
+als fremd zählen.</li>
+  <li>Dass der Filter je Patient greift, ist bisher nur für einzelne Register bestätigt; andere können es anders
+handhaben.</li>
+</ul>
+
+<p>Zu klären mit den beiden am Projekt beteiligten Registern.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="antrag.html#op-form-des-antragstexts">Best-of-Antrag</a></div>
+
+<div class="offener-punkt" id="op-form-des-antragstexts">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Form des Antragstexts</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p><strong>Ergebnis der Abstimmung mit den Autoren der XML-Spezifikation (15.12.2026):</strong></p>
+
+<ul>
+  <li>Der Antragstext bleibt in der ersten Version der Plattform ein Freitext. Die Obergrenze von 10.000 Zeichen ist eine
+technische Grenze.</li>
+  <li>Register können im Freitext strukturierte Angaben verlangen. Eine gemeinsame Struktur gibt es nicht; ein Versuch,
+den Inhalt unter den Registern abzustimmen, kam nicht zum Abschluss.</li>
+  <li>Ein Schlüssel-Wert-Format ist für die erste Version nicht vorgesehen und frühestens für eine spätere zu erwarten.</li>
+  <li>Bei manueller Prüfung stützen sich Register häufig auf schriftliche Nachweise außerhalb der Schnittstelle. Wie viel
+ein formalisierter Fragebogen dort nützt, ist deshalb offen.</li>
+</ul>
+
+<p><strong>Offen für den Leitfaden:</strong> Für eine maschinelle Antragstellung aus dem Tumordokumentationssystem ist ein Freitext,
+dessen Inhalt je Land variiert, schwer zu befüllen. In FHIR wäre der Antragstext ein String-Input des Antrags. Zu
+entscheiden ist, ob der Leitfaden daneben optional eine QuestionnaireResponse vorsieht, deren Questionnaire das
+jeweilige Register festlegt. Im Termin wurde diese Option befürwortet; die Beratung im Projektteam steht aus (siehe
+auch den Kasten zu landesrechtlichen Unterschieden auf der Seite <a href="prozess.html">Prozess</a>).</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="antragstatus.html#op-verhalten-nach-ablauf">Best-of-Antragstatus</a></div>
+
+<div class="offener-punkt" id="op-verhalten-nach-ablauf">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Verhalten nach Ablauf</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Nach Ablauf ist für den Client nur das Verhalten der FHIR-Schnittstelle relevant; was das Register intern mit den
+exportierten Daten macht, ist nicht Gegenstand dieses Leitfadens. Festzulegen ist:</p>
+
+<ul>
+  <li>wie der Abruf des Ergebnisses nach Ablauf antwortet; naheliegend ist <code class="language-plaintext highlighter-rouge">410 Gone</code> für das Ergebnis, während der
+Antrag mit dem Status <code class="language-plaintext highlighter-rouge">ABGELAUFEN</code> lesbar bleibt;</li>
+  <li>dass für einen erneuten Abruf ein neuer Antrag nötig ist; eine Verlängerung sieht die Plattform nicht vor;</li>
+  <li>wie lange Antrag und Status nach <code class="language-plaintext highlighter-rouge">ABGELAUFEN</code> abrufbar bleiben.</li>
+</ul>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="daten.html#op-register-ids-als-identifier-trotz-fehlender-stabilität">Best-of-Daten</a></div>
+
+<div class="offener-punkt" id="op-register-ids-als-identifier-trotz-fehlender-stabilität">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Register-IDs als Identifier trotz fehlender Stabilität</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Nach der Abstimmung mit den Autoren der XML-Spezifikation sind die Register-IDs fachliche Kennungen, aber nicht
+garantiert stabil, und Zusammenführungen werden nicht signalisiert (siehe <a href="daten.html#identifikatoren">Identifikatoren</a>). Für
+die FHIR-Abbildung heißt das, noch nicht entschieden:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Register_*_ID</code> (Patient, Tumor, OP, ST, SYST, Verlauf, Tumorkonferenz, Tod) werden als <code class="language-plaintext highlighter-rouge">identifier</code> mit einem
+System je Register und Typ geführt. Der Leitfaden muss dazusagen, dass sie sich zwischen Lieferungen ändern können.</li>
+  <li><code class="language-plaintext highlighter-rouge">Empfaenger_*_ID</code> sind die Kennungen des Kliniksystems: ebenfalls <code class="language-plaintext highlighter-rouge">identifier</code>, mit dem System des Empfängers,
+soweit geliefert.</li>
+  <li><code class="language-plaintext highlighter-rouge">Absender_ID</code>, <code class="language-plaintext highlighter-rouge">Antrag_ID</code> und <code class="language-plaintext highlighter-rouge">Melder/@ID</code> sind Identifier anderer Ressourcen (Organization, Task) und erscheinen
+als Referenzen.</li>
+  <li><strong>Diagnose:</strong> Die <code class="language-plaintext highlighter-rouge">Register_Tumor_ID</code> wird als fachlicher <code class="language-plaintext highlighter-rouge">identifier</code> an der Condition geführt (1:1 je Tumor).</li>
+  <li><strong>Pathologie und Vitalstatus:</strong> ohne eigenen Identifier; zugeordnet über die Referenz auf Tumor bzw. Patient und
+mit jeder Lieferung ersetzt.</li>
+  <li>Technische IDs (<code class="language-plaintext highlighter-rouge">Resource.id</code>) werden nicht aus fachlichen IDs abgeleitet und tragen keine Fachlogik; innerhalb
+einer Lieferung genügen <code class="language-plaintext highlighter-rouge">urn:uuid</code>-Referenzen.</li>
+  <li>Die bisher erwogenen Signale für Zusammenführungen (<code class="language-plaintext highlighter-rouge">Patient.link</code>, Provenance mit <code class="language-plaintext highlighter-rouge">entity.role = revision</code>,
+<code class="language-plaintext highlighter-rouge">identifier</code> mit <code class="language-plaintext highlighter-rouge">use = old</code>) entfallen, weil die Register die Information dafür nicht liefern.</li>
+</ul>
+
+<p>Im Termin kam die Frage auf, ob Register bei einer geänderten Tumor-ID auf die frühere ID zurückverweisen sollten.
+Zu klären ist, ob das Projekt das als Empfehlung in seinen Abschlussbericht aufnimmt.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="daten.html#op-ersetzung-früherer-lieferungen-beim-empfänger">Best-of-Daten</a></div>
+
+<div class="offener-punkt" id="op-ersetzung-früherer-lieferungen-beim-empfänger">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Ersetzung früherer Lieferungen beim Empfänger</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span> <span class="op-rueckfrage op-rf-hersteller">Rückfrage Hersteller</span></div>
+<div class="op-text">
+<p>Eine neue Lieferung ersetzt die alte vollständig; eine Änderungshistorie gibt es nicht (siehe
+<a href="daten.html#aktualisierung">Aktualisierung zwischen Lieferungen</a>). Der bisherige Vorschlag, Änderungen je Ressource als
+Provenance mit <code class="language-plaintext highlighter-rouge">CREATE</code>, <code class="language-plaintext highlighter-rouge">UPDATE</code> und <code class="language-plaintext highlighter-rouge">DELETE</code> auszuliefern, entfällt damit. Für den Leitfaden bleibt festzulegen, was
+„ersetzen“ beim Empfänger heißt:</p>
+
+<ul>
+  <li>Worauf bezieht sich die Ersetzung, wenn zwei Anträge unterschiedliche Filter haben: auf den Antrag, auf den
+einzelnen Patienten oder auf alles, was der Empfänger von diesem Register hält?</li>
+  <li>Wie geht der Empfänger mit einem Patienten um, der in einer früheren Lieferung enthalten war und in der neuen fehlt?</li>
+  <li>Soll der Leitfaden dazu Vorgaben machen oder nur Hinweise für die Hersteller geben?</li>
+</ul>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="daten.html#op-herkunft-je-ereignis-als-provenance">Best-of-Daten</a></div>
+
+<div class="offener-punkt" id="op-herkunft-je-ereignis-als-provenance">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Herkunft je Ereignis als Provenance</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Herkunft wird je Ereignis über <code class="language-plaintext highlighter-rouge">Menge_Meldung</code> geliefert (siehe <a href="daten.html#herkunft">Herkunft der Angaben</a>). Für die
+FHIR-Abbildung liegt Provenance nahe: <code class="language-plaintext highlighter-rouge">target</code> ist die Ressource des Ereignisses, <code class="language-plaintext highlighter-rouge">agent</code> der beitragende Melder. Weil
+der Inhalt je Land von einer Kennung über einen Namen bis zur Pseudo-ID reicht, müsste das Profil offen bleiben, etwa
+mit <code class="language-plaintext highlighter-rouge">agent.who</code> als Referenz auf eine Organization oder nur mit <code class="language-plaintext highlighter-rouge">display</code>. Zu entscheiden ist, ob der Leitfaden ein
+solches offenes Provenance-Profil vorsieht und wie er Pseudo-IDs im Sinne von „anderer Melder“ abbildet.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="api.html#op-ende-zu-ende-verschlüsselung-und-fhir">API</a></div>
+
+<div class="offener-punkt" id="op-ende-zu-ende-verschlüsselung-und-fhir">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Ende-zu-Ende-Verschlüsselung und FHIR</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Plattform-Spezifikation überträgt verschlüsselte XML-Dokumente als <code class="language-plaintext highlighter-rouge">application/octet-stream</code>. Eine FHIR-API
+arbeitet mit <code class="language-plaintext highlighter-rouge">application/fhir+json</code> bzw. <code class="language-plaintext highlighter-rouge">application/fhir+xml</code> und Transportverschlüsselung (TLS). Zu entscheiden ist,
+ob die FHIR-API die zusätzliche Payload-Verschlüsselung übernimmt, wie sie dann mit FHIR-Content-Types und
+Validierung zusammenspielt, oder ob die Transportsicherheit sie ersetzt.</p>
+
+<p><strong>Stand der Plattform (Abstimmung mit den Autoren der XML-Spezifikation am 15.12.2026):</strong></p>
+
+<ul>
+  <li>Die Ende-zu-Ende-Verschlüsselung für Antrag und Daten soll bleiben. Das Verfahren ist in Arbeit und nicht
+festgelegt (siehe <a href="sicherheit.html#stand">Authentifizierung und Verschlüsselung</a>).</li>
+  <li>Landesrechtliche Vorgaben zur Trennung von Datenbeständen spielen für diese Schnittstelle keine Rolle.</li>
+  <li>Was die Einrichtung hinter ihrem Endpunkt mit den Daten macht, liegt in ihrer Verantwortung.</li>
+</ul>
+
+<p><strong>Option für die Pilotumsetzung:</strong> zwei FHIR-Endpunkte. Ein von außen erreichbarer Endpunkt nimmt die verschlüsselte
+Lieferung als <code class="language-plaintext highlighter-rouge">Binary</code> entgegen; nach dem Entschlüsseln stehen die einzelnen Ressourcen auf einem internen FHIR-Server
+der Einrichtung bereit. Validierung und FHIR-Content-Types greifen dann erst intern. Dazu soll ein Konzept als
+Empfehlung für die Pilotumsetzung entstehen.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="api.html#op-große-datenlieferungen">API</a></div>
+
+<div class="offener-punkt" id="op-große-datenlieferungen">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Große Datenlieferungen</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Größe „500 MB und mehr“ stammt aus der Plattform-Spezifikation (Webservice-Beschreibung und OpenAPI) und begründet
+dort die Empfehlung zum Rate Limiting. Nach der Abstimmung mit den Autoren der XML-Spezifikation am 15.12.2026 steht
+fest:</p>
+
+<ul>
+  <li>Anträge ohne Patientenfilter sind nicht ausgeschlossen. Der Abzug aller Patienten einer Meldestelle gehört damit
+zum Umfang der Schnittstelle.</li>
+  <li>Für große Lieferungen denkt die Plattform an eine asynchrone Übertragung bzw. an Streaming.</li>
+</ul>
+
+<p>Ein Hinweis auf Paging genügt im Leitfaden also nicht. FHIR setzt keine Größengrenze für Bundles; die Grenzen sind
+praktisch (Speicher beim Parsen, Validierung, Timeouts, Proxies). Etablierte Muster sind Paging (<code class="language-plaintext highlighter-rouge">Bundle.link</code> mit
+<code class="language-plaintext highlighter-rouge">next</code>, <code class="language-plaintext highlighter-rouge">_count</code>), der Abruf je Patient (z. B. <code class="language-plaintext highlighter-rouge">$everything</code>) und der asynchrone Export nach dem Muster von FHIR Bulk
+Data mit NDJSON. Beim asynchronen Export verweist das Manifest auf mehrere NDJSON-Dateien; zugleich gibt der Server
+über <code class="language-plaintext highlighter-rouge">Retry-After</code> das Abfrageintervall vor (siehe <a href="prozess.html">Prozess und Akteure</a>, Kasten zu Abfrage oder
+Benachrichtigung).</p>
+
+<p>Zu entscheiden ist, ob der Leitfaden den asynchronen Export für alle Abrufe vorsieht oder nur oberhalb einer
+Schwelle, und wie er sich mit der Ende-zu-Ende-Verschlüsselung verträgt.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="api.html#op-versionierung-in-fhir">API</a></div>
+
+<div class="offener-punkt" id="op-versionierung-in-fhir">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Versionierung in FHIR</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Plattform versioniert die API im Pfad (<code class="language-plaintext highlighter-rouge">…/bestof/v1</code>) und die Payloads über <code class="language-plaintext highlighter-rouge">Schema_Version</code>. In FHIR übernehmen
+das vorhandene Mechanismen; ein <code class="language-plaintext highlighter-rouge">/v1</code> im Pfad entfällt:</p>
+
+<ul>
+  <li><strong>API-Version:</strong> FHIR-Version (R4) und Version dieses Leitfadens, ausgewiesen im CapabilityStatement des Registers
+(<code class="language-plaintext highlighter-rouge">fhirVersion</code>, <code class="language-plaintext highlighter-rouge">implementationGuide</code>), optional zusätzlich im MIME-Typ (<code class="language-plaintext highlighter-rouge">fhirVersion=4.0</code>).</li>
+  <li><strong>Schema_Version:</strong> wird zur Profilversion, angegeben über <code class="language-plaintext highlighter-rouge">meta.profile</code> mit versionierter Canonical (<code class="language-plaintext highlighter-rouge">…|0.1.0</code>).</li>
+</ul>
+
+<p>Offen ist nur, ob eine Lieferung erkennbar machen muss, auf welchem oBDS-Stand sie beruht (derzeit 3.0.5). Falls ja,
+gehört das in die Version bzw. die Profilbeschreibung dieses Leitfadens, sonst entfällt es.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="endpunkte.html#op-abbildung-der-endpunkte-auf-fhir-interaktionen">API-Endpunkte</a></div>
+
+<div class="offener-punkt" id="op-abbildung-der-endpunkte-auf-fhir-interaktionen">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Abbildung der Endpunkte auf FHIR-Interaktionen</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Endpunkte sind RPC-artig benannt (<code class="language-plaintext highlighter-rouge">antraege</code>, <code class="language-plaintext highlighter-rouge">status</code>, <code class="language-plaintext highlighter-rouge">daten</code>). Für die FHIR-API ist festzulegen, auf welche
+Ressourcen und Operationen sie abgebildet werden, z. B. Antrag als <code class="language-plaintext highlighter-rouge">Task</code> oder als Operation mit <code class="language-plaintext highlighter-rouge">Parameters</code>, Status
+als Zustand der Task, Datenabruf als <code class="language-plaintext highlighter-rouge">Bundle</code> oder als asynchroner Export.</p>
+
+<p>Bei Abbildung auf <code class="language-plaintext highlighter-rouge">Task</code> lassen sich die Filter der Statusliste so ausdrücken:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Filter der Plattform</th>
+      <th>FHIR</th>
+      <th>Anmerkung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">AntragstellungAb</code>, <code class="language-plaintext highlighter-rouge">AntragstellungBis</code></td>
+      <td><code class="language-plaintext highlighter-rouge">authored-on=ge…&amp;authored-on=le…</code></td>
+      <td>Standard-Suchparameter</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">UpdateAb</code>, <code class="language-plaintext highlighter-rouge">UpdateBis</code></td>
+      <td><code class="language-plaintext highlighter-rouge">modified=ge…&amp;modified=le…</code></td>
+      <td>fachlicher Zeitpunkt <code class="language-plaintext highlighter-rouge">Task.lastModified</code>, nicht <code class="language-plaintext highlighter-rouge">_lastUpdated</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Status</code></td>
+      <td>–</td>
+      <td>kein Standard-Suchparameter, siehe unten</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Nicht mit Standardmitteln abbildbar ist der Statusfilter:</p>
+
+<ul>
+  <li>Die fünf Status der Plattform passen nicht 1:1 auf <code class="language-plaintext highlighter-rouge">Task.status</code> (z. B. <code class="language-plaintext highlighter-rouge">GENEHMIGT</code>, <code class="language-plaintext highlighter-rouge">KEINE_DATEN</code> und
+<code class="language-plaintext highlighter-rouge">ABGELAUFEN</code> gegenüber <code class="language-plaintext highlighter-rouge">completed</code>, <code class="language-plaintext highlighter-rouge">rejected</code>, <code class="language-plaintext highlighter-rouge">cancelled</code>). Naheliegend ist, sie in <code class="language-plaintext highlighter-rouge">Task.businessStatus</code> zu
+führen; dafür gibt es in R4 keinen Suchparameter, der Leitfaden müsste einen eigenen <code class="language-plaintext highlighter-rouge">SearchParameter</code> definieren.
+Alternativ wird nur auf <code class="language-plaintext highlighter-rouge">Task.status</code> gefiltert, mit Verlust an Unterscheidung.</li>
+  <li>Die Plattform wiederholt den Parameter für eine Oder-Verknüpfung (<code class="language-plaintext highlighter-rouge">?Status=A&amp;Status=B</code>). In FHIR bedeutet
+Wiederholung Und; Oder wird kommagetrennt ausgedrückt (<code class="language-plaintext highlighter-rouge">?status=A,B</code>).</li>
+</ul>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="endpunkte.html#op-fehlermeldungen-als-operationoutcome">API-Endpunkte</a></div>
+
+<div class="offener-punkt" id="op-fehlermeldungen-als-operationoutcome">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Fehlermeldungen als OperationOutcome</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Plattform meldet Fehler über HTTP-Status und den Header <code class="language-plaintext highlighter-rouge">X-Cause</code> mit festen deutschen Fehlertexten. In FHIR
+übernimmt das <code class="language-plaintext highlighter-rouge">OperationOutcome</code> im Body; <code class="language-plaintext highlighter-rouge">X-Cause</code> entfällt.</p>
+
+<p>Zu klären ist, wie verbindlich die Fehlertexte sind. Vorschlag: Maßgeblich ist der Code, nicht der Text. Der
+Leitfaden legt HTTP-Status und <code class="language-plaintext highlighter-rouge">OperationOutcome.issue.code</code> fest (FHIR-Standard, z. B. <code class="language-plaintext highlighter-rouge">invalid</code>, <code class="language-plaintext highlighter-rouge">not-found</code>,
+<code class="language-plaintext highlighter-rouge">processing</code>); wo der Client fachliche Fälle unterscheiden muss (z. B. negatives Zeitfenster, unbekannter Status),
+zusätzlich einen Code in <code class="language-plaintext highlighter-rouge">issue.details.coding</code>. <code class="language-plaintext highlighter-rouge">issue.details.text</code> und <code class="language-plaintext highlighter-rouge">issue.diagnostics</code> bleiben dem Server
+überlassen, etwa die Standardmeldungen seiner FHIR-Implementierung. Offen ist, für welche Fälle eigene Codes nötig
+sind und welche Fehler bei der FHIR-Abbildung wegfallen (etwa Entschlüsselungsfehler, falls die
+Payload-Verschlüsselung entfällt).</p>
+
+<p>Dazu gehört der Abruf ohne Treffer: Weil <code class="language-plaintext highlighter-rouge">KEINE_DATEN</code> als Status entfallen soll (siehe
+<a href="antragstatus.html#statusuebergaenge">Statusübergänge</a>), ist festzulegen, ob der Abruf dann ein leeres Bundle liefert
+oder ein <code class="language-plaintext highlighter-rouge">OperationOutcome</code> mit eigenem Code.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="sicherheit.html#op-authentifizierung-benutzer-und-melder-erkennbar-machen">Authentifizierung und Verschlüsselung</a></div>
+
+<div class="offener-punkt" id="op-authentifizierung-benutzer-und-melder-erkennbar-machen">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Authentifizierung: Benutzer und Melder erkennbar machen</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Das Konzept der Plattform (API-Key, Melder-ID, TOTP-Token) ist ausführlich nur für den Deeplink beschrieben; für die
+REST-API sieht die OpenAPI lediglich einen Platzhalter vor. Für diesen Leitfaden ist das unerheblich, wenn die
+FHIR-Schnittstelle ein etabliertes Verfahren nutzt (siehe Kasten zur Transportsicherheit). Aus der Quelle bleibt dann
+nur eine fachliche Anforderung, die das Verfahren erfüllen muss: Jeder Aufruf muss erkennen lassen, welcher
+<strong>Benutzer</strong> (bisher API-Key) für welchen <strong>Melder</strong> (bisher Melder-ID) handelt, denn davon hängen Zugriff auf
+Anträge und Prüfung des Behandlungskontexts ab. Bei OAuth 2.0 wäre zu klären, ob der Melder als eigener Client, über
+Scopes oder als Claim im Token abgebildet wird.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="sicherheit.html#op-payload-verschlüsselung-der-plattform">Authentifizierung und Verschlüsselung</a></div>
+
+<div class="offener-punkt" id="op-payload-verschlüsselung-der-plattform">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Payload-Verschlüsselung der Plattform</span> <span class="op-rueckfrage op-rf-xml-spec">Rückfrage XML Spec</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Ob die Plattform symmetrisch mit dem Portalschlüssel oder hybrid mit einem <code class="language-plaintext highlighter-rouge">RandomKey</code> verschlüsselt, ist zwischen
+Konzept und OpenAPI widersprüchlich. Der Widerspruch erklärt sich daraus, dass das Verfahren überarbeitet wird (siehe
+<a href="sicherheit.html#stand">Stand der Arbeiten an der Plattform</a>); welche der beiden Fassungen gilt, ist damit nicht mehr die Frage.</p>
+
+<p>Von den Autoren der XML-Spezifikation noch nicht beantwortet:</p>
+
+<ul>
+  <li>Wie übergibt ein REST-Client Melder-ID und Authentifizierungs-Token?</li>
+  <li>Wann wird das Konzept veröffentlicht, mit Verfahren und Schlüsselverteilung?</li>
+</ul>
+
+<p>Für das Projektteam: FHIR kennt keine solche Payload-Verschlüsselung. Ob und wie die FHIR-Schnittstelle sie
+übernimmt, ist im Kasten „Ende-zu-Ende-Verschlüsselung und FHIR“ auf der Seite <a href="api.html">API</a> zu entscheiden. Bis
+dahin prüfen alle Beteiligten HPKE als mögliches gemeinsames Verfahren und beobachten, welche Vorgaben zu
+Verschlüsselungsstandards von anderer Stelle kommen, etwa vom GKV-Spitzenverband.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="sicherheit.html#op-empfehlung-zur-transportsicherheit">Authentifizierung und Verschlüsselung</a></div>
+
+<div class="offener-punkt" id="op-empfehlung-zur-transportsicherheit">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Empfehlung zur Transportsicherheit</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Der Leitfaden soll mindestens eine Empfehlung zur Transportsicherheit geben. Zu entscheiden ist, ob er das Konzept
+der Melderportal-API übernimmt oder für die direkte Anbindung etablierte Verfahren empfiehlt, etwa TLS mit
+gegenseitiger Zertifikatsprüfung oder OAuth 2.0 (z. B. SMART Backend Services), und wie sich das mit dem
+Schlüsselmanagement der Register verträgt.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="abgleich.html#op-basis-der-fhir-profile">Abgleich mit anderen Spezifikationen</a></div>
+
+<div class="offener-punkt" id="op-basis-der-fhir-profile">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Basis der FHIR-Profile</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Vor dem ersten Profil ist zu prüfen, ob die Profile dieses Leitfadens auf bestehenden FHIR-Repräsentationen des oBDS
+aufbauen, etwa dem Modul Onkologie des Kerndatensatzes der Medizininformatik-Initiative oder Mappings wie
+obds-to-fhir.</p>
+</div>
+</div>
+
+<h3 id="annahmen">Annahmen</h3>
+
+<div class="op-fundstelle">Fundstelle: <a href="antrag.html#op-icd-10-gm-mit-version">Best-of-Antrag</a></div>
+
+<div class="offener-punkt annahme" id="op-icd-10-gm-mit-version">
+<div class="op-kopf"><span class="op-label">Annahme (nicht bestätigt)</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">ICD-10-GM mit Version</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Im Antragsfilter werden ICD-10-Codes ohne Version übertragen und nur per Muster geprüft; ungültige Codes werden
+stillschweigend ignoriert. In den <a href="daten.html">Best-of-Daten</a> trägt dagegen jeder Primärtumor Code <strong>und</strong> Version,
+und das Schema erlaubt dort ICD-10-GM wie ICD-10-WHO (<code class="language-plaintext highlighter-rouge">10 20xx GM</code>, <code class="language-plaintext highlighter-rouge">10 20xx WHO</code> oder <code class="language-plaintext highlighter-rouge">Sonstige</code>).</p>
+
+<p><strong>Entscheidung für FHIR:</strong> Binding auf <code class="language-plaintext highlighter-rouge">http://fhir.de/CodeSystem/bfarm/icd-10-gm</code>, <code class="language-plaintext highlighter-rouge">Coding.system</code> und
+<code class="language-plaintext highlighter-rouge">Coding.version</code> jeweils 1..1. Das gilt für den Antragsfilter wie für die Diagnose in den Best-of-Daten und passt zum
+Modul Onkologie der Medizininformatik-Initiative.</p>
+
+<p><strong>Annahme:</strong> Zu jedem Tumor sind immer ein ICD-10-GM-Code und seine Version bekannt. Kodierungen in ICD-10-WHO oder
+<code class="language-plaintext highlighter-rouge">Sonstige</code> berücksichtigt der Leitfaden nicht.</p>
+</div>
+</div>
+<div class="op-fundstelle">Fundstelle: <a href="antrag.html#op-wiederholte-antragstellung">Best-of-Antrag</a></div>
+
+<div class="offener-punkt annahme" id="op-wiederholte-antragstellung">
+<div class="op-kopf"><span class="op-label">Annahme (nicht bestätigt)</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Wiederholte Antragstellung</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Antrags-ID vergibt das Register. Sendet ein Client einen Antrag nach einem Timeout erneut, entstünde ein zweiter
+Antrag. Die Plattform sieht dagegen keinen Schutz vor (Abstimmung mit den Autoren der XML-Spezifikation am
+15.12.2026): Ein Client kann denselben Antrag beliebig oft senden, auch nach einer Ablehnung, und erhält jedes Mal eine
+neue Antrags-ID. Die Autoren wollen eine Empfehlung zum Schutz vor massenhaft gestellten Anträgen in ihre
+Spezifikation aufnehmen. Der Leitfaden arbeitet bis zur Abstimmung im Projektteam mit folgender Annahme:</p>
+
+<ul>
+  <li><strong>Client-Kennung:</strong> Der Client vergibt je Antrag eine eigene UUIDv4 als zusätzlichen Identifier (in FHIR z. B.
+<code class="language-plaintext highlighter-rouge">Task.identifier</code> mit dem System des Clients). Die Antrags-ID des Registers bleibt die führende ID.</li>
+  <li><strong>Idempotente Anlage:</strong> Antragstellung als Conditional Create (<code class="language-plaintext highlighter-rouge">If-None-Exist: identifier=&lt;system&gt;|&lt;uuid&gt;</code>). Kommt
+dieselbe Kennung vom selben Benutzer erneut, legt das Register keinen zweiten Antrag an und antwortet mit <code class="language-plaintext highlighter-rouge">200</code> und
+dem bestehenden Antrag samt aktuellem Status statt mit <code class="language-plaintext highlighter-rouge">201</code>.</li>
+  <li><strong>Abweichender Inhalt:</strong> Gleiche Kennung mit anderen Parametern führt zu <code class="language-plaintext highlighter-rouge">422</code> mit eigenem Fehlertext, z. B.
+<code class="language-plaintext highlighter-rouge">Kennung bereits mit anderem Antrag verwendet</code>.</li>
+  <li><strong>Aufbewahrung:</strong> Das Register kennt die Kennung mindestens so lange, wie der Antrag abrufbar ist.</li>
+</ul>
+</div>
+</div>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Gefyra GmbH</a>.
+          <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Impressum</a> | <a style="color:var(--footer-hyperlink-text-color)" href="datenschutz.html">Datenschutz</a>.
+          Package de.dkr.bestof#0.1.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-18 10:18:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Inhaltsverzeichnis</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-Bericht</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://dkr.info/fhir/bestof/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

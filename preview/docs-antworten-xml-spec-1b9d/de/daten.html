@@ -1,0 +1,644 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Best-of-Daten - Best of Datensatz Krebsregister v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"3.3"}
+    h3,h4,h5,h6{--heading-prefix:"3.3"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="ig-header-links"></div>
+        <div id="dkr-nav">
+          <a id="dkr-logo" no-external="true" href="index.html" title="Deutsche Krebsregister e.V.">
+            <img height="50" alt="Deutsche Krebsregister e.V." src="assets/images/logo-dkr.png"/>
+          </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        <div id="partner-logos" title="Projektpartner">
+          <img class="partner-logo" alt="Klinisches Krebsregister Niedersachsen" title="Klinisches Krebsregister Niedersachsen" src="assets/images/logo-kkn.svg"/>
+          <img class="partner-logo" alt="Hessisches Krebsregister" title="Hessisches Krebsregister" src="assets/images/logo-lkr-hessen.svg"/>
+          <img class="partner-logo" alt="Universitätsmedizin Göttingen" title="Universitätsmedizin Göttingen" src="assets/images/logo-umg.svg" style="height:15px"/>
+          <img class="partner-logo" alt="Universitätsmedizin Frankfurt" title="Universitätsmedizin Frankfurt" src="assets/images/logo-ukf.svg"/>
+          <img class="partner-logo" alt="Justus-Liebig-Universität Gießen, Institut für Medizinische Informatik (GTDS)" title="Institut für Medizinische Informatik der Universität Gießen (GTDS)" src="assets/images/logo-jlu.png"/>
+          <img class="partner-logo" alt="IT-Choice Software" title="IT-Choice Software" src="assets/images/logo-it-choice.svg"/>
+          <img class="partner-logo" alt="Gefyra" title="Gefyra GmbH" src="assets/images/logo-gefyra.png"/>
+          <img class="partner-logo" alt="fbeta" title="fbeta GmbH" src="assets/images/logo-fbeta.svg" style="height:16px"/>
+        </div>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Best of Datensatz Krebsregister</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Einführung</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Grundlagen
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="grundlagen.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="prozess.html">Prozess und Akteure</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Datenmodell
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="datenmodell.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="antrag.html">Best-of-Antrag</a>
+      </li>
+      <li>
+        <a href="antragstatus.html">Best-of-Antragstatus</a>
+      </li>
+      <li>
+        <a href="daten.html">Best-of-Daten</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">API
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="api.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="endpunkte.html">API-Endpunkte</a>
+      </li>
+      <li>
+        <a href="sicherheit.html">Authentifizierung und Verschlüsselung</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="mapping.html">Mapping</a>
+  </li>
+  <li>
+    <a href="abgleich.html">Abgleich</a>
+  </li>
+  <li>
+    <a href="artifacts.html">FHIR-Artefakte</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Anhang
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="offene-punkte.html">Offene Punkte</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+      <li>
+        <a href="ReleaseNotes.html">Release Notes</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='datenmodell.html'><b>Datenmodell</b></a></li><li><b>Best-of-Daten</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Best of Datensatz Krebsregister - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://dkr.info/fhir/bestof/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Best-of-Daten</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#zweck" id="markdown-toc-zweck">Zweck</a></li>
+  <li><a href="#struktur" id="markdown-toc-struktur">Struktur</a></li>
+  <li><a href="#identifikatoren" id="markdown-toc-identifikatoren">Identifikatoren</a></li>
+  <li><a href="#patientenstammdaten-und-zuordnung" id="markdown-toc-patientenstammdaten-und-zuordnung">Patientenstammdaten und Zuordnung</a></li>
+  <li><a href="#pflichtfelder" id="markdown-toc-pflichtfelder">Pflichtfelder</a></li>
+  <li><a href="#aktualisierung" id="markdown-toc-aktualisierung">Aktualisierung zwischen Lieferungen</a></li>
+  <li><a href="#herkunft" id="markdown-toc-herkunft">Herkunft der Angaben</a></li>
+  <li><a href="#datenmenge" id="markdown-toc-datenmenge">Datenmenge</a></li>
+  <li><a href="#offene-punkte" id="markdown-toc-offene-punkte">Offene Punkte</a></li>
+</ul>
+
+</div>
+
+<h3 id="zweck">Zweck</h3>
+
+<p>Die Best-of-Daten übermitteln die <a href="grundlagen.html#best-of">konsolidierte Sicht des Krebsregisters</a> vom Krebsregister an
+die meldende Einrichtung. Das Datenmodell lehnt sich bewusst eng an den oBDS an und folgt dem
+<a href="grundlagen.html#hierarchisches-modell">hierarchischen Modell</a>: Patient → Tumor → Ereignis. Grundlage ist oBDS 3.0.5.</p>
+
+<p>Zur Einordnung, wie sie die Autoren der XML-Spezifikation geben (Abstimmung am 15.12.2026): Krebsregisterdaten dienen
+der Statistik und der Qualitätssicherung. Sie erheben nicht den Anspruch der Dokumentation einer behandelnden
+Einrichtung und sind keine Grundlage für Therapieentscheidungen; Krebsregister sind keine Medizinprodukte. Die
+Zuordnung von Meldungen zu Personen und Tumoren beruht teils auf stochastischen Verfahren und kann im Einzelfall
+falsch sein. Der Nutzen für die Einrichtung liegt vor allem in Nachsorge und Verlauf.</p>
+
+<h3 id="struktur">Struktur</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>BestOf_Daten {Schema_Version}
+├─ Absender [1]
+├─ Exportdatum [1]
+├─ Antrag_ID [1]
+├─ Datenstand [1]
+├─ Menge_Patient [1]
+│  └─ Patient [1..*] {Register_Patient_ID, Empfaenger_Patient_ID}
+│     ├─ Patienten_Stammdaten [1]
+│     ├─ Menge_Tumor [1]
+│     │  └─ Tumor [1..*] {Register_Tumor_ID, Empfaenger_Tumor_ID}
+│     │     ├─ Diagnose [1]
+│     │     ├─ Pathologie [0..*]
+│     │     ├─ OP [0..*]
+│     │     ├─ ST [0..*]
+│     │     ├─ SYST [0..*]
+│     │     ├─ Verlauf [0..*]
+│     │     ├─ Tod [0..1]
+│     │     ├─ Vitalstatus [0..1]
+│     │     └─ Tumorkonferenz [0..*]
+│     └─ Anmerkung [0..1]
+└─ Menge_Melder [1]
+   └─ Melder [1..*] {ID}
+</code></pre></div></div>
+
+<ul>
+  <li>Eine Datei enthält genau einen Absender, einen oder mehrere Patienten und einen oder mehrere Melder.</li>
+  <li>Ein Patient kann mehrere Tumoren haben.</li>
+  <li>Ein Tumor enthält genau eine Diagnose und beliebig viele ereignisbezogene Meldeanlässe (Pathologie, OP = Operation,
+ST = Strahlentherapie, SYST = systemische Therapie, Verlauf, Tumorkonferenz; siehe <a href="grundlagen.html#abkuerzungen">Abkürzungen</a>). Tod und Vitalstatus kommen je Tumor höchstens einmal vor.</li>
+  <li>Die Meldeanlässe können jeweils <code class="language-plaintext highlighter-rouge">Menge_Meldung</code>, <code class="language-plaintext highlighter-rouge">Menge_Zusatzitem</code> und <code class="language-plaintext highlighter-rouge">Anmerkung</code> enthalten.</li>
+</ul>
+
+<h3 id="identifikatoren">Identifikatoren</h3>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Ebene</th>
+      <th>Register-ID (Pflicht)</th>
+      <th>Empfänger-ID (optional)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Patient</td>
+      <td><code class="language-plaintext highlighter-rouge">@Register_Patient_ID</code></td>
+      <td><code class="language-plaintext highlighter-rouge">@Empfaenger_Patient_ID</code></td>
+    </tr>
+    <tr>
+      <td>Tumor</td>
+      <td><code class="language-plaintext highlighter-rouge">@Register_Tumor_ID</code></td>
+      <td><code class="language-plaintext highlighter-rouge">@Empfaenger_Tumor_ID</code></td>
+    </tr>
+    <tr>
+      <td>OP, ST, SYST, Verlauf, Tumorkonferenz</td>
+      <td><code class="language-plaintext highlighter-rouge">@Register_OP_ID</code>, <code class="language-plaintext highlighter-rouge">@Register_ST_ID</code>, <code class="language-plaintext highlighter-rouge">@Register_SYST_ID</code>, <code class="language-plaintext highlighter-rouge">@Register_Verlauf_ID</code>, <code class="language-plaintext highlighter-rouge">@Register_Tumorkonferenz_ID</code></td>
+      <td>jeweils <code class="language-plaintext highlighter-rouge">@Empfaenger_…_ID</code></td>
+    </tr>
+    <tr>
+      <td>Tod</td>
+      <td><code class="language-plaintext highlighter-rouge">@Register_Abschluss_ID</code></td>
+      <td><code class="language-plaintext highlighter-rouge">@Empfaenger_Abschluss_ID</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Die Register-IDs dienen der Referenzierung. Empfänger-IDs liefert das Register, soweit die Einrichtung solche gemeldet
+hat. Nach der Abstimmung mit den Autoren der XML-Spezifikation am 15.12.2026 gilt:</p>
+
+<ul>
+  <li><strong>Empfänger-IDs fehlen regelmäßig:</strong> Das Register liefert alle Tumoren eines Patienten, auch solche, zu denen die
+Einrichtung nicht gemeldet hat (siehe <a href="prozess.html#ablauf">Prozess</a>, Behandlungskontext). Für diese Tumoren und
+ihre Ereignisse kennt es keine Empfänger-ID. Die Empfänger-IDs sind deshalb optional, wie im Schema.</li>
+  <li><strong>Register-IDs sind nicht garantiert stabil:</strong> In den allermeisten Fällen behält ein Tumor seine
+<code class="language-plaintext highlighter-rouge">Register_Tumor_ID</code>. Bildet das Register den Best-of neu, kann es aber Tumoren zusammenlegen oder trennen; dann
+ändern sich IDs. Die Register verfolgen solche Änderungen nicht durchgängig nach.</li>
+  <li><strong>Keine Register-ID für Diagnose, Pathologie und Vitalstatus:</strong> Das Schema sieht dafür keine eigenen IDs vor, und
+kurzfristig kommen keine hinzu. Die Diagnose-IDs der Einsender aus dem oBDS eignen sich wegen ihrer Datenqualität
+nicht als Ersatz.</li>
+  <li><strong>Kein Signal für Zusammenführungen:</strong> Weder Zusammenführungen noch Trennungen oder Löschungen werden über die
+Schnittstelle mitgeteilt (siehe <a href="#aktualisierung">Aktualisierung zwischen Lieferungen</a>).</li>
+</ul>
+
+<h3 id="patientenstammdaten-und-zuordnung">Patientenstammdaten und Zuordnung</h3>
+
+<p>Die Lieferung enthält die Patientenstammdaten vollständig, wie es die Kardinalitäten vorgeben, einschließlich Adresse
+und Versichertendaten. Der Empfänger sollte die gelieferten Patienten mit seinem eigenen Bestand abgleichen, statt
+sich allein auf eine ID zu verlassen: über <code class="language-plaintext highlighter-rouge">@Empfaenger_Patient_ID</code> (soweit geliefert), die <code class="language-plaintext highlighter-rouge">@Register_Patient_ID</code> aus
+früheren Lieferungen und die Stammdaten, etwa Name, Geburtsdatum und Versichertennummer.</p>
+
+<h3 id="pflichtfelder">Pflichtfelder</h3>
+
+<p>Die Tabelle nennt nur unbedingte Pflichtfelder: Elemente mit <code class="language-plaintext highlighter-rouge">minOccurs &gt;= 1</code> auf einem immer erreichten Pfad und
+Attribute mit <code class="language-plaintext highlighter-rouge">use="required"</code>. Maßgeblich ist das Schema: Wo die Strukturbeschreibung der Plattform abweicht, gilt das
+Schema (siehe <a href="endpunkte.html#rangfolge">Rangfolge der Quellen</a>). Das betrifft <code class="language-plaintext highlighter-rouge">Antrag_ID</code> (Pflicht, in der
+Beschreibung optional) sowie <code class="language-plaintext highlighter-rouge">Empfaenger_Patient_ID</code> und <code class="language-plaintext highlighter-rouge">Empfaenger_Tumor_ID</code> (optional, in der Beschreibung Pflicht).
+Wie die XML-Elemente heißen, etwa ob das Wurzelelement <code class="language-plaintext highlighter-rouge">oBDS</code>, <code class="language-plaintext highlighter-rouge">BestOf_Daten</code> oder <code class="language-plaintext highlighter-rouge">Daten</code> lautet, ist für die
+FHIR-Abbildung unerheblich: Die Profile tragen FHIR-Namen und verweisen in der Beschreibung auf das jeweilige oBDS-
+bzw. Best-of-Element.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Pfad</th>
+      <th>Typ</th>
+      <th>Beschreibung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">@Schema_Version</code></td>
+      <td>Enumeration</td>
+      <td>Schema- bzw. Formatversion, derzeit <code class="language-plaintext highlighter-rouge">oBDS_BO_2021.07_3.0.5_v0.1.0</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Absender/@Absender_ID</code></td>
+      <td>Text, max. 50</td>
+      <td>Kennung des Krebsregisters</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Absender/@Software_ID</code>, <code class="language-plaintext highlighter-rouge">Absender/@Software_Version</code></td>
+      <td>Text, max. 255</td>
+      <td>erzeugende Software und Version</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Exportdatum</code></td>
+      <td>Datum</td>
+      <td>Tag des Exports; kann vom Datenstand abweichen</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Antrag_ID</code></td>
+      <td>UUIDv4</td>
+      <td>verknüpft die Lieferung mit dem Antrag, z. B. mit Antragsparametern und landesrechtlichen Hinweisen</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Datenstand</code></td>
+      <td>Datum</td>
+      <td>Stand der Datenbasis, etwa der Tag, an dem das Register den Best-of zuletzt berechnet hat; sagt nichts darüber, ob sich einzelne Patienten geändert haben. In FHIR ein <code class="language-plaintext highlighter-rouge">dateTime</code>, die Angabe ohne Uhrzeit bleibt möglich</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Patient/@Register_Patient_ID</code></td>
+      <td>Text, max. 50</td>
+      <td>Kennung des Patienten im Register</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Patient/Patienten_Stammdaten/Nachname</code>, <code class="language-plaintext highlighter-rouge">…/Vornamen</code></td>
+      <td>Text, max. 255</td>
+      <td>Name</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Patient/Patienten_Stammdaten/Geschlecht</code></td>
+      <td>Code</td>
+      <td>Geschlecht</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Patient/Patienten_Stammdaten/Geburtsdatum</code></td>
+      <td>Datum mit Genauigkeit</td>
+      <td>Geburtsdatum</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Patient/Patienten_Stammdaten/Adresse</code></td>
+      <td> </td>
+      <td>Adresse</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Tumor/@Register_Tumor_ID</code></td>
+      <td>Text, max. 50</td>
+      <td>Kennung des Tumors im Register</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Tumor/Diagnose/Primaertumor_ICD/Code</code>, <code class="language-plaintext highlighter-rouge">…/Version</code></td>
+      <td>Code</td>
+      <td>ICD-10-Code des Primärtumors und ICD-Version</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Tumor/Diagnose/Diagnosedatum</code></td>
+      <td>Datum mit Genauigkeit</td>
+      <td>Diagnosedatum</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Tumor/Diagnose/Diagnosesicherung</code></td>
+      <td>Code</td>
+      <td>höchste erreichte Diagnosesicherung</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">…/Tumor/Diagnose/Allgemeiner_Leistungszustand</code></td>
+      <td>Code</td>
+      <td>Leistungszustand zum Diagnosezeitpunkt</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Menge_Melder/Melder/@ID</code></td>
+      <td>Text, max. 50</td>
+      <td>Kennung des Melders</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Zusätzlich muss in <code class="language-plaintext highlighter-rouge">Patienten_Stammdaten</code> genau eine der Versicherungsstrukturen <code class="language-plaintext highlighter-rouge">Versichertendaten_GKV</code>,
+<code class="language-plaintext highlighter-rouge">Versichertendaten_PKV</code> oder <code class="language-plaintext highlighter-rouge">Versichertendaten_Sonstige</code> vorhanden sein (<code class="language-plaintext highlighter-rouge">xs:choice</code>).</p>
+
+<p>Alle weiteren Elemente der Meldeanlässe entsprechen dem oBDS 3.0.5; Details stehen im XML-Schema
+<code class="language-plaintext highlighter-rouge">oBDS_BO_2021.07_3.0.5_v0.1.0.xsd</code>.</p>
+
+<h3 id="aktualisierung">Aktualisierung zwischen Lieferungen</h3>
+
+<p>Jede Lieferung ist eine vollständige Sicht zum <code class="language-plaintext highlighter-rouge">Datenstand</code> und ersetzt frühere Lieferungen zu denselben
+Antragsparametern (Abstimmung mit den Autoren der XML-Spezifikation am 15.12.2026):</p>
+
+<ul>
+  <li><strong>Keine Änderungshistorie:</strong> Die Register führen in der Regel keine Historie zwischen Datenständen und bilden keine
+Differenzen. Viele erzeugen den Best-of regelmäßig neu, indem sie ihre Regeln auf die Rohdaten anwenden.</li>
+  <li><strong>Keine Begründung für Änderungen:</strong> Fehlt ein Tumor oder ein Ereignis, das eine frühere Lieferung enthielt, erfährt
+der Client nicht, ob es gelöscht, zusammengeführt oder neu zugeordnet wurde.</li>
+  <li><strong>Folge für den Client:</strong> Er übernimmt die neue Lieferung als Ganzes. Einzelne Ressourcen über die Register-IDs
+fortzuschreiben ist nicht verlässlich (siehe <a href="#identifikatoren">Identifikatoren</a>).</li>
+</ul>
+
+<h3 id="herkunft">Herkunft der Angaben</h3>
+
+<p>Die Herkunft soll Teil der Rückmeldung sein. Das Schema sieht dafür <code class="language-plaintext highlighter-rouge">Menge_Meldung</code> an den einzelnen Ereignissen vor
+(Diagnose, OP und die übrigen Meldeanlässe), nicht am Tumor (Abstimmung vom 15.12.2026):</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Menge_Meldung</code> enthält beliebig viele <code class="language-plaintext highlighter-rouge">Meldung</code> mit den optionalen Attributen <code class="language-plaintext highlighter-rouge">Meldung_ID</code> und <code class="language-plaintext highlighter-rouge">Melder_ID</code>, beide
+als Freitext-ID. <code class="language-plaintext highlighter-rouge">Melder_ID</code> verweist auf einen Eintrag in <code class="language-plaintext highlighter-rouge">Menge_Melder</code>.</li>
+  <li>Was ein Register dort einträgt, richtet sich nach dem Landesrecht: den Namen der beitragenden Einrichtung, eine
+Kennung oder eine Pseudo-ID im Sinne von „anderer Melder“. Wie weit die Herkunft offengelegt wird, ist zwischen den
+Ländern nicht einheitlich geregelt.</li>
+  <li>Die Herkunft gilt je Ereignis, nicht je einzelner Angabe: Aus welcher Meldung ein bestimmter Wert des Best-of
+stammt, lässt sich daraus nicht ablesen.</li>
+</ul>
+
+<h3 id="datenmenge">Datenmenge</h3>
+
+<p>Die Datenmenge einer Lieferung kann im Einzelfall erheblich sein (teilweise 500 MB und mehr). Das betrifft Transport,
+Verschlüsselung und Verarbeitung auf beiden Seiten, siehe <a href="api.html">API</a>. Anträge ohne Patientenfilter, also der
+Abzug aller Patienten einer Meldestelle, sind ausdrücklich nicht ausgeschlossen.</p>
+
+<h3 id="offene-punkte">Offene Punkte</h3>
+
+<!--op-item-->
+<div class="offener-punkt" id="op-register-ids-als-identifier-trotz-fehlender-stabilität">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Register-IDs als Identifier trotz fehlender Stabilität</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Nach der Abstimmung mit den Autoren der XML-Spezifikation sind die Register-IDs fachliche Kennungen, aber nicht
+garantiert stabil, und Zusammenführungen werden nicht signalisiert (siehe <a href="daten.html#identifikatoren">Identifikatoren</a>). Für
+die FHIR-Abbildung heißt das, noch nicht entschieden:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Register_*_ID</code> (Patient, Tumor, OP, ST, SYST, Verlauf, Tumorkonferenz, Tod) werden als <code class="language-plaintext highlighter-rouge">identifier</code> mit einem
+System je Register und Typ geführt. Der Leitfaden muss dazusagen, dass sie sich zwischen Lieferungen ändern können.</li>
+  <li><code class="language-plaintext highlighter-rouge">Empfaenger_*_ID</code> sind die Kennungen des Kliniksystems: ebenfalls <code class="language-plaintext highlighter-rouge">identifier</code>, mit dem System des Empfängers,
+soweit geliefert.</li>
+  <li><code class="language-plaintext highlighter-rouge">Absender_ID</code>, <code class="language-plaintext highlighter-rouge">Antrag_ID</code> und <code class="language-plaintext highlighter-rouge">Melder/@ID</code> sind Identifier anderer Ressourcen (Organization, Task) und erscheinen
+als Referenzen.</li>
+  <li><strong>Diagnose:</strong> Die <code class="language-plaintext highlighter-rouge">Register_Tumor_ID</code> wird als fachlicher <code class="language-plaintext highlighter-rouge">identifier</code> an der Condition geführt (1:1 je Tumor).</li>
+  <li><strong>Pathologie und Vitalstatus:</strong> ohne eigenen Identifier; zugeordnet über die Referenz auf Tumor bzw. Patient und
+mit jeder Lieferung ersetzt.</li>
+  <li>Technische IDs (<code class="language-plaintext highlighter-rouge">Resource.id</code>) werden nicht aus fachlichen IDs abgeleitet und tragen keine Fachlogik; innerhalb
+einer Lieferung genügen <code class="language-plaintext highlighter-rouge">urn:uuid</code>-Referenzen.</li>
+  <li>Die bisher erwogenen Signale für Zusammenführungen (<code class="language-plaintext highlighter-rouge">Patient.link</code>, Provenance mit <code class="language-plaintext highlighter-rouge">entity.role = revision</code>,
+<code class="language-plaintext highlighter-rouge">identifier</code> mit <code class="language-plaintext highlighter-rouge">use = old</code>) entfallen, weil die Register die Information dafür nicht liefern.</li>
+</ul>
+
+<p>Im Termin kam die Frage auf, ob Register bei einer geänderten Tumor-ID auf die frühere ID zurückverweisen sollten.
+Zu klären ist, ob das Projekt das als Empfehlung in seinen Abschlussbericht aufnimmt.</p>
+</div>
+</div>
+<!--op-item-->
+
+<!--op-item-->
+<div class="offener-punkt" id="op-ersetzung-früherer-lieferungen-beim-empfänger">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Ersetzung früherer Lieferungen beim Empfänger</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span> <span class="op-rueckfrage op-rf-hersteller">Rückfrage Hersteller</span></div>
+<div class="op-text">
+<p>Eine neue Lieferung ersetzt die alte vollständig; eine Änderungshistorie gibt es nicht (siehe
+<a href="daten.html#aktualisierung">Aktualisierung zwischen Lieferungen</a>). Der bisherige Vorschlag, Änderungen je Ressource als
+Provenance mit <code class="language-plaintext highlighter-rouge">CREATE</code>, <code class="language-plaintext highlighter-rouge">UPDATE</code> und <code class="language-plaintext highlighter-rouge">DELETE</code> auszuliefern, entfällt damit. Für den Leitfaden bleibt festzulegen, was
+„ersetzen“ beim Empfänger heißt:</p>
+
+<ul>
+  <li>Worauf bezieht sich die Ersetzung, wenn zwei Anträge unterschiedliche Filter haben: auf den Antrag, auf den
+einzelnen Patienten oder auf alles, was der Empfänger von diesem Register hält?</li>
+  <li>Wie geht der Empfänger mit einem Patienten um, der in einer früheren Lieferung enthalten war und in der neuen fehlt?</li>
+  <li>Soll der Leitfaden dazu Vorgaben machen oder nur Hinweise für die Hersteller geben?</li>
+</ul>
+</div>
+</div>
+<!--op-item-->
+
+<!--op-item-->
+<div class="offener-punkt" id="op-herkunft-je-ereignis-als-provenance">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Herkunft je Ereignis als Provenance</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Herkunft wird je Ereignis über <code class="language-plaintext highlighter-rouge">Menge_Meldung</code> geliefert (siehe <a href="daten.html#herkunft">Herkunft der Angaben</a>). Für die
+FHIR-Abbildung liegt Provenance nahe: <code class="language-plaintext highlighter-rouge">target</code> ist die Ressource des Ereignisses, <code class="language-plaintext highlighter-rouge">agent</code> der beitragende Melder. Weil
+der Inhalt je Land von einer Kennung über einen Namen bis zur Pseudo-ID reicht, müsste das Profil offen bleiben, etwa
+mit <code class="language-plaintext highlighter-rouge">agent.who</code> als Referenz auf eine Organization oder nur mit <code class="language-plaintext highlighter-rouge">display</code>. Zu entscheiden ist, ob der Leitfaden ein
+solches offenes Provenance-Profil vorsieht und wie er Pseudo-IDs im Sinne von „anderer Melder“ abbildet.</p>
+</div>
+</div>
+<!--op-item-->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Gefyra GmbH</a>.
+          <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Impressum</a> | <a style="color:var(--footer-hyperlink-text-color)" href="datenschutz.html">Datenschutz</a>.
+          Package de.dkr.bestof#0.1.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-18 10:18:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Inhaltsverzeichnis</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-Bericht</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://dkr.info/fhir/bestof/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,22 @@
+BestOfDatensatzKrebsregister : Validation Results
+=========================================
+
+err = 1, warn = 3, info = 2, broken links = 0
+IG Publisher Version: 3.0.11
+Generated Fri Dec 18 14:39:11 UTC 2026. FHIR version 4.0.1 for de.dkr.bestof#0.2.0 (canonical = http://dkr.info/fhir/bestof)
+ Build Errors : 0 / 3 / 0
+ /__w/bestof-ig/bestof-ig/fsh-generated/resources/ImplementationGuide-de.dkr.bestof : 1 / 2 / 3
+</table>
+
+== n/a ==
+WARNING: ImplementationGuide: The IG's repository has 5 scripts or programs in sub-folders: .github/scripts/hide-open-items.sh, .github/scripts/preview-name.sh, .github/scripts/publish-pages.sh, custom-template/scripts/plantuml.jar, custom-template/tools/update-basis-template.sh. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
+WARNING: /__w/bestof-ig/bestof-ig/output/assets/images/logo-lkr-hessen.svg: The html source has duplicate element ids: Path,Rectangle,Shape. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
+WARNING: /__w/bestof-ig/bestof-ig/output/de/assets/images/logo-lkr-hessen.svg: The html source has duplicate element ids: Path,Rectangle,Shape. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
+
+
+== fsh-generated/resources/ImplementationGuide-de.dkr.bestof.json ==
+INFORMATION: ImplementationGuide/de.dkr.bestof: ImplementationGuide.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#DE for language(s) 'de'. The display is 'Germany' which is a valid display for the default language
+ERROR: ImplementationGuide/de.dkr.bestof: ImplementationGuide.definition: ImplementationGuide.definition.resource: mindestens erforderlich = 1, aber nur gefunden 0
+INFORMATION: Resource: The resource ImplementationGuide/de.dkr.bestof could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+

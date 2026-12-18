@@ -1,0 +1,31 @@
+# de.dkr.bestof#0.1.0: Best of Datensatz Krebsregister(de)
+
+## Pages
+
+* [Einführung](index.md)
+* [Downloads](downloads.md)
+* [API-Endpunkte](endpunkte.md)
+* [Datenmodell](datenmodell.md)
+* [Best-of-Antragstatus](antragstatus.md)
+* [Best-of-Antrag](antrag.md)
+* [Best-of-Daten](daten.md)
+* [Grundlagen](grundlagen.md)
+* [Offene Punkte](offene-punkte.md)
+* [API](api.md)
+* [Release Notes](ReleaseNotes.md)
+* [Prozess und Akteure](prozess.md)
+* [Abgleich mit anderen Spezifikationen](abgleich.md)
+* [Mapping](mapping.md)
+* [Datenschutz](datenschutz.md)
+* [Authentifizierung und Verschlüsselung](sicherheit.md)
+* [FHIR-Artefakte](artifacts.md)
+
+## Resources
+
+### ImplementationGuides
+
+* [Best of Datensatz Krebsregister](ImplementationGuide-de.dkr.bestof.md)
+
+### Examples
+
+* [Platzhalter-ohne-Bezug-zur-Spezifikation (Basic)](Basic-Platzhalter-ohne-Bezug-zur-Spezifikation.md)

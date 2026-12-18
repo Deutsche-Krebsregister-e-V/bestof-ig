@@ -1,0 +1,7 @@
+[{
+  "id" : "de.dkr.bestof",
+  "type" : "ImplementationGuide",
+  "url" : "http://dkr.info/fhir/bestof/ImplementationGuide/de.dkr.bestof",
+  "version" : "0.2.0",
+  "name" : "BestOfDatensatzKrebsregister"
+}]

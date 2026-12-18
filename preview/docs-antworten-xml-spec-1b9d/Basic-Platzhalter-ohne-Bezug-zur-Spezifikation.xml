@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Basic xmlns="http://hl7.org/fhir">
+  <id value="Platzhalter-ohne-Bezug-zur-Spezifikation"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: Basic Platzhalter-ohne-Bezug-zur-Spezifikation</b></p><a name="Platzhalter-ohne-Bezug-zur-Spezifikation"> </a><a name="hcPlatzhalter-ohne-Bezug-zur-Spezifikation"> </a><p><b>code</b>: <span title="Codes:">PLATZHALTER – ohne Bezug zur Best-of-Spezifikation</span></p></div>
+  </text>
+  <code>
+    <text value="PLATZHALTER – ohne Bezug zur Best-of-Spezifikation"/>
+  </code>
+</Basic>

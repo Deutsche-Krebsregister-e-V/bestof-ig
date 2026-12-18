@@ -1,0 +1,26 @@
+BestOfDatensatzKrebsregister : Validation Results
+=========================================
+
+err = 1, warn = 7, info = 2, broken links = 0
+$--
+Generated $--. FHIR version $-- for de.dkr.bestof#$-- (canonical = http://dkr.info/fhir/bestof)
+ Build Errors : 0 / 5 / 0
+ /__w/bestof-ig/bestof-ig/fsh-generated/resources/ImplementationGuide-de.dkr.bestof : 1 / 2 / 3
+</table>
+
+== n/a ==
+WARNING: ImplementationGuide: The IG's repository has 5 scripts or programs in sub-folders: .github/scripts/hide-open-items.sh, .github/scripts/preview-name.sh, .github/scripts/publish-pages.sh, custom-template/scripts/plantuml.jar, custom-template/tools/update-basis-template.sh. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository
+WARNING: /__w/bestof-ig/bestof-ig/output/assets/images/logo-lkr-hessen.svg: The html source has duplicate element ids: Path,Rectangle,Shape. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
+WARNING: /__w/bestof-ig/bestof-ig/output/de/assets/images/logo-lkr-hessen.svg: The html source has duplicate element ids: Path,Rectangle,Shape. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
+WARNING: 2: An HTML fragment from the set [cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml] is not included anywhere in the produced implementation guide
+WARNING: 4: The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced implementation guide
+
+
+== fsh-generated/resources/ImplementationGuide-de.dkr.bestof.json ==
+INFORMATION: ImplementationGuide/de.dkr.bestof: ImplementationGuide.jurisdiction[0].coding[0].display: There are no valid display names found for the code urn:iso:std:iso:3166#DE for language(s) 'de'. The display is 'Germany' which is a valid display for the default language
+WARNING: ImplementationGuide/de.dkr.bestof: ImplementationGuide.dependsOn[2].uri: Canonical URL 'http://fhir.de/ImplementationGuide/basisprofil-de-r4' kann nicht aufgelöst werden
+ERROR: ImplementationGuide/de.dkr.bestof: ImplementationGuide.definition: ImplementationGuide.definition.resource: mindestens erforderlich = 1, aber nur gefunden 0
+WARNING: ImplementationGuide/de.dkr.bestof: ImplementationGuide.dependsOn[2]: The canonical URL http://fhir.de/ImplementationGuide/basisprofil-de-r4 doesn't point to an actual ImplementationGuide resource
+INFORMATION: Resource: The resource ImplementationGuide/de.dkr.bestof could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+

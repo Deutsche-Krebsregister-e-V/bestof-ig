@@ -1,0 +1,12 @@
+{
+  "resourceType" : "Basic",
+  "id" : "Platzhalter-ohne-Bezug-zur-Spezifikation",
+  "language" : "de",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Basic Platzhalter-ohne-Bezug-zur-Spezifikation</b></p><a name=\"Platzhalter-ohne-Bezug-zur-Spezifikation\"> </a><a name=\"hcPlatzhalter-ohne-Bezug-zur-Spezifikation\"> </a><p><b>code</b>: <span title=\"Codes:\">PLATZHALTER – ohne Bezug zur Best-of-Spezifikation</span></p></div>"
+  },
+  "code" : {
+    "text" : "PLATZHALTER – ohne Bezug zur Best-of-Spezifikation"
+  }
+}

@@ -1,0 +1,25 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<http://dkr.info/fhir/bestof/Basic/Platzhalter-ohne-Bezug-zur-Spezifikation> a fhir:Basic ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "Platzhalter-ohne-Bezug-zur-Spezifikation"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: Basic Platzhalter-ohne-Bezug-zur-Spezifikation</b></p><a name=\"Platzhalter-ohne-Bezug-zur-Spezifikation\"> </a><a name=\"hcPlatzhalter-ohne-Bezug-zur-Spezifikation\"> </a><p><b>code</b>: <span title=\"Codes:\">PLATZHALTER – ohne Bezug zur Best-of-Spezifikation</span></p></div>"
+  ] ;
+  fhir:Basic.code [
+     fhir:CodeableConcept.text [ fhir:value "PLATZHALTER – ohne Bezug zur Best-of-Spezifikation" ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<http://dkr.info/fhir/bestof/Basic/Platzhalter-ohne-Bezug-zur-Spezifikation.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Prozess und Akteure - Best of Datensatz Krebsregister v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"2.1"}
+    h3,h4,h5,h6{--heading-prefix:"2.1"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="ig-header-links"></div>
+        <div id="dkr-nav">
+          <a id="dkr-logo" no-external="true" href="index.html" title="Deutsche Krebsregister e.V.">
+            <img height="50" alt="Deutsche Krebsregister e.V." src="assets/images/logo-dkr.png"/>
+          </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        <div id="partner-logos" title="Projektpartner">
+          <img class="partner-logo" alt="Klinisches Krebsregister Niedersachsen" title="Klinisches Krebsregister Niedersachsen" src="assets/images/logo-kkn.svg"/>
+          <img class="partner-logo" alt="Hessisches Krebsregister" title="Hessisches Krebsregister" src="assets/images/logo-lkr-hessen.svg"/>
+          <img class="partner-logo" alt="Universitätsmedizin Göttingen" title="Universitätsmedizin Göttingen" src="assets/images/logo-umg.svg" style="height:15px"/>
+          <img class="partner-logo" alt="Universitätsmedizin Frankfurt" title="Universitätsmedizin Frankfurt" src="assets/images/logo-ukf.svg"/>
+          <img class="partner-logo" alt="Justus-Liebig-Universität Gießen, Institut für Medizinische Informatik (GTDS)" title="Institut für Medizinische Informatik der Universität Gießen (GTDS)" src="assets/images/logo-jlu.png"/>
+          <img class="partner-logo" alt="IT-Choice Software" title="IT-Choice Software" src="assets/images/logo-it-choice.svg"/>
+          <img class="partner-logo" alt="Gefyra" title="Gefyra GmbH" src="assets/images/logo-gefyra.png"/>
+          <img class="partner-logo" alt="fbeta" title="fbeta GmbH" src="assets/images/logo-fbeta.svg" style="height:16px"/>
+        </div>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Best of Datensatz Krebsregister</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Einführung</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Grundlagen
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="grundlagen.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="prozess.html">Prozess und Akteure</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Datenmodell
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="datenmodell.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="antrag.html">Best-of-Antrag</a>
+      </li>
+      <li>
+        <a href="antragstatus.html">Best-of-Antragstatus</a>
+      </li>
+      <li>
+        <a href="daten.html">Best-of-Daten</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">API
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="api.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="endpunkte.html">API-Endpunkte</a>
+      </li>
+      <li>
+        <a href="sicherheit.html">Authentifizierung und Verschlüsselung</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="mapping.html">Mapping</a>
+  </li>
+  <li>
+    <a href="abgleich.html">Abgleich</a>
+  </li>
+  <li>
+    <a href="artifacts.html">FHIR-Artefakte</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Anhang
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="offene-punkte.html">Offene Punkte</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+      <li>
+        <a href="ReleaseNotes.html">Release Notes</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='grundlagen.html'><b>Grundlagen</b></a></li><li><b>Prozess und Akteure</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Best of Datensatz Krebsregister - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://dkr.info/fhir/bestof/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Prozess und Akteure</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#akteure" id="markdown-toc-akteure">Akteure</a></li>
+  <li><a href="#ablauf" id="markdown-toc-ablauf">Ablauf</a></li>
+</ul>
+
+</div>
+
+<h3 id="akteure">Akteure</h3>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Akteur</th>
+      <th>Technische Rolle</th>
+      <th>Aufgabe</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Meldende Einrichtung (Klinik, Tumordokumentationssystem)</td>
+      <td>Client</td>
+      <td>stellt Anträge, fragt den Status ab und lädt die Best-of-Daten herunter</td>
+    </tr>
+    <tr>
+      <td>Landeskrebsregister (LKR)</td>
+      <td>Server</td>
+      <td>prüft Anträge, stellt den Antragsstatus bereit und exportiert die Best-of-Daten</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="ablauf">Ablauf</h3>
+
+<div><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="472px" preserveAspectRatio="none" style="width:809px;height:472px;background:#FFFFFF;" version="1.1" viewBox="0 0 809 472" width="809px" zoomAndPan="magnify"><defs /><g><ellipse cx="364.75" cy="20" fill="#222222" rx="10" ry="10" style="stroke:#222222;stroke-width:1.0;" /><path d="M478.75,42.1953 L478.75,64.1484 L458.75,68.1484 L478.75,72.1484 L478.75,94.1016 A0,0 0 0 0 478.75,94.1016 L797.75,94.1016 A0,0 0 0 0 797.75,94.1016 L797.75,52.1953 L787.75,42.1953 L478.75,42.1953 A0,0 0 0 0 478.75,42.1953 " fill="#FFFFFF" style="stroke:#BBBBBB;stroke-width:0.5;" /><path d="M787.75,42.1953 L787.75,52.1953 L797.75,52.1953 L787.75,42.1953 " fill="#FFFFFF" style="stroke:#BBBBBB;stroke-width:0.5;" /><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="153" x="484.75" y="58.334">&#252;ber das Meldeportal</text><text fill="#000000" font-family="Helvetica" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="298" x="484.75" y="72.3027">Antragsparameter: Meldestellen, Patienten-IDs,</text><text fill="#000000" font-family="Helvetica" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="237" x="484.75" y="86.2715">Diagnosecodes, Diagnosezeitraum, &#8230;</text><rect fill="#EEF7F8" height="36.2969" rx="12.5" ry="12.5" style="stroke:#1B7F8C;stroke-width:0.5;" width="188" x="270.75" y="50" /><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="168" x="280.75" y="72.9951">Antragstellung beim LKR</text><path d="M473.25,113.2813 L473.25,128.25 L453.25,132.25 L473.25,136.25 L473.25,151.2188 A0,0 0 0 0 473.25,151.2188 L688.25,151.2188 A0,0 0 0 0 688.25,151.2188 L688.25,123.2813 L678.25,113.2813 L473.25,113.2813 A0,0 0 0 0 473.25,113.2813 " fill="#FFFFFF" style="stroke:#BBBBBB;stroke-width:0.5;" /><path d="M678.25,113.2813 L678.25,123.2813 L688.25,123.2813 L678.25,113.2813 " fill="#FFFFFF" style="stroke:#BBBBBB;stroke-width:0.5;" /><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="194" x="479.25" y="129.4199">automatisiert oder manuell</text><text fill="#000000" font-family="Helvetica" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="128" x="479.25" y="143.3887">je nach Landesrecht</text><rect fill="#EEF7F8" height="36.2969" rx="12.5" ry="12.5" style="stroke:#1B7F8C;stroke-width:0.5;" width="177" x="276.25" y="114.1016" /><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="157" x="286.25" y="137.0967">Antragspr&#252;fung im LKR</text><polygon fill="#FFFFFF" points="291.75,171.2188,437.75,171.2188,449.75,183.2188,437.75,195.2188,291.75,195.2188,279.75,183.2188,291.75,171.2188" style="stroke:#1B7F8C;stroke-width:0.5;" /><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="146" x="291.75" y="188.0654">Ergebnis der Pr&#252;fung</text><rect fill="#EEF7F8" height="36.2969" rx="12.5" ry="12.5" style="stroke:#1B7F8C;stroke-width:0.5;" width="192" x="23.5" y="235.3521" /><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="172" x="33.5" y="258.3472">Export der Best-of-Daten</text><path d="M248,281.6489 L248,329.5552 L228,333.5552 L248,337.5552 L248,385.4614 A0,0 0 0 0 248,385.4614 L587,385.4614 A0,0 0 0 0 587,385.4614 L587,291.6489 L577,281.6489 L248,281.6489 A0,0 0 0 0 248,281.6489 " fill="#FFFFFF" style="stroke:#BBBBBB;stroke-width:0.5;" /><path d="M577,281.6489 L577,291.6489 L587,291.6489 L577,281.6489 " fill="#FFFFFF" style="stroke:#BBBBBB;stroke-width:0.5;" /><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="286" x="254" y="297.7876">verf&#252;gbar bis zu einem festen Zeitpunkt</text><text fill="#000000" font-family="Helvetica" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="243" x="254" y="311.7563">unterschiedliche Datenst&#228;nde sind bei</text><text fill="#000000" font-family="Helvetica" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="195" x="254" y="325.7251">mehrfachem Download m&#246;glich</text><line style="stroke:#BBBBBB;stroke-width:1.0;stroke-dasharray:1.0,2.0;" x1="248" x2="587" y1="333.5552" y2="333.5552" /><text fill="#000000" font-family="Helvetica" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="169" x="254" y="349.6938">leeres Ergebnis m&#246;glich</text><text fill="#000000" font-family="Helvetica" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="318" x="254" y="363.6626">wenn zum Datenstand des Downloads keine Daten</text><text fill="#000000" font-family="Helvetica" font-size="12" font-style="italic" lengthAdjust="spacing" textLength="220" x="254" y="377.6313">f&#252;r die Antragsparameter vorliegen</text><rect fill="#EEF7F8" height="36.2969" rx="12.5" ry="12.5" style="stroke:#1B7F8C;stroke-width:0.5;" width="217" x="11" y="315.4067" /><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="197" x="21" y="338.4019">Download der Best-of-Daten</text><rect fill="#FDF0EE" height="36.2969" rx="12.5" ry="12.5" style="stroke:#1B7F8C;stroke-width:0.5;" width="95" x="607" y="235.3521" /><text fill="#000000" font-family="Helvetica" font-size="14" lengthAdjust="spacing" textLength="75" x="617" y="258.3472">Ablehnung</text><polygon fill="#FFFFFF" points="364.75,395.4614,364.75,395.4614,376.75,407.4614,364.75,419.4614,364.75,419.4614,352.75,407.4614,364.75,395.4614" style="stroke:#1B7F8C;stroke-width:0.5;" /><ellipse cx="364.75" cy="450.4614" fill="none" rx="11" ry="11" style="stroke:#222222;stroke-width:1.0;" /><ellipse cx="364.75" cy="450.4614" fill="#222222" rx="6" ry="6" style="stroke:#111111;stroke-width:1.0;" /><line style="stroke:#444444;stroke-width:1.3;" x1="364.75" x2="364.75" y1="30" y2="50" /><polygon fill="#444444" points="360.75,40,364.75,50,368.75,40,364.75,44" style="stroke:#444444;stroke-width:1.0;" /><line style="stroke:#444444;stroke-width:1.3;" x1="364.75" x2="364.75" y1="86.2969" y2="114.1016" /><polygon fill="#444444" points="360.75,104.1016,364.75,114.1016,368.75,104.1016,364.75,108.1016" style="stroke:#444444;stroke-width:1.0;" /><line style="stroke:#444444;stroke-width:1.3;" x1="119.5" x2="119.5" y1="271.6489" y2="315.4067" /><polygon fill="#444444" points="115.5,305.4067,119.5,315.4067,123.5,305.4067,119.5,309.4067" style="stroke:#444444;stroke-width:1.0;" /><line style="stroke:#444444;stroke-width:1.3;" x1="279.75" x2="119.5" y1="183.2188" y2="183.2188" /><line style="stroke:#444444;stroke-width:1.3;" x1="119.5" x2="119.5" y1="183.2188" y2="235.3521" /><polygon fill="#444444" points="115.5,225.3521,119.5,235.3521,123.5,225.3521,119.5,229.3521" style="stroke:#444444;stroke-width:1.0;" /><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacing" textLength="69" x="119.5" y="213.8521">genehmigt</text><line style="stroke:#444444;stroke-width:1.3;" x1="449.75" x2="654.5" y1="183.2188" y2="183.2188" /><line style="stroke:#444444;stroke-width:1.3;" x1="654.5" x2="654.5" y1="183.2188" y2="235.3521" /><polygon fill="#444444" points="650.5,225.3521,654.5,235.3521,658.5,225.3521,654.5,229.3521" style="stroke:#444444;stroke-width:1.0;" /><text fill="#000000" font-family="Helvetica" font-size="13" lengthAdjust="spacing" textLength="64" x="654.5" y="213.8521">abgelehnt</text><line style="stroke:#444444;stroke-width:1.3;" x1="119.5" x2="119.5" y1="351.7036" y2="407.4614" /><line style="stroke:#444444;stroke-width:1.3;" x1="119.5" x2="352.75" y1="407.4614" y2="407.4614" /><polygon fill="#444444" points="342.75,403.4614,352.75,407.4614,342.75,411.4614,346.75,407.4614" style="stroke:#444444;stroke-width:1.0;" /><line style="stroke:#444444;stroke-width:1.3;" x1="654.5" x2="654.5" y1="271.6489" y2="407.4614" /><line style="stroke:#444444;stroke-width:1.3;" x1="654.5" x2="376.75" y1="407.4614" y2="407.4614" /><polygon fill="#444444" points="386.75,403.4614,376.75,407.4614,386.75,411.4614,382.75,407.4614" style="stroke:#444444;stroke-width:1.0;" /><line style="stroke:#444444;stroke-width:1.3;" x1="364.75" x2="364.75" y1="150.3984" y2="171.2188" /><polygon fill="#444444" points="360.75,161.2188,364.75,171.2188,368.75,161.2188,364.75,165.2188" style="stroke:#444444;stroke-width:1.0;" /><line style="stroke:#444444;stroke-width:1.3;" x1="364.75" x2="364.75" y1="419.4614" y2="439.4614" /><polygon fill="#444444" points="360.75,429.4614,364.75,439.4614,368.75,429.4614,364.75,433.4614" style="stroke:#444444;stroke-width:1.0;" /></g></svg></div>
+
+<p>Die Grafik der Plattform beschreibt den Ablauf über das Melderportal. Für die direkte Anbindung, die dieser Leitfaden
+spezifiziert, gilt derselbe fachliche Ablauf; der Antrag kommt dann aus dem Tumordokumentationssystem.</p>
+
+<p>Die erste Version der Plattform-Schnittstelle ist für den Weg über das Melderportal gedacht: Sie wird in den Backends
+der Melderportale eingesetzt und über deren Weboberfläche bedient. Die Öffnung für externe Systeme sieht die Plattform
+erst für eine zweite Version vor (Abstimmung mit den Autoren der XML-Spezifikation am 15.12.2026). Einige Lücken der
+Quelle, auf die dieser Leitfaden stößt, erklären sich daraus.</p>
+
+<p>Die Antragsprüfung hat zwei mögliche Ergebnisse: Der Antrag wird genehmigt oder abgelehnt. Nur nach einer Genehmigung
+folgen Export und Download.</p>
+
+<p>Ob für die Antragsparameter Daten vorliegen, ist kein Ergebnis der Prüfung. Es ist keine Eigenschaft des Antrags,
+sondern des einzelnen Downloads, und kann sich mit jedem neuen Datenstand ändern. Liegen keine Daten vor, wird der
+Antrag trotzdem genehmigt, und der Download liefert ein leeres Ergebnis (siehe
+<a href="antragstatus.html#statusuebergaenge">Antragsstatus</a>). Die Grafik weicht darin von der Grafik der Plattform ab, die
+„keine Daten“ noch als drittes Prüfergebnis zeigt; sie folgt der Abstimmung vom 15.12.2026.</p>
+
+<h4 id="1-antragstellung">1. Antragstellung</h4>
+
+<p>Die Einrichtung stellt beim zuständigen Landeskrebsregister einen <a href="antrag.html">Antrag</a> auf Best-of-Daten. Als
+Antragsparameter übermittelt sie unter anderem die Meldestellen und die Patienten-IDs, für die Daten angefordert werden.
+Die Anfrage lässt sich über ICD-10-Codes und den Diagnosezeitraum weiter einschränken. Je nach Landesrecht wird ein
+Antragstext angehängt, der den Antrag begründet.</p>
+
+<h4 id="2-antragsprüfung">2. Antragsprüfung</h4>
+
+<p>Das LKR prüft, ob der Antrag genehmigt werden kann. Je nach Landesrecht geschieht das automatisiert oder manuell. Bei
+automatisierter Prüfung liegt das Ergebnis in der Regel unmittelbar nach der Antragstellung vor. Den Fortschritt
+verfolgt die Einrichtung über den <a href="antragstatus.html">Antragsstatus</a>.</p>
+
+<p>Teil der Prüfung ist der <strong>Behandlungskontext</strong>. Er gilt als gegeben, wenn die Einrichtung
+Meldungen zu der Person beigetragen hat. Nach der Abstimmung vom 15.12.2026 gilt dafür:</p>
+
+<ul>
+  <li><strong>Automatisierte Prüfung:</strong> Die große Mehrheit der Register prüft automatisiert. Aus Melder-ID und Patienten-ID des
+Melders lässt sich im Register die Person zuordnen; damit ist der Kontext hergestellt.</li>
+  <li><strong>Manuelle Prüfung:</strong> Einzelne Länder prüfen teilautomatisiert oder manuell. Dort trägt der Antragstext die
+Begründung.</li>
+  <li><strong>Je Patient, nicht je Tumor:</strong> Der Kontext betrifft immer die ganze Person. Ist er gegeben, liefert das Register
+alle Tumoren der Person, auch solche, zu denen die Einrichtung selbst nicht gemeldet hat. Ein Register, das einzelne
+Tumoren ausschließt, ist den Autoren nicht bekannt.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">Nur_bei_Fremdmeldung</code></strong> gehört nicht zu dieser Prüfung. Der Parameter filtert nur, für welche Patienten Daten
+geliefert werden (siehe <a href="antrag.html#meldestellen-und-fremdmeldungen">Best-of-Antrag</a>).</li>
+</ul>
+
+<h4 id="3-datenexport">3. Datenexport</h4>
+
+<p>Wurde der Antrag genehmigt, exportiert das LKR die <a href="daten.html">Best-of-Daten</a> für die Antragsparameter.</p>
+
+<h4 id="4-download">4. Download</h4>
+
+<p>Nach der Genehmigung lädt die Einrichtung die Daten herunter. Liegen zum Datenstand des Downloads keine Daten für die
+Antragsparameter vor, ist das Ergebnis leer. Die Daten sind bis zu einem festen Zeitpunkt verfügbar, den der
+Antragsstatus nennt (<code class="language-plaintext highlighter-rouge">Datenabruf_moeglich_bis</code>). Bis dahin kann die Einrichtung mehrfach herunterladen; dabei sind
+unterschiedliche Datenstände möglich.</p>
+
+<p>Einen bestimmten Datenstand kann der Client nicht anfordern (Abstimmung vom 15.12.2026). Die Register arbeiten
+unterschiedlich: Manche liefern tagesaktuell, andere berechnen den Best-of in festen Abständen, etwa monatlich oder
+vierteljährlich, und liefern diesen Stand aus. Jeder Abruf liefert den dann aktuellen Stand als vollständige Sicht
+(siehe <a href="daten.html#aktualisierung">Best-of-Daten</a>). Das Element <code class="language-plaintext highlighter-rouge">Datenstand</code> nennt, wie aktuell die Datenbasis ist; ob
+sich für einzelne Patienten etwas geändert hat, sagt es nicht.</p>
+
+<!--op-item-->
+<div class="offener-punkt" id="op-landesrechtliche-unterschiede-für-den-client-erkennbar-machen">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Landesrechtliche Unterschiede für den Client erkennbar machen</span> <span class="op-rueckfrage op-rf-xml-spec">Rückfrage XML Spec</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Mehrere Schritte hängen vom Landesrecht ab: ob ein Antragstext Pflicht ist, ob die Prüfung automatisiert oder manuell
+erfolgt und welche landesrechtlichen Hinweise mit dem Status kommen. Offen ist, wie ein Client vorab erfährt, was im
+jeweiligen Land gilt, statt es erst an einer Fehlermeldung zu erkennen.</p>
+
+<p><strong>Ergebnis der Abstimmung mit den Autoren der XML-Spezifikation (15.12.2026):</strong></p>
+
+<ul>
+  <li>Einen eigenen Endpunkt zur Abfrage der landesspezifischen Regeln hat die Plattform für die erste Version bewusst
+verworfen. Die Schnittstelle wird zunächst nur in den Melderportalen eingesetzt; dort kennt die Oberfläche die
+Regeln des Landes.</li>
+  <li>Die Unterschiede sind nicht fest. Sie können sich mit der Rechtslage ändern.</li>
+  <li>Eine verbindliche Übersicht, welches Land was verlangt, gibt es nicht. Ob die Plattform dem Projekt vorhandene
+Unterlagen dazu bereitstellen kann, ist angefragt.</li>
+</ul>
+
+<p><strong>Stand:</strong> Wenn die Unterschiede maschinenlesbar werden, dann über das <strong>CapabilityStatement</strong> des Registers
+(<code class="language-plaintext highlighter-rouge">GET /metadata</code>): ein Basis-CapabilityStatement im Leitfaden, das jedes Register über <code class="language-plaintext highlighter-rouge">imports</code>/<code class="language-plaintext highlighter-rouge">instantiates</code>
+übernimmt, plus ein Landesprofil des Antrags in <code class="language-plaintext highlighter-rouge">supportedProfile</code> (z. B. mit <code class="language-plaintext highlighter-rouge">Antragstext</code> 1..1). Weil sich die
+Regeln ändern können, muss ein Client sie zur Laufzeit abfragen können. ServiceRequest, <code class="language-plaintext highlighter-rouge">$validate</code> und
+Activity-/PlanDefinition verfolgen wir nicht weiter; ein Questionnaire kommt nur für strukturierte Angaben zum
+Antragstext in Betracht (siehe <a href="antrag.html">Best-of-Antrag</a>).</p>
+
+<p><strong>Noch offen:</strong> Welche Angaben sich tatsächlich zwischen den Ländern unterscheiden. Bisher bekannt: Antragstext
+Pflicht ja/nein, automatisierte oder manuelle Prüfung, Inhalt der landesrechtlichen Hinweise. Wir klären das anhand
+der Unterlagen der Plattform, sobald sie vorliegen, und sonst mit den beiden am Projekt beteiligten Registern.</p>
+
+<p><strong>Rückfallebene:</strong> Lassen sich die Unterschiede nicht sauber im CapabilityStatement ausdrücken, beschreiben wir sie
+nur in Prosa im Leitfaden. Die betroffenen Elemente (z. B. <code class="language-plaintext highlighter-rouge">Antragstext</code>) sind dann im Profil global optional, und das
+Register meldet ein fehlendes Pflichtfeld über den Fehler <code class="language-plaintext highlighter-rouge">Fehlender Antragstext</code> (siehe
+<a href="endpunkte.html">Endpunkte</a>).</p>
+</div>
+</div>
+<!--op-item-->
+
+<!--op-item-->
+<div class="offener-punkt" id="op-abfrage-oder-benachrichtigung-bei-statusänderung">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Abfrage oder Benachrichtigung bei Statusänderung</span> <span class="op-rueckfrage op-rf-hersteller">Rückfrage Hersteller</span></div>
+<div class="op-text">
+<p>Bei manueller Prüfung kann zwischen Antrag und Genehmigung Zeit vergehen. Die Plattform-Spezifikation sieht dafür nur
+das Abfragen des Status vor. Offen ist, ob der Leitfaden Vorgaben zum Abfrageintervall macht oder einen
+Benachrichtigungsmechanismus vorsieht.</p>
+
+<p>Mögliche Option, noch nicht entschieden: das <strong>FHIR Asynchronous Request Pattern</strong> (bekannt aus Bulk Data). Der Client
+startet mit <code class="language-plaintext highlighter-rouge">Prefer: respond-async</code> und erhält <code class="language-plaintext highlighter-rouge">202 Accepted</code> mit <code class="language-plaintext highlighter-rouge">Content-Location</code> auf einen Status-Endpunkt. Beim
+Abfragen antwortet der Server mit <code class="language-plaintext highlighter-rouge">202</code> und <code class="language-plaintext highlighter-rouge">Retry-After</code>, gibt also das Intervall vor; am Ende kommt <code class="language-plaintext highlighter-rouge">200</code> mit dem
+Ergebnis bzw. einem Manifest. Einschränkungen:</p>
+
+<ul>
+  <li>Das Muster ist für Minuten bis Stunden gedacht. Bei tagelanger manueller Prüfung liegt eine <code class="language-plaintext highlighter-rouge">Task</code> mit
+<code class="language-plaintext highlighter-rouge">businessStatus</code> als dauerhaftes Antragsobjekt näher.</li>
+  <li>Fachliche Ausgänge passen nur bedingt: <code class="language-plaintext highlighter-rouge">ABGELEHNT</code> wäre ein Fehler (<code class="language-plaintext highlighter-rouge">4xx</code> mit <code class="language-plaintext highlighter-rouge">OperationOutcome</code>), <code class="language-plaintext highlighter-rouge">ABGELAUFEN</code>
+etwa <code class="language-plaintext highlighter-rouge">404</code> bzw. <code class="language-plaintext highlighter-rouge">410</code> auf der Status-URL.</li>
+</ul>
+
+<p>Denkbarer Zuschnitt: <code class="language-plaintext highlighter-rouge">Task</code> für Antrag und Prüfung; nach <code class="language-plaintext highlighter-rouge">GENEHMIGT</code> läuft der Datenexport über das asynchrone Muster,
+und <code class="language-plaintext highlighter-rouge">Task.output</code> verweist auf die Status-URL (siehe auch <a href="api.html">Große Datenlieferungen</a>).</p>
+
+<p><strong>Frage für den Workshop an die Hersteller:</strong> Was ist in den Primärsystemen realistisch?</p>
+
+<ul>
+  <li>Fragt das System den Status automatisch im Hintergrund ab, sodass ein vom Server vorgegebenes <code class="language-plaintext highlighter-rouge">Retry-After</code>
+überhaupt ausgewertet wird?</li>
+  <li>Oder wird Antrag, Statusabfrage und Download ohnehin manuell durch einen Benutzer ausgelöst? Dann bringen
+<code class="language-plaintext highlighter-rouge">Retry-After</code> und ein Benachrichtigungsmechanismus wenig, und eine einfache Statusabfrage der <code class="language-plaintext highlighter-rouge">Task</code> genügt.</li>
+</ul>
+</div>
+</div>
+<!--op-item-->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Gefyra GmbH</a>.
+          <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Impressum</a> | <a style="color:var(--footer-hyperlink-text-color)" href="datenschutz.html">Datenschutz</a>.
+          Package de.dkr.bestof#0.1.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-18 10:18:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Inhaltsverzeichnis</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-Bericht</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://dkr.info/fhir/bestof/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

@@ -1,0 +1,12 @@
+BestOfDatensatzKrebsregister
+=========================================
+
+Generic: line 0, col 0, Warning - The IG's repository has 5 scripts or programs in sub-folders: .github/scripts/hide-open-items.sh, .github/scripts/preview-name.sh, .github/scripts/publish-pages.sh, custom-template/scripts/plantuml.jar, custom-template/tools/update-basis-template.sh. The IG Publisher doesn't run them, but they arrive with every pull: don't run them unless you know what they do. Scripts and programs don't belong in an IG's repository (SECURITY)
+Generic: line 0, col 0, Warning - The html source has duplicate element ids: Path,Rectangle,Shape. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML (BUSINESSRULE)
+Generic: line 0, col 0, Warning - The html source has duplicate element ids: Path,Rectangle,Shape. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML (BUSINESSRULE)
+/__w/bestof-ig/bestof-ig/fsh-generated/resources/ImplementationGuide-de.dkr.bestof.json: line 1, col 1546, Info - There are no valid display names found for the code urn:iso:std:iso:3166#DE for language(s) 'de'. The display is 'Germany' which is a valid display for the default language (INVALID)
+/__w/bestof-ig/bestof-ig/fsh-generated/resources/ImplementationGuide-de.dkr.bestof.json: line 1, col 8743, Error - ImplementationGuide.definition.resource: mindestens erforderlich = 1, aber nur gefunden 0 (STRUCTURE)
+/__w/bestof-ig/bestof-ig/fsh-generated/resources/ImplementationGuide-de.dkr.bestof.json: line 0, col 0, Info - The resource ImplementationGuide/de.dkr.bestof could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html) (BUSINESSRULE)
+
+err = 1, warn = 3, info = 2, broken links = 0
+IG Publisher Version: 3.0.11

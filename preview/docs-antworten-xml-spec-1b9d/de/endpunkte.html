@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="de" xmlns="http://www.w3.org/1999/xhtml" lang="de" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>API-Endpunkte - Best of Datensatz Krebsregister v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+    <link href="assets/css/fhir-ig.css" rel="stylesheet"/>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"4.1"}
+    h3,h4,h5,h6{--heading-prefix:"4.1"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+        <div id="ig-header-links"></div>
+        <div id="dkr-nav">
+          <a id="dkr-logo" no-external="true" href="index.html" title="Deutsche Krebsregister e.V.">
+            <img height="50" alt="Deutsche Krebsregister e.V." src="assets/images/logo-dkr.png"/>
+          </a>
+        </div>
+        <div id="hl7-search">
+          <a id="hl7-search-lnk" no-external="true" href="searchform.html"><img alt="Search FHIR" src="assets/images/search.png"/></a>
+        </div>
+        <div id="partner-logos" title="Projektpartner">
+          <img class="partner-logo" alt="Klinisches Krebsregister Niedersachsen" title="Klinisches Krebsregister Niedersachsen" src="assets/images/logo-kkn.svg"/>
+          <img class="partner-logo" alt="Hessisches Krebsregister" title="Hessisches Krebsregister" src="assets/images/logo-lkr-hessen.svg"/>
+          <img class="partner-logo" alt="Universitätsmedizin Göttingen" title="Universitätsmedizin Göttingen" src="assets/images/logo-umg.svg" style="height:15px"/>
+          <img class="partner-logo" alt="Universitätsmedizin Frankfurt" title="Universitätsmedizin Frankfurt" src="assets/images/logo-ukf.svg"/>
+          <img class="partner-logo" alt="Justus-Liebig-Universität Gießen, Institut für Medizinische Informatik (GTDS)" title="Institut für Medizinische Informatik der Universität Gießen (GTDS)" src="assets/images/logo-jlu.png"/>
+          <img class="partner-logo" alt="IT-Choice Software" title="IT-Choice Software" src="assets/images/logo-it-choice.svg"/>
+          <img class="partner-logo" alt="Gefyra" title="Gefyra GmbH" src="assets/images/logo-gefyra.png"/>
+          <img class="partner-logo" alt="fbeta" title="fbeta GmbH" src="assets/images/logo-fbeta.svg" style="height:16px"/>
+        </div>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Best of Datensatz Krebsregister</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Germany Flagge" src="../assets/images/deu.svg" height="16" title="Germany"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Einführung</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Grundlagen
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="grundlagen.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="prozess.html">Prozess und Akteure</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Datenmodell
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="datenmodell.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="antrag.html">Best-of-Antrag</a>
+      </li>
+      <li>
+        <a href="antragstatus.html">Best-of-Antragstatus</a>
+      </li>
+      <li>
+        <a href="daten.html">Best-of-Daten</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">API
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="api.html">Übersicht</a>
+      </li>
+      <li>
+        <a href="endpunkte.html">API-Endpunkte</a>
+      </li>
+      <li>
+        <a href="sicherheit.html">Authentifizierung und Verschlüsselung</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="mapping.html">Mapping</a>
+  </li>
+  <li>
+    <a href="abgleich.html">Abgleich</a>
+  </li>
+  <li>
+    <a href="artifacts.html">FHIR-Artefakte</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Anhang
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="offene-punkte.html">Offene Punkte</a>
+      </li>
+      <li>
+        <a href="downloads.html">Downloads</a>
+      </li>
+      <li>
+        <a href="ReleaseNotes.html">Release Notes</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='api.html'><b>API</b></a></li><li><b>API-Endpunkte</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Best of Datensatz Krebsregister - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://dkr.info/fhir/bestof/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>API-Endpunkte</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#rangfolge" id="markdown-toc-rangfolge">Rangfolge der Quellen</a></li>
+  <li><a href="#antragstellung" id="markdown-toc-antragstellung">Antragstellung</a></li>
+  <li><a href="#antragseinsicht" id="markdown-toc-antragseinsicht">Antragseinsicht</a></li>
+  <li><a href="#antragsstatus" id="markdown-toc-antragsstatus">Antragsstatus</a></li>
+  <li><a href="#mehrere-antragsstatus" id="markdown-toc-mehrere-antragsstatus">Mehrere Antragsstatus</a></li>
+  <li><a href="#datenabruf" id="markdown-toc-datenabruf">Datenabruf</a></li>
+  <li><a href="#fehlerfaelle" id="markdown-toc-fehlerfaelle">Fehlerfälle</a></li>
+  <li><a href="#offene-punkte" id="markdown-toc-offene-punkte">Offene Punkte</a></li>
+</ul>
+
+</div>
+
+<p>Die Endpunkte der Plattform-Spezifikation im Überblick. Die Plattform beschreibt sie zusätzlich als
+OpenAPI-Spezifikation (OpenAPI 3.1.0, Stand 23.04.2026, als „WIP“ gekennzeichnet). Die Basis-URL hat die Form
+<code class="language-plaintext highlighter-rouge">https://&lt;Krebsregister-URL&gt;/bestof/&lt;API-Version&gt;</code>, Beispiel für die Version: <code class="language-plaintext highlighter-rouge">v1</code>. Alle Request- und Response-Bodies sind Ende-zu-Ende-verschlüsselt
+(<code class="language-plaintext highlighter-rouge">Content-Type: application/octet-stream</code>), siehe <a href="api.html">API</a>.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Operation</th>
+      <th>Pfad</th>
+      <th>Body Request</th>
+      <th>Body Response (Erfolg)</th>
+      <th>Erfolg</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#antragstellung">Antragstellung</a></td>
+      <td><code class="language-plaintext highlighter-rouge">POST …/bestof/&lt;API-Version&gt;/antraege</code></td>
+      <td><a href="antrag.html">Antrag</a></td>
+      <td><a href="antragstatus.html">Antragstatus</a> mit genau einem Status</td>
+      <td><code class="language-plaintext highlighter-rouge">201 Created</code></td>
+    </tr>
+    <tr>
+      <td><a href="#antragseinsicht">Antragseinsicht</a></td>
+      <td><code class="language-plaintext highlighter-rouge">GET …/bestof/&lt;API-Version&gt;/antraege/&lt;id&gt;</code></td>
+      <td>–</td>
+      <td><a href="antrag.html">Antrag</a> unverändert</td>
+      <td><code class="language-plaintext highlighter-rouge">200 OK</code></td>
+    </tr>
+    <tr>
+      <td><a href="#antragsstatus">Antragsstatus</a></td>
+      <td><code class="language-plaintext highlighter-rouge">GET …/bestof/&lt;API-Version&gt;/status/&lt;id&gt;</code></td>
+      <td>–</td>
+      <td><a href="antragstatus.html">Antragstatus</a> mit genau einem Status</td>
+      <td><code class="language-plaintext highlighter-rouge">200 OK</code></td>
+    </tr>
+    <tr>
+      <td><a href="#mehrere-antragsstatus">Mehrere Antragsstatus</a></td>
+      <td><code class="language-plaintext highlighter-rouge">GET …/bestof/&lt;API-Version&gt;/status</code></td>
+      <td>–</td>
+      <td><a href="antragstatus.html">Antragstatus</a></td>
+      <td><code class="language-plaintext highlighter-rouge">200 OK</code></td>
+    </tr>
+    <tr>
+      <td><a href="#datenabruf">Datenabruf</a></td>
+      <td><code class="language-plaintext highlighter-rouge">GET …/bestof/&lt;API-Version&gt;/daten/&lt;id&gt;</code></td>
+      <td>–</td>
+      <td><a href="daten.html">Best-of-Daten</a></td>
+      <td><code class="language-plaintext highlighter-rouge">200 OK</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="rangfolge">Rangfolge der Quellen</h3>
+
+<p>Weichen die Quellen der Plattform voneinander ab, gilt das Schema vor der
+Textbeschreibung und diese vor der OpenAPI (Abstimmung mit den Autoren der XML-Spezifikation am 15.12.2026). Die
+Textbeschreibung wird nach Änderungen am Schema teils erst später nachgezogen; die OpenAPI ist ein früher Entwurf mit
+zahlreichen TODOs. Ihre technischen Platzhalter (Sicherheitsschema, Kontakt, Lizenz) sind für diesen Leitfaden ohne
+Belang.</p>
+
+<h3 id="antragstellung">Antragstellung</h3>
+
+<p>Die Einrichtung sendet den verschlüsselten <a href="antrag.html">Best-of-Antrag</a> per <code class="language-plaintext highlighter-rouge">POST</code> an den Anträge-Endpunkt. Im
+Erfolgsfall (<code class="language-plaintext highlighter-rouge">201 Created</code>) antwortet das Register mit dem <a href="antragstatus.html">Antragstatus</a>, der per Konvention genau
+ein Statuselement enthält.</p>
+
+<p><strong>Fehlerfall: ungültiger Antrag</strong> – <code class="language-plaintext highlighter-rouge">422 Unprocessable Entity</code> mit Header <code class="language-plaintext highlighter-rouge">X-Cause</code> (kommaseparierte Liste von
+Fehlertexten). Zulässige Fehlertexte:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Negatives Zeitfenster: Diagnosedatum</code> – untere Grenze des Diagnosezeitraums liegt nach der oberen.</li>
+  <li><code class="language-plaintext highlighter-rouge">Fehlender Antragstext</code> – das Landesrecht verlangt einen Antragstext, er fehlt.</li>
+</ul>
+
+<h3 id="antragseinsicht">Antragseinsicht</h3>
+
+<p>Ein gestellter Antrag kann über seine ID abgerufen werden. Die Antwort enthält den <a href="antrag.html">Best-of-Antrag</a>
+unverändert, so wie er an das Register übermittelt wurde.</p>
+
+<h3 id="antragsstatus">Antragsstatus</h3>
+
+<p>Der Status eines einzelnen Antrags kann über seine ID abgerufen werden. Die Antwort enthält den
+<a href="antragstatus.html">Antragstatus</a> mit genau einem Statuselement.</p>
+
+<h3 id="mehrere-antragsstatus">Mehrere Antragsstatus</h3>
+
+<p>Der Benutzer ruft eine Übersicht seiner Anträge ab und kann sie über URL-Parameter filtern. Gibt es keine Anträge
+oder passt keiner zu den Filtern, ist die Liste leer. Alle Parameter sind
+optional, Zeitgrenzen gelten inklusive.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Typ</th>
+      <th>Bedeutung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Status</code></td>
+      <td>Status-Code, wiederholbar (<code class="language-plaintext highlighter-rouge">?Status=GENEHMIGT&amp;Status=KEINE_DATEN</code>)</td>
+      <td>nur Anträge mit einem dieser Status</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">AntragstellungAb</code>, <code class="language-plaintext highlighter-rouge">AntragstellungBis</code></td>
+      <td>Zeitpunkt</td>
+      <td>Zeitraum der Antragstellung</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">UpdateAb</code>, <code class="language-plaintext highlighter-rouge">UpdateBis</code></td>
+      <td>Zeitpunkt</td>
+      <td>Zeitraum der letzten Statusänderung</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Zeitpunkte sind lokale Zeitstempel nach ISO 8601 mit Pflichtangabe der Zeitzone (RFC 3339, Abschnitt 5). Das Register
+soll sie URL-dekodieren, um eine Kodierung durch die Meldersoftware abzufangen.</p>
+
+<p><strong>Fehlerfall: ungültiger Request</strong> – <code class="language-plaintext highlighter-rouge">422 Unprocessable Entity</code> mit <code class="language-plaintext highlighter-rouge">X-Cause</code>. Zulässige Fehlertexte:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Unbekannter Status &lt;Name des übermittelten Status&gt;</code> – der Status ist nicht definiert. Der übermittelte Wert ist ein
+möglicher Angriffsvektor und muss beim Parsen und bei der Ausgabe in der Fehlermeldung escaped werden.</li>
+  <li><code class="language-plaintext highlighter-rouge">Negatives Zeitfenster: Antragstellung</code></li>
+  <li><code class="language-plaintext highlighter-rouge">Negatives Zeitfenster: Updatezeitraum</code></li>
+</ul>
+
+<h3 id="datenabruf">Datenabruf</h3>
+
+<p>Ist der Antrag genehmigt und sind die Daten verfügbar (Status weder <code class="language-plaintext highlighter-rouge">KEINE_DATEN</code> noch <code class="language-plaintext highlighter-rouge">ABGELAUFEN</code>), ruft der
+Benutzer die <a href="daten.html">Best-of-Daten</a> über die ID des Antrags ab. Bis <code class="language-plaintext highlighter-rouge">Datenabruf_moeglich_bis</code> ist das mehrfach
+möglich; es ist nicht garantiert, dass jeder Abruf dasselbe Ergebnis liefert (siehe <a href="prozess.html#ablauf">Prozess</a>).
+Nach Ablauf darf der Datenabruf kein Ergebnis mehr liefern.</p>
+
+<p>Jeder Abruf liefert den dann aktuellen Stand als vollständige Sicht; einen bestimmten Datenstand kann der Client nicht
+anfordern. Der Status <code class="language-plaintext highlighter-rouge">KEINE_DATEN</code> soll entfallen: Liegen keine Daten vor, liefert der Abruf eines genehmigten
+Antrags künftig ein leeres Ergebnis (siehe <a href="antragstatus.html#statusuebergaenge">Statusübergänge</a>).</p>
+
+<h3 id="fehlerfaelle">Fehlerfälle</h3>
+
+<p><strong>Fremde Anträge:</strong> Existiert ein Antrag mit der angefragten ID, der Benutzer hat aber keinen Zugriff darauf, antworten
+Antragseinsicht, Antragsstatus und Datenabruf aus Sicherheitsgründen mit <code class="language-plaintext highlighter-rouge">404 Not Found</code>, nicht mit <code class="language-plaintext highlighter-rouge">403 Forbidden</code>.</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Code</th>
+      <th>Bedeutung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">400 Bad Request</code></td>
+      <td>Nachricht syntaktisch fehlerhaft (z. B. XML-Fehler, Query-Parameter mit falschem Format). Bei Fehlern der Entschlüsselung oder Schemaprüfung mit <code class="language-plaintext highlighter-rouge">X-Cause</code>: <code class="language-plaintext highlighter-rouge">RandomKey konnte nicht entschlüsselt werden</code>, <code class="language-plaintext highlighter-rouge">Body konnte mit RandomKey nicht entschlüsselt werden</code> oder <code class="language-plaintext highlighter-rouge">Body nicht schemakonform zu &lt;Name des Schemas&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">401 Unauthorized</code></td>
+      <td>nicht authentifiziert</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">403 Forbidden</code></td>
+      <td>fehlende Berechtigung (Ausnahme: fremde Anträge, siehe oben)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">404 Not Found</code></td>
+      <td>Ressource nicht gefunden</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">422 Unprocessable Entity</code></td>
+      <td>semantischer Fehler, siehe die einzelnen Endpunkte</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">500 Internal Server Error</code></td>
+      <td>unbekannter Serverfehler; Betreiber bzw. Hersteller informieren</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="offene-punkte">Offene Punkte</h3>
+
+<!--op-item-->
+<div class="offener-punkt" id="op-abbildung-der-endpunkte-auf-fhir-interaktionen">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Abbildung der Endpunkte auf FHIR-Interaktionen</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Endpunkte sind RPC-artig benannt (<code class="language-plaintext highlighter-rouge">antraege</code>, <code class="language-plaintext highlighter-rouge">status</code>, <code class="language-plaintext highlighter-rouge">daten</code>). Für die FHIR-API ist festzulegen, auf welche
+Ressourcen und Operationen sie abgebildet werden, z. B. Antrag als <code class="language-plaintext highlighter-rouge">Task</code> oder als Operation mit <code class="language-plaintext highlighter-rouge">Parameters</code>, Status
+als Zustand der Task, Datenabruf als <code class="language-plaintext highlighter-rouge">Bundle</code> oder als asynchroner Export.</p>
+
+<p>Bei Abbildung auf <code class="language-plaintext highlighter-rouge">Task</code> lassen sich die Filter der Statusliste so ausdrücken:</p>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>Filter der Plattform</th>
+      <th>FHIR</th>
+      <th>Anmerkung</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">AntragstellungAb</code>, <code class="language-plaintext highlighter-rouge">AntragstellungBis</code></td>
+      <td><code class="language-plaintext highlighter-rouge">authored-on=ge…&amp;authored-on=le…</code></td>
+      <td>Standard-Suchparameter</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">UpdateAb</code>, <code class="language-plaintext highlighter-rouge">UpdateBis</code></td>
+      <td><code class="language-plaintext highlighter-rouge">modified=ge…&amp;modified=le…</code></td>
+      <td>fachlicher Zeitpunkt <code class="language-plaintext highlighter-rouge">Task.lastModified</code>, nicht <code class="language-plaintext highlighter-rouge">_lastUpdated</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Status</code></td>
+      <td>–</td>
+      <td>kein Standard-Suchparameter, siehe unten</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Nicht mit Standardmitteln abbildbar ist der Statusfilter:</p>
+
+<ul>
+  <li>Die fünf Status der Plattform passen nicht 1:1 auf <code class="language-plaintext highlighter-rouge">Task.status</code> (z. B. <code class="language-plaintext highlighter-rouge">GENEHMIGT</code>, <code class="language-plaintext highlighter-rouge">KEINE_DATEN</code> und
+<code class="language-plaintext highlighter-rouge">ABGELAUFEN</code> gegenüber <code class="language-plaintext highlighter-rouge">completed</code>, <code class="language-plaintext highlighter-rouge">rejected</code>, <code class="language-plaintext highlighter-rouge">cancelled</code>). Naheliegend ist, sie in <code class="language-plaintext highlighter-rouge">Task.businessStatus</code> zu
+führen; dafür gibt es in R4 keinen Suchparameter, der Leitfaden müsste einen eigenen <code class="language-plaintext highlighter-rouge">SearchParameter</code> definieren.
+Alternativ wird nur auf <code class="language-plaintext highlighter-rouge">Task.status</code> gefiltert, mit Verlust an Unterscheidung.</li>
+  <li>Die Plattform wiederholt den Parameter für eine Oder-Verknüpfung (<code class="language-plaintext highlighter-rouge">?Status=A&amp;Status=B</code>). In FHIR bedeutet
+Wiederholung Und; Oder wird kommagetrennt ausgedrückt (<code class="language-plaintext highlighter-rouge">?status=A,B</code>).</li>
+</ul>
+</div>
+</div>
+<!--op-item-->
+
+<!--op-item-->
+<div class="offener-punkt" id="op-fehlermeldungen-als-operationoutcome">
+<div class="op-kopf"><span class="op-label">Offener Punkt</span> <span class="op-issue fehlt">Issue noch nicht angelegt</span> <span class="op-titel">Fehlermeldungen als OperationOutcome</span> <span class="op-rueckfrage op-rf-projektteam">Rückfrage Projektteam</span></div>
+<div class="op-text">
+<p>Die Plattform meldet Fehler über HTTP-Status und den Header <code class="language-plaintext highlighter-rouge">X-Cause</code> mit festen deutschen Fehlertexten. In FHIR
+übernimmt das <code class="language-plaintext highlighter-rouge">OperationOutcome</code> im Body; <code class="language-plaintext highlighter-rouge">X-Cause</code> entfällt.</p>
+
+<p>Zu klären ist, wie verbindlich die Fehlertexte sind. Vorschlag: Maßgeblich ist der Code, nicht der Text. Der
+Leitfaden legt HTTP-Status und <code class="language-plaintext highlighter-rouge">OperationOutcome.issue.code</code> fest (FHIR-Standard, z. B. <code class="language-plaintext highlighter-rouge">invalid</code>, <code class="language-plaintext highlighter-rouge">not-found</code>,
+<code class="language-plaintext highlighter-rouge">processing</code>); wo der Client fachliche Fälle unterscheiden muss (z. B. negatives Zeitfenster, unbekannter Status),
+zusätzlich einen Code in <code class="language-plaintext highlighter-rouge">issue.details.coding</code>. <code class="language-plaintext highlighter-rouge">issue.details.text</code> und <code class="language-plaintext highlighter-rouge">issue.diagnostics</code> bleiben dem Server
+überlassen, etwa die Standardmeldungen seiner FHIR-Implementierung. Offen ist, für welche Fälle eigene Codes nötig
+sind und welche Fehler bei der FHIR-Abbildung wegfallen (etwa Entschlüsselungsfehler, falls die
+Payload-Verschlüsselung entfällt).</p>
+
+<p>Dazu gehört der Abruf ohne Treffer: Weil <code class="language-plaintext highlighter-rouge">KEINE_DATEN</code> als Status entfallen soll (siehe
+<a href="antragstatus.html#statusuebergaenge">Statusübergänge</a>), ist festzulegen, ob der Abruf dann ein leeres Bundle liefert
+oder ein <code class="language-plaintext highlighter-rouge">OperationOutcome</code> mit eigenem Code.</p>
+</div>
+</div>
+<!--op-item-->
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Gefyra GmbH</a>.
+          <a style="color:var(--footer-hyperlink-text-color)" href="https://gefyra.info/impressum/">Impressum</a> | <a style="color:var(--footer-hyperlink-text-color)" href="datenschutz.html">Datenschutz</a>.
+          Package de.dkr.bestof#0.1.0 basiert auf <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Erstellt 
+  <span title="2026-12-18 10:18:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Inhaltsverzeichnis</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA-Bericht</a>
+                 
+                
+                 | <a style="color: #81BEF7" target="_blank" href="http://dkr.info/fhir/bestof/history.html">Version History</a> |
+                 <a style="color: #81BEF7" rel="license" href="http://hl7.org/fhir/R4/license.html"><img style="border-style: none;" alt="CC0" src="cc0.png"/></a> |
+                 <!--<a style="color: #81BEF7" href="todo.html">Search</a> | --> 
+                 <a style="color: #81BEF7" target="_blank" href="http://hl7.org/fhir-issues">Propose a change</a>
+
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+
