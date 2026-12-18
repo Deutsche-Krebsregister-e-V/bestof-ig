@@ -81,6 +81,19 @@ th, td {
   margin-left: 0.6em;
 }
 
+.offener-punkt .op-rueckfrage {
+  display: inline-block;
+  margin-left: 0.6em;
+  padding: 0 6px;
+  border: 1px solid #555555;
+  border-radius: 3px;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 0.85em;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
 .offener-punkt .op-text > :last-child {
   margin-bottom: 0;
 }

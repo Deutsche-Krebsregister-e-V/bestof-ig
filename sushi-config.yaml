@@ -24,8 +24,32 @@ dependencies:
 pages:
   index.md:
     title: Einführung
+  grundlagen.md:
+    title: Grundlagen
+    prozess.md:
+      title: Prozess und Akteure
+  datenmodell.md:
+    title: Datenmodell
+    antrag.md:
+      title: Best-of-Antrag
+    antragstatus.md:
+      title: Best-of-Antragstatus
+    daten.md:
+      title: Best-of-Daten
+  api.md:
+    title: API
+    endpunkte.md:
+      title: API-Endpunkte
+    sicherheit.md:
+      title: Authentifizierung und Verschlüsselung
+  mapping.md:
+    title: Mapping
+  abgleich.md:
+    title: Abgleich mit anderen Spezifikationen
   artifacts.md:
     title: FHIR-Artefakte
+  offene-punkte.md:
+    title: Offene Punkte
   downloads.md:
     title: Downloads
   ReleaseNotes.md:
@@ -35,9 +59,25 @@ pages:
 
 menu:
   Einführung: index.html
+  Grundlagen:
+    Übersicht: grundlagen.html
+    Prozess und Akteure: prozess.html
+  Datenmodell:
+    Übersicht: datenmodell.html
+    Best-of-Antrag: antrag.html
+    Best-of-Antragstatus: antragstatus.html
+    Best-of-Daten: daten.html
+  API:
+    Übersicht: api.html
+    API-Endpunkte: endpunkte.html
+    Authentifizierung und Verschlüsselung: sicherheit.html
+  Mapping: mapping.html
+  Abgleich: abgleich.html
   FHIR-Artefakte: artifacts.html
-  Downloads: downloads.html
-  Release Notes: ReleaseNotes.html
+  Anhang:
+    Offene Punkte: offene-punkte.html
+    Downloads: downloads.html
+    Release Notes: ReleaseNotes.html
 
 instanceOptions:
   manualSliceOrdering: true # true | false

@@ -4,6 +4,8 @@ Parameter:
   issue  Nummer des GitHub-Issues in Deutsche-Krebsregister-e-V/bestof-ig (optional, ohne Nummer wird "Issue noch nicht angelegt" angezeigt)
   titel  Kurztitel (optional)
   typ    "annahme" für eine unbestätigte Annahme, sonst offener Punkt (optional)
+  rueckfrage  An wen die Rückfrage geht, kommagetrennt (optional): xml-spec (Ersteller der XML-Spezifikation),
+         hersteller (Hersteller der Primärsysteme), projektteam (Projektteam)
   text   Inhalt, Markdown erlaubt (Pflicht; mehrzeilige Texte vorher in einem capture-Block ablegen)
 Der Kasten bekommt eine Anker-ID (op-<issue>, sonst op-<titel>, sonst op-<textanfang>) und wird von den Markern
 <!--op-item--> eingerahmt; darauf setzt open-item-summary.html auf (Übersichtsseite aller Kästen).
@@ -29,7 +31,7 @@ Das Markdown bleibt unverändert; gedacht für eine Veröffentlichung ohne Käst
 {%- endif -%}
 <!--op-item-->
 <div class="{{ op_class }}" id="{{ op_id }}">
-<div class="op-kopf"><span class="op-label">{{ op_label }}</span>{% if include.issue %} <a class="op-issue" href="{{ op_issues }}/{{ include.issue }}" target="_blank" rel="noopener noreferrer">Issue #{{ include.issue }}</a>{% else %} <span class="op-issue fehlt">Issue noch nicht angelegt</span>{% endif %}{% if include.titel %} <span class="op-titel">{{ include.titel }}</span>{% endif %}</div>
+<div class="op-kopf"><span class="op-label">{{ op_label }}</span>{% if include.issue %} <a class="op-issue" href="{{ op_issues }}/{{ include.issue }}" target="_blank" rel="noopener noreferrer">Issue #{{ include.issue }}</a>{% else %} <span class="op-issue fehlt">Issue noch nicht angelegt</span>{% endif %}{% if include.titel %} <span class="op-titel">{{ include.titel }}</span>{% endif %}{% if include.rueckfrage %}{% assign op_rf = include.rueckfrage | split: "," %}{% for op_r in op_rf %}{% assign op_rk = op_r | strip %}{% case op_rk %}{% when "xml-spec" %}{% assign op_rl = "XML Spec" %}{% when "hersteller" %}{% assign op_rl = "Hersteller" %}{% when "projektteam" %}{% assign op_rl = "Projektteam" %}{% else %}{% assign op_rl = op_rk %}{% endcase %} <span class="op-rueckfrage op-rf-{{ op_rk }}">Rückfrage {{ op_rl }}</span>{% endfor %}{% endif %}</div>
 <div class="op-text">{{ include.text | markdownify }}</div>
 </div>
 <!--op-item-->

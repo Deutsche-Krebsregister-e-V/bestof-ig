@@ -29,6 +29,26 @@ und noch nicht freigegeben. Inhalte können sich jederzeit ändern. Nach Fertigs
 Kommentierungsverfahren nach den Regeln des Auftraggebers; die eingegangenen Kommentare fließen in eine neue Version ein.
 Änderungen zwischen den Versionen stehen in den [Release Notes](ReleaseNotes.html).
 
+### Aufbau des Leitfadens {#aufbau}
+
+| Kapitel | Inhalt |
+| --- | --- |
+| [Grundlagen](grundlagen.html) | Hintergrund und Zielsetzung, Begriffe, Prozess und Akteure |
+| [Datenmodell](datenmodell.html) | Die drei Datenobjekte [Best-of-Antrag](antrag.html), [Best-of-Antragstatus](antragstatus.html) und [Best-of-Daten](daten.html) |
+| [API](api.html) | [API-Endpunkte](endpunkte.html), [Authentifizierung und Verschlüsselung](sicherheit.html) |
+| [Abgleich](abgleich.html) | Gegenüberstellung mit anderen Spezifikationen für Krebsregisterdaten in Deutschland und Europa |
+| [FHIR-Artefakte](artifacts.html) | Profile und weitere FHIR-Ressourcen dieses Leitfadens |
+| Anhang | [Offene Punkte](offene-punkte.html), [Downloads](downloads.html), [Release Notes](ReleaseNotes.html) |
+{: .grid}
+
+Grundlage der Kapitel Grundlagen, Datenmodell und API ist die XML-basierte Best-of-Spezifikation der Plattform § 65c
+in der Vorabversion 0.1.0. Die FHIR-Profile und die FHIR-API entstehen schrittweise darauf aufbauend.
+
+### Offene Punkte und Annahmen {#offene-punkte}
+
+Was noch zu klären ist, steht als Kasten an der betroffenen Stelle. Rote Kästen sind offene Punkte, gelbe Kästen
+unbestätigte Annahmen. Die Seite [Offene Punkte](offene-punkte.html) sammelt alle Kästen.
+
 ### Projekt {#projekt}
 
 Der Leitfaden entsteht im Projekt „Best of Datensatz Krebsregister“ (Laufzeit November 2026 bis Juli 2027). Das

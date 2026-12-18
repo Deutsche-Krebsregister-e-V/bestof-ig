@@ -181,6 +181,7 @@ und an der betroffenen Stelle im IG mit diesem Kasten markiert. Styling in `cont
 | `issue` | Nummer des GitHub-Issues in `Deutsche-Krebsregister-e-V/bestof-ig`; fehlt sie, zeigt der Kasten „Issue noch nicht angelegt“ |
 | `titel` | Kurztitel (optional) |
 | `typ` | `annahme` für eine unbestätigte Annahme (gelber Kasten); sonst offener Punkt (roter Kasten) |
+| `rueckfrage` | An wen die Rückfrage geht, kommagetrennt (optional): `xml-spec` (Ersteller der XML-Spezifikation), `hersteller` (Hersteller der Primärsysteme), `projektteam` (Projektteam); erscheint als Markierung „Rückfrage …“ im Kopf des Kastens |
 | `text` | Inhalt, Markdown erlaubt (Pflicht) |
 
 Einzeiler:
